@@ -2,7 +2,7 @@
 
 What HelperUtils is building, in order. Plans can change, so this page gives an order and no dates.
 
-**Now:** the workbench with its command bar, side by side view, pins, history and a phone layout, and all 25 tools are built, and everything works offline. The final check and the release are next.
+**Now:** the workbench with its command bar, side by side view, pins, history and a phone layout, and all 25 tools are built, and everything works offline. The final check has passed on a local build. The release and the hosting are next.
 
 ## Version 1: the workbench and 25 tools
 

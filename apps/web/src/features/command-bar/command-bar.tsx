@@ -59,9 +59,7 @@ export function CommandBar() {
   }
 
   function show() {
-    if (dialog.current?.open) return;
-    change("");
-    dialog.current?.showModal();
+    if (!dialog.current?.open) dialog.current?.showModal();
   }
 
   const answerShortcut = useEffectEvent(show);
@@ -107,6 +105,8 @@ export function CommandBar() {
         ref={dialog}
         className={styles.dialog}
         aria-label="Find a tool"
+        // Not when it opens: someone who types at once would add to the old text.
+        onClose={() => change("")}
         onClick={(event) => {
           // A click on the dialog itself, and not on something in it, is on the dark area around.
           if (event.target === dialog.current) dialog.current.close();
