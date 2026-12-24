@@ -17,8 +17,9 @@ team_size: solo
 git: {}
 checks:
   test:
-    command: pnpm test
+    command: pnpm test:coverage
     exit_code_only: true
+    coverage: coverage/lcov.info
   lint:
     command: pnpm lint
     exit_code_only: true
