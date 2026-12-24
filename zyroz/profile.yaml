@@ -14,7 +14,17 @@ description: 'One-stop developer tools for individual developers: a shared TypeS
   tool engine behind a static Next.js website that installs as an app and works fully
   offline. No backend, no accounts, nothing collected.'
 team_size: solo
-git: {}
+git:
+  base_branch: v0.0.1
+  pull_requests: true
+  draft: false
+  branch_prefixes:
+    feature: feat
+    bugfix: fix
+    hotfix: hotfix
+    debug: fix
+    bootstrap: chore
+    security_fix: fix
 checks:
   test:
     command: pnpm test:coverage

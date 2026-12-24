@@ -9,7 +9,7 @@ One-stop developer tools for individual developers: a shared TypeScript tool eng
 
 **Stack:** typescript, node, nextjs, react, turborepo, pnpm
 
-**Docs:** `zyroz/docs/idea.md`, `zyroz/docs/techstack.md`, `zyroz/docs/architecture.md`, `zyroz/docs/brand.md`, `zyroz/docs/decisions/2026-12-24-no-search-logging-and-no-backend.md`, `zyroz/docs/decisions/2026-12-24-workbench-choices-for-v1.md`, `zyroz/docs/tools.md`
+**Docs:** `zyroz/docs/idea.md`, `zyroz/docs/techstack.md`, `zyroz/docs/architecture.md`, `zyroz/docs/brand.md`, `zyroz/docs/decisions/2026-12-24-no-search-logging-and-no-backend.md`, `zyroz/docs/decisions/2026-12-24-release-branches.md`, `zyroz/docs/decisions/2026-12-24-workbench-choices-for-v1.md`, `zyroz/docs/releasing.md`, `zyroz/docs/tools.md`
 
 ### Your role
 You are the development agent for HelperUtils. Build it as its docs describe, one Zyroz
@@ -73,4 +73,10 @@ Before saying work is done, run `pnpm lint && pnpm typecheck && pnpm test`, plus
 
 ## Git
 
-Branch from `main` as `feat/<topic>` or `fix/<topic>`, use Conventional Commits, and merge by squash PR after CI passes. Commit the `zyroz/` artifacts a workflow produces along with the code. Only commit or push when the user asks.
+Each release is built on its own branch, named after its version. Read `zyroz/docs/releasing.md` before branching, opening a pull request or releasing.
+
+- The current release branch is `git.base_branch` in `zyroz/profile.yaml`. Cut every `feat/<topic>` or `fix/<topic>` branch from it, and open the pull request against it, never against `main`.
+- `main` receives one pull request per release, after every story in it is done and the package versions are updated. The merged commit is then tagged.
+- Never merge a pull request, turn on auto-merge, delete a release branch or push a tag unless the user asks.
+
+Use Conventional Commits, and squash-merge story pull requests after CI passes. Commit the `zyroz/` artifacts a workflow produces along with the code. Only commit or push when the user asks.

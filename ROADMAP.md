@@ -6,6 +6,8 @@ What HelperUtils is building, in order. Plans can change, so this page gives an 
 
 ## Version 1: the workbench and 25 tools
 
+This will be released as `v0.0.1`.
+
 A free workbench that installs as an app and works offline. Nothing you type leaves your device.
 
 ### 1. First tool

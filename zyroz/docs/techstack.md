@@ -56,7 +56,7 @@ helper-utils/
 ├── idea.md                       product plan summary
 ├── package.json, pnpm-workspace.yaml, turbo.json, .npmrc, .nvmrc (24), lefthook.yml,
 │   prettier.config.mjs, .prettierignore, .gitignore, LICENSE (MIT), README.md
-└── .github/workflows/ci.yml      format check, lint, typecheck, test, build, e2e on every PR and push to main
+└── .github/workflows/ci.yml      format check, lint, typecheck, test, build, e2e on every PR and every push to main or a release branch
 ```
 Later entry points are added as thin layers under `apps/`: `extension`, `desktop`, `vscode`, `cli`.
 
@@ -79,7 +79,7 @@ Library packages build to `dist/` with `tsc` (`tsconfig.build.json`) and export 
 
 ### Conventions
 - Files and folders: kebab-case. Tool ids: kebab-case, equal to the URL slug (`json-formatter` → `/json-formatter`); `defineTool` and the manifests test enforce it. React components: PascalCase; hooks `useXxx`. Packages: `@helperutils/<name>`.
-- Git: default branch `main`; short-lived `feat/<topic>` / `fix/<topic>` branches; pull requests squash-merged after CI passes.
+- Git: each release is built on a branch named after its version (`v0.0.1`) and merged into `main` once, then tagged. Short-lived `feat/<topic>` / `fix/<topic>` branches are cut from the release branch and squash-merged into it after CI passes. Steps: [`releasing.md`](releasing.md).
 - Commits: Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`).
 - `.gitignore`: `node_modules`, `.next`, `.turbo`, `dist`, `coverage`, `playwright-report`, `test-results`, `*.tsbuildinfo`, `next-env.d.ts`, `.env*` (except `.env.example`), `.vercel`, and Zyroz's `zyroz/worklogs/`, `zyroz/logs/`, `zyroz/.cache/`.
 
