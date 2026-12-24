@@ -18,6 +18,15 @@ for (const { id, name, description } of manifests) {
       await expect(page.getByTestId("status")).not.toHaveText(/^(Updating)?$/);
       await expect(page.getByTestId("status")).not.toContainText("Something went wrong");
     }
+    for (const menu of await page.locator("[data-ready=true] select").all()) {
+      for (const value of await menu
+        .locator("option")
+        .evaluateAll((all) => all.map((option) => (option as HTMLOptionElement).value))) {
+        await menu.selectOption(value);
+        await expect(page.getByTestId("status")).not.toHaveText(/^(Updating)?$/);
+        await expect(page.getByTestId("status")).not.toContainText("Something went wrong");
+      }
+    }
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations.map((v) => v.id)).toEqual([]);
     expect(errors).toEqual([]);

@@ -33,6 +33,8 @@ export interface ToolManifest {
   /** Where the tool runs. v1 ships only local tools. */
   runtime: "local";
   options?: readonly ToolOption[];
+  /** "generator": the tool has no input, and makes its result from its options alone. */
+  layout?: "generator";
   /**
    * True if the result also depends on chance or on the clock, as for a password. Such a result
    * must not be made ahead of time, because every visitor would get the same one.
