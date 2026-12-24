@@ -1,6 +1,6 @@
 name: HelperUtils
 scale: mvp
-phase: greenfield
+phase: brownfield
 domain: general
 stack:
 - typescript

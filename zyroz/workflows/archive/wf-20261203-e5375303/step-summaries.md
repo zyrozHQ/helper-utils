@@ -30,3 +30,12 @@ Base scaffolded and running; the user confirmed it. On 2026-12-24 the backend (a
 *Completed at: 2026-12-24T17:25:19.500152+00:00*
 
 Architecture and brand docs, knowledge base entries, README, agent files, quality bar and backlog are in place. Checks are recorded but still need the developer's confirmation in a terminal. The security level stays strict until the developer can confirm standard. All checks pass when run directly.
+
+## Step 6: Commit & Pull Request
+*Completed at: 2026-12-24T17:36:20.304185+00:00*
+
+*Gate warning: No check writes a software bill of materials: add one with set_checks, e.g. syft dir:. -o cyclonedx-json=zyroz/.cache/sbom.cdx.json (or cdxgen -o zyroz/.cache/sbom.cdx.json .), set as a check with sbom: zyroz/.cache/sbom.cdx.json*
+
+*Gate warning: The project has package lists (npm) but no dependency scan check: add one with set_checks (get_dependency_changes gives a Trivy check), or set dependency_scan: true on the project's own scanner's SARIF check (required from workflows started after this Zyroz version)*
+
+First commit on main of zyrozHQ/helper-utils (public); coverage added on chore/finish-bootstrap, pull request 1 open. All four checks pass through Zyroz with 100% engine coverage.

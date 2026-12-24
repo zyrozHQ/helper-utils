@@ -1,7 +1,7 @@
 # Project: HelperUtils
 
 **Scale:** mvp
-**Phase:** greenfield
+**Phase:** brownfield
 **Domain:** general
 **Stack:** typescript, node, nextjs, react, turborepo, pnpm
 **Topology:** single
