@@ -2,9 +2,11 @@
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import type { ToolManifest, ToolResult } from "@helperutils/core";
+import { InputBox } from "./input-box";
 import { OptionControl } from "./option-control";
 import styles from "./tool-runner.module.css";
 import { useToolRun } from "./use-tool-run";
+import { inputViews, resultViews } from "./views";
 
 /** The most characters of a result to draw. Copy always takes all of it. */
 const DRAWN = 200_000;
@@ -32,6 +34,8 @@ export function ToolRunner({
     manifest,
     initialResult,
   );
+  const InputView = inputViews[manifest.id];
+  const ResultView = resultViews[manifest.id];
   const isGenerator = manifest.layout === "generator";
   /** What the last Copy did, and for which result. */
   const [copy, setCopy] = useState<{ result: ToolResult<string>; ok: boolean }>();
@@ -48,6 +52,8 @@ export function ToolRunner({
   const canCopy = state === "ready" && output !== "";
   const copied = copy?.result === result ? copy : undefined;
   const isCut = output.length > DRAWN && copied?.ok !== false;
+
+  const drawn = isCut ? output.slice(0, DRAWN) : output;
 
   let message: string;
   let isError = false;
@@ -106,6 +112,7 @@ export function ToolRunner({
             key={option.id}
             option={option}
             value={options[option.id] ?? option.default}
+            showLabel={(manifest.options?.length ?? 0) > 1}
             onChange={(value) => {
               changed.current = true;
               setOption(option.id, value);
@@ -118,7 +125,7 @@ export function ToolRunner({
         <>
           <div className={styles.bar}>
             <label htmlFor={inputId} className={styles.label}>
-              Input
+              {manifest.field?.label ?? "Input"}
             </label>
             {manifest.sample !== undefined && (
               <button type="button" onClick={() => change(manifest.sample ?? "")}>
@@ -129,16 +136,16 @@ export function ToolRunner({
               Clear
             </button>
           </div>
-          <textarea
-            id={inputId}
-            className={styles.input}
-            value={input}
-            onChange={(event) => change(event.target.value)}
-            placeholder="Paste or type here"
-            spellCheck={false}
-            autoCapitalize="off"
-            autoComplete="off"
-          />
+          {InputView ? (
+            <InputView id={inputId} value={input} onChange={change} />
+          ) : (
+            <InputBox
+              id={inputId}
+              kind={manifest.field?.kind ?? "text"}
+              value={input}
+              onChange={change}
+            />
+          )}
         </>
       )}
 
@@ -171,9 +178,9 @@ export function ToolRunner({
           Showing the first {DRAWN.toLocaleString("en-US")} characters. Copy includes everything.
         </p>
       )}
-      <pre className={styles.result} role="region" aria-label="Result" tabIndex={0}>
-        {isCut ? output.slice(0, DRAWN) : output}
-      </pre>
+      <div className={styles.result} role="region" aria-label="Result" tabIndex={0}>
+        {ResultView && output !== "" ? <ResultView output={output} /> : drawn}
+      </div>
       <p role="status" className="visually-hidden">
         {announcement}
       </p>

@@ -159,7 +159,8 @@ button:hover {
 
 /* Show code as typed: the code font would otherwise draw >= as one symbol. */
 code,
-pre,
-textarea {
+input,
+textarea,
+[role="region"] {
   font-variant-ligatures: none;
 }
