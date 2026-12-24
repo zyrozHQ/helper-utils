@@ -1,4 +1,7 @@
 import type { Tool, ToolManifest } from "@helperutils/core";
+import { manifest as base64 } from "./encoding-decoding/base64-encode-decode/manifest.js";
+import { manifest as htmlEntity } from "./encoding-decoding/html-entity-encode-decode/manifest.js";
+import { manifest as url } from "./encoding-decoding/url-encode-decode/manifest.js";
 import { manifest as jsonFormatter } from "./json/json-formatter/manifest.js";
 
 export { catalog } from "./catalog.js";
@@ -9,11 +12,17 @@ export type { CatalogCategory } from "./catalog.js";
  * `src/<category>/<tool-id>/{manifest.ts, run.ts, run.test.ts}`; add its manifest here and its
  * plugin to `plugins`.
  */
-export const manifests: readonly ToolManifest[] = [jsonFormatter];
+export const manifests: readonly ToolManifest[] = [jsonFormatter, base64, url, htmlEntity];
 
 /** Written out one by one, so a bundler gives each tool its own file. */
 const plugins = new Map<string, () => Promise<{ default: Tool }>>([
   ["json-formatter", () => import("./json/json-formatter/run.js")],
+  ["base64-encode-decode", () => import("./encoding-decoding/base64-encode-decode/run.js")],
+  ["url-encode-decode", () => import("./encoding-decoding/url-encode-decode/run.js")],
+  [
+    "html-entity-encode-decode",
+    () => import("./encoding-decoding/html-entity-encode-decode/run.js"),
+  ],
 ]);
 
 /** Loads the plugin of a tool. A page only downloads the tool it shows. */

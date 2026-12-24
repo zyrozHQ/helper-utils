@@ -14,6 +14,7 @@ HelperUtils is a static website that installs as an app and works fully offline.
 | Monorepo | Turborepo | 2.11.13 | Simple task runner and cache over pnpm workspaces; each package keeps a normal config |
 | Core engine | Framework-free TS package `@helperutils/core`: tool = manifest + plugin, pure functions, no DOM or framework imports | — | Every later entry point (extension, desktop, editor, CLI) reuses it as-is |
 | Website | Next.js (App Router, Turbopack, Cache Components) + React | 16.5.0 / 19.3.1 | Biggest ecosystem; React UI reusable in the extension and VS Code webviews; tool pages pre-rendered for SEO |
+| Tool libraries | `entities` (HTML entity names) | exact versions in `packages/tools/package.json` | Only where writing it ourselves would be large or risky. Each must be plain JavaScript, with a permissive licence, and is loaded only by the tool that needs it |
 | PWA / offline | Serwist (`@serwist/next`) | 9.6 (added with the PWA feature) | Standard service-worker library for Next.js; all tools work offline |
 | On-device storage | IndexedDB via `idb` | 8.0.4 | The theme now; history, pins and session later. Everything stays on the device; async; handles large inputs |
 | Backend, database, auth | None | — | An offline app for individual users needs none |
@@ -35,7 +36,7 @@ HelperUtils is a static website that installs as an app and works fully offline.
 - $0 budget on free plans.
 - Vercel Hobby is for non-commercial use only. Adding sponsorship later would need the Pro plan.
 - No backend: the website is static and works offline. Nothing about searches, tool input or use is sent anywhere.
-- Library packages (`core`, `tools`) compile against plain ES2023 with no DOM or Node types, which keeps the engine portable. If a tool needs Web APIs such as `TextEncoder` or `crypto.subtle`, add the narrowest lib/types needed to `packages/tools` rather than to `core`.
+- Library packages (`core`, `tools`) compile against plain ES2023 with no DOM or Node types, which keeps the engine portable. The few Web APIs the tools use, such as `TextEncoder`, are declared by hand in `packages/tools/src/platform.d.ts`. Add only what a tool needs, and never to `core`.
 
 ## Codebase Layout
 
@@ -74,7 +75,7 @@ Library packages build to `dist/` with `tsc` (`tsconfig.build.json`) and export 
 - Turborepo runs in strict env mode: environment variables reach tasks only if `turbo.json` declares them. `NEXT_PUBLIC_*` is declared for `build` and `dev`, although nothing uses it yet. Add new variables there.
 
 ### Testing
-- **Unit tests (Vitest):** next to the code as `*.test.ts`. Every tool has at least one typical-input and one invalid-input test. At least 80% of new code is covered; the root `vitest.config.mts` sets up the coverage report.
+- **Unit tests (Vitest):** next to the code as `*.test.ts`. Every tool has at least one typical-input and one invalid-input test. In the browser, `every-tool.spec.ts` opens each built tool's page, tries its options and checks accessibility, so a new tool gets that without a new test. At least 80% of new code is covered; the root `vitest.config.mts` sets up the coverage report.
 - **End-to-end tests (Playwright):** in `apps/web/e2e`, against a production build on port 3100, covering the workbench, tool pages, the theme, brand colours and fonts, and accessibility. The accessibility tests run on desktop (1440 px) and phone (390 px) in both themes; the rest run once, on a dark desktop. The palette and offline use follow with their features. The runs write `zyroz/.cache/ui/playwright.json` and `zyroz/.cache/design/design.json`, which Zyroz reads.
 
 ### Environments
