@@ -1,0 +1,132 @@
+{
+  "approved": [
+    {
+      "id": "AC-1",
+      "text": "A tool's manifest can declare options (named choices with a default) and a sample input, and its result can carry a status note or a plain-word error.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690480+00:00"
+    },
+    {
+      "id": "AC-2",
+      "text": "/json-formatter is pre-rendered with its own title, description and content.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690487+00:00"
+    },
+    {
+      "id": "AC-3",
+      "text": "The page starts with a sample and its result, and updates the result as the input changes.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690492+00:00"
+    },
+    {
+      "id": "AC-4",
+      "text": "Invalid JSON shows an error in plain words with the line and column of the mistake.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690496+00:00"
+    },
+    {
+      "id": "AC-5",
+      "text": "The formatter has tests for typical and invalid input.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690500+00:00"
+    },
+    {
+      "id": "AC-6",
+      "text": "The engine and tool packages import no DOM, React or Node code.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690504+00:00"
+    },
+    {
+      "id": "AC-7",
+      "text": "The formatter offers Format (2-space indent), Minify and Sort keys, and a valid result carries the note \"Valid JSON, N bytes\", where N is the size of the result.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690509+00:00"
+    },
+    {
+      "id": "AC-8",
+      "text": "Sample restores the sample, Clear empties the input, and Copy copies the result with one click and confirms it.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690514+00:00"
+    },
+    {
+      "id": "AC-9",
+      "text": "The website uses the fonts and dark and light colours in brand.md, and loads nothing from another site at run time.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690518+00:00"
+    },
+    {
+      "id": "AC-10",
+      "text": "A switch changes between dark and light on every page, dark is the default, and the choice is remembered on the device.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690522+00:00"
+    },
+    {
+      "id": "AC-11",
+      "text": "The home page lists the JSON formatter with a link to its page.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690526+00:00"
+    },
+    {
+      "id": "AC-12",
+      "text": "Every control works from the keyboard and the pages have no WCAG 2.2 AA violations that axe can detect, in both themes and at phone width.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690531+00:00"
+    },
+    {
+      "id": "EC-1",
+      "text": "Numbers keep their exact text: 12345678901234567890, 1.0 and 1e400 come out unchanged.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690535+00:00"
+    },
+    {
+      "id": "EC-2",
+      "text": "Duplicate keys are all kept, in their order, also with Sort keys.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690538+00:00"
+    },
+    {
+      "id": "EC-3",
+      "text": "Empty or whitespace-only input shows neither a result nor an error.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690549+00:00"
+    },
+    {
+      "id": "EC-4",
+      "text": "JSON nested 100,000 levels deep gives a result or a plain-word error, never a crash.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690554+00:00"
+    },
+    {
+      "id": "EC-5",
+      "text": "Common mistakes (trailing comma, single quotes, missing quotes on a key, comments, unclosed brackets or strings, text after the end) each get a specific message.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690558+00:00"
+    },
+    {
+      "id": "EC-6",
+      "text": "If on-device storage is unavailable, the theme switch still works for the current visit.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690562+00:00"
+    },
+    {
+      "id": "EC-7",
+      "text": "If the browser refuses clipboard access, the page says so and keeps the result selectable.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690570+00:00"
+    },
+    {
+      "id": "EC-8",
+      "text": "An address that matches no tool returns the not-found page.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690574+00:00"
+    },
+    {
+      "id": "EC-9",
+      "text": "Input containing HTML is shown as text and never run.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690578+00:00"
+    }
+  ],
+  "findings": [],
+  "deferrals": []
+}

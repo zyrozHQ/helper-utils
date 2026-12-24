@@ -39,6 +39,17 @@ checks:
   e2e:
     command: pnpm e2e
     exit_code_only: true
+    ui_report: zyroz/.cache/ui/*.json
+    design_report: zyroz/.cache/design/design.json
+  dependency-scan:
+    command: trivy fs --scanners vuln,license --format json --output zyroz/.cache/trivy-report.json
+      --quiet .
+    timeout_seconds: 600
+    trivy: zyroz/.cache/trivy-report.json
+  outdated-pnpm:
+    command: pnpm outdated --format json
+    timeout_seconds: 300
+    outdated: pnpm
 stuck_after: 3
 quality:
   coverage_new_code: 80

@@ -15,11 +15,11 @@ HelperUtils is a static website that installs as an app and works fully offline.
 | Core engine | Framework-free TS package `@helperutils/core`: tool = manifest + plugin, pure functions, no DOM or framework imports | — | Every later entry point (extension, desktop, editor, CLI) reuses it as-is |
 | Website | Next.js (App Router, Turbopack, Cache Components) + React | 16.5.0 / 19.3.1 | Biggest ecosystem; React UI reusable in the extension and VS Code webviews; tool pages pre-rendered for SEO |
 | PWA / offline | Serwist (`@serwist/next`) | 9.6 (added with the PWA feature) | Standard service-worker library for Next.js; all tools work offline |
-| On-device storage | IndexedDB via `idb` | 8.0 (added with the history/pins feature) | History, pins and session stay on the device; async; handles large inputs |
+| On-device storage | IndexedDB via `idb` | 8.0.4 | The theme now; history, pins and session later. Everything stays on the device; async; handles large inputs |
 | Backend, database, auth | None | — | An offline app for individual users needs none |
 | Hosting | Vercel, Hobby (free) | — | Native Next.js hosting on a CDN |
 | Unit tests | Vitest + `@vitest/coverage-v8` | 5.1.2 | Fast, TS-native, used in `core` and `tools` |
-| E2E / offline tests | Playwright (Chromium) | 1.65.2 | Real-browser tests, including offline and PWA install |
+| E2E / offline tests | Playwright (Chromium) | 1.65.2 | Real-browser tests, including offline and PWA install. `@axe-core/playwright` 4.14.1 (MPL-2.0, tests only) finds accessibility violations |
 | Lint / format | ESLint (flat config) + `typescript-eslint` / `eslint-config-next` + Prettier | 10.16.0 / 8.74.0 / 16.5.0 / 3.10.2 | Standard tooling. `eslint-config-next`'s plugins (import, react, jsx-a11y) declare ESLint ≤ 9 as a peer; it works with 10 (pnpm prints a peer warning). |
 | Git hooks | Lefthook | 2.2.4 | Prettier + ESLint on staged files before each commit |
 | CI / repo | GitHub + GitHub Actions | — | Free for public repos |
@@ -43,14 +43,15 @@ HelperUtils is a static website that installs as an app and works fully offline.
 helper-utils/
 ├── apps/
 │   └── web/                      @helperutils/web: Next.js site + PWA (Vercel)
-│       ├── app/                  routes only: / (placeholder now, later the workbench); later /[tool-id] (flat tool URLs), manifest, sw
-│       ├── src/features/         one folder per feature: palette, detect, history, pins, tool-runner
+│       ├── app/                  routes only: / (list of tools now, later the workbench), /[toolId] (one page per tool); later manifest, sw
+│       ├── src/features/         one folder per feature: tool-runner, theme; later palette, detect, history, pins
 │       ├── src/components/ui/    shared UI primitives
-│       ├── e2e/                  Playwright tests (home.spec.ts)
+│       ├── src/lib/device-db.ts      the only place that opens the on-device database
+│       ├── e2e/                  Playwright tests: home, json-formatter, theme, design, accessibility
 │       └── playwright.config.ts  runs against `next start` on port 3100
 ├── packages/
-│   ├── core/                     @helperutils/core: Tool + manifest types, defineTool, ToolRegistry (later: search, paste detection, runner)
-│   ├── tools/                    @helperutils/tools: manifests list + src/<category>/<tool-id>/{manifest.ts, run.ts, run.test.ts}
+│   ├── core/                     @helperutils/core: Tool + manifest types (options, sample, help, notes), defineTool, ToolRegistry (later: search, paste detection)
+│   ├── tools/                    @helperutils/tools: manifests list, loadTool + src/<category>/<tool-id>/{manifest.ts, run.ts, run.test.ts}
 │   └── config/                   @helperutils/config: tsconfig bases (base, library), ESLint flat config (base, node), Prettier config
 ├── zyroz/                        Zyroz workflows and docs (idea.md, techstack.md, tools.md = full tool catalog, decisions/)
 ├── idea.md                       product plan summary
@@ -59,6 +60,8 @@ helper-utils/
 └── .github/workflows/ci.yml      format check, lint, typecheck, test, build, e2e on every PR and every push to main or a release branch
 ```
 Later entry points are added as thin layers under `apps/`: `extension`, `desktop`, `vscode`, `cli`.
+
+ESLint refuses imports of React, Next.js and Node built-ins in `core` and `tools`, except in tests.
 
 Library packages build to `dist/` with `tsc` (`tsconfig.build.json`) and export `./dist/index.js`; Turborepo builds dependencies first (`dependsOn: ["^build"]`), and `pnpm dev` runs `tsc --watch` for them.
 
@@ -72,7 +75,7 @@ Library packages build to `dist/` with `tsc` (`tsconfig.build.json`) and export 
 
 ### Testing
 - **Unit tests (Vitest):** next to the code as `*.test.ts`. Every tool has at least one typical-input and one invalid-input test. At least 80% of new code is covered; the root `vitest.config.mts` sets up the coverage report.
-- **End-to-end tests (Playwright):** in `apps/web/e2e`, against a production build on port 3100, covering the palette, a tool page, and offline use after install (only the home page smoke test exists so far).
+- **End-to-end tests (Playwright):** in `apps/web/e2e`, against a production build on port 3100, covering the home page, tool pages, the theme, brand colours and fonts, and accessibility. The accessibility tests run on desktop (1440 px) and phone (390 px) in both themes; the rest run once, on a dark desktop. The palette and offline use follow with their features. The runs write `zyroz/.cache/ui/playwright.json` and `zyroz/.cache/design/design.json`, which Zyroz reads.
 
 ### Environments
 - Local development and production (Vercel) only. No environment variables or secrets are needed.
@@ -84,7 +87,7 @@ Library packages build to `dist/` with `tsc` (`tsconfig.build.json`) and export 
 - `.gitignore`: `node_modules`, `.next`, `.turbo`, `dist`, `coverage`, `playwright-report`, `test-results`, `*.tsbuildinfo`, `next-env.d.ts`, `.env*` (except `.env.example`), `.vercel`, and Zyroz's `zyroz/worklogs/`, `zyroz/logs/`, `zyroz/.cache/`.
 
 ## Design system
-- Tokens: CSS variables in `apps/web/app/globals.css` (values in `brand.md`; the workbench story adds them)
+- Tokens: CSS variables in `apps/web/app/globals.css` (values in `brand.md`)
 - Components: hand-written, plain CSS; shared ones in `apps/web/src/components/ui/`
 - Storybook: none
 

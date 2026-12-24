@@ -1,0 +1,116 @@
+.runner {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.runner button {
+  height: 30px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 10px 12px 0;
+}
+
+.choice {
+  border: 1px solid transparent;
+  color: var(--muted);
+}
+
+.choice[aria-pressed="true"] {
+  background: var(--highlight);
+  border-color: var(--control);
+  color: var(--text);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 12px 6px 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.label,
+.error {
+  flex: 1 1 160px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.error {
+  color: var(--error);
+}
+
+.input {
+  display: block;
+  width: calc(100% - 24px);
+  height: 180px;
+  min-height: 90px;
+  margin: 0 12px 6px;
+  padding: 8px 10px;
+  resize: vertical;
+  background: var(--bg);
+  border: 1px solid var(--control);
+  border-radius: 6px;
+  word-break: break-all;
+}
+
+.input,
+.result {
+  font-family: var(--font-code);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+.primary:hover {
+  background: var(--accent);
+}
+
+.primary:focus-visible {
+  outline-offset: 2px; /* The outline has the button's own colour. */
+}
+
+.primary:disabled {
+  background: var(--highlight);
+  color: var(--muted);
+  cursor: default;
+}
+
+.cut {
+  padding: 0 16px 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.result {
+  min-height: 140px;
+  max-height: 60vh;
+  overflow: auto;
+  padding: 10px 16px 16px;
+  border-top: 1px solid var(--line);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 820px), (pointer: coarse) {
+  .runner button {
+    height: 44px;
+    padding: 0 14px;
+  }
+}

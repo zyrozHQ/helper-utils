@@ -1,3 +1,10 @@
-export { defineTool, isValidToolId } from "./tool.js";
-export type { Tool, ToolManifest, ToolResult } from "./tool.js";
+export { defaultOptions, defineTool, isValidToolId } from "./tool.js";
+export type {
+  Tool,
+  ToolHelpSection,
+  ToolManifest,
+  ToolOption,
+  ToolOptionValues,
+  ToolResult,
+} from "./tool.js";
 export { ToolRegistry } from "./registry.js";

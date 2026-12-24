@@ -22,21 +22,22 @@ Individual developers are the only users. The app calls no external system. Sear
 flowchart TB
   subgraph web["apps/web"]
     workbench["Workbench at / (planned)"]
-    pages["Tool pages at /tool-id (planned)"]
+    pages["Home page and tool pages at /tool-id"]
     sw["Service worker (planned)"]
   end
-  core["packages/core: tool types and registry; search and paste detection planned"]
+  core["packages/core: tool types, options and registry; search and paste detection planned"]
   tools["packages/tools: one manifest and one plugin per tool"]
-  store[("IndexedDB on the device (planned)")]
+  store[("IndexedDB on the device: theme; history, pins and session planned")]
   workbench --> core
   pages --> core
   workbench --> tools
   pages --> tools
   tools --> core
   workbench --> store
+  pages -->|"theme"| store
 ```
 
-The workbench and the tool pages use the same engine and tools, so they behave the same. `core` and `tools` import no React, DOM or Node code. `packages/config` holds development presets only.
+The workbench and the tool pages use the same engine and tools, so they behave the same. Each tool page is built in advance with its sample and result in it, and then loads only its own tool's plugin. `core` and `tools` import no React, DOM or Node code. `packages/config` holds development presets only.
 
 ## Deployment
 
@@ -47,7 +48,7 @@ flowchart LR
   vercel -->|"static files"| browser["Browser or installed app"]
 ```
 
-Vercel serves static files only. The Vercel project is not set up yet.
+Every page is built in advance and served as a static file. The one exception is an address that matches no tool: the Next.js server renders the not-found page for it once and then caches it. No user data is involved. The Vercel project is not set up yet.
 
 ## Data flow
 

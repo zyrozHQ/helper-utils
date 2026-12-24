@@ -1,0 +1,34 @@
+[
+  {
+    "review_id": "rv-d903e3b8",
+    "step": "design",
+    "token_hash": "d2793d385a4f65f8e615b25920595a582e8ddafc077e1a543410f4e33ca47777",
+    "tree_hash": "8d81913dad615e0066baca08bce6eb56f4e154e4ad8cea4b49bd50ddbe57d674",
+    "started_at": "2026-12-24T17:51:09.088465+00:00",
+    "base": "b9c02e2e995cf1573e4fea74395d3b72bd69bfb0",
+    "status": "submitted",
+    "submitted_at": "2026-12-24T17:53:33.796507+00:00",
+    "summary_hash": "8f0572d03998b8f94f71a9b0f5a3b78bf8dbbd6f540bb46fb99b61572aba0c3b",
+    "verdict": "Ready. I found no blockers: the riskiest framework claims (static route, real 404, one chunk per tool) held in a test bu",
+    "kind": "plan",
+    "plan_hash": "ab3ca7a611eb9dcde541441f5a13c0e81b018a7e25a2923735f5c62543d23d87",
+    "accepted_by": "",
+    "accepted_reason": ""
+  },
+  {
+    "review_id": "rv-52846c52",
+    "step": "spec",
+    "token_hash": "d38c4890ea1566b90c840ca3340c0881e4b12492780c5eb124f525a65dee4c0f",
+    "tree_hash": "8d81913dad615e0066baca08bce6eb56f4e154e4ad8cea4b49bd50ddbe57d674",
+    "started_at": "2026-12-24T17:55:15.413913+00:00",
+    "base": "b9c02e2e995cf1573e4fea74395d3b72bd69bfb0",
+    "status": "submitted",
+    "submitted_at": "2026-12-24T17:58:23.320326+00:00",
+    "summary_hash": "9d6eb94f38962ae1c2fd714890d64f8c673619127c40367c074212b4ac15eabf",
+    "verdict": "Ready. I found no blockers. The approach works in a test build, including plugin retry and a 4.5 MB paste. Settle findin",
+    "kind": "plan",
+    "plan_hash": "9ba36e05e3614380340c0f7a0523ef682507b7fcbb55e72dcbf32dc22ab86b14",
+    "accepted_by": "",
+    "accepted_reason": ""
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "discovery": {
+    "kb_searches": 2,
+    "skills_validated": [],
+    "skills_executed": [],
+    "user_turns_captured": 0
+  },
+  "spec": {
+    "kb_searches": 0,
+    "skills_validated": [],
+    "skills_executed": [
+      "writing-plans"
+    ],
+    "user_turns_captured": 0
+  }
+}
