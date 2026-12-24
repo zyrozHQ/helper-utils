@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { parseJson } from "./parse.js";
-import { printJson } from "./print.js";
+import { parseJson } from "../../lib/json-parse.js";
+import { printJson } from "../../lib/json-print.js";
 import tool, { formatJson } from "./run.js";
 
 const run = (input: string, mode = "format") => tool.run(input, { mode });

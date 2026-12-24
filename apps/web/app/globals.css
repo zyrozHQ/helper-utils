@@ -156,3 +156,10 @@ button:hover {
   stroke: currentColor;
   stroke-width: 1.5;
 }
+
+/* Show code as typed: the code font would otherwise draw >= as one symbol. */
+code,
+pre,
+textarea {
+  font-variant-ligatures: none;
+}

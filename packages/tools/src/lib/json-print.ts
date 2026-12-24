@@ -1,4 +1,4 @@
-import type { JsonNode } from "./parse.js";
+import type { JsonNode } from "./json-parse.js";
 
 export type JsonMode = "format" | "minify" | "sort-keys";
 

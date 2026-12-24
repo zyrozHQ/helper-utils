@@ -7,3 +7,8 @@ export function plural(count: number, word: string, words = `${word}s`): string 
 export function characterNumber(text: string, position: number): number {
   return [...text.slice(0, position)].length + 1;
 }
+
+/** "20 million", or the plain number below a million. */
+export function largeNumber(count: number): string {
+  return count >= 1_000_000 ? `${count / 1_000_000} million` : String(count);
+}

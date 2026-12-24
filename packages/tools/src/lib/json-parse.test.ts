@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { JsonError, parseJson, positionToLineColumn } from "./parse.js";
+import { JsonError, parseJson, positionToLineColumn } from "./json-parse.js";
 
 /** "line:column message" of the mistake, or "valid". */
 function mistake(text: string): string {

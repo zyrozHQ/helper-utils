@@ -20,7 +20,7 @@ These can be built in any order once the first tool works.
 
 - [x] **Workbench:** tool list, tabs, one-click copy, and dark and light themes
 - [x] **Encoding:** Base64, URL, HTML entities
-- [ ] **Data and code:** JSON ↔ YAML, JSON → TypeScript, cURL → fetch, SQL formatter
+- [x] **Data and code:** JSON ↔ YAML, JSON → TypeScript, cURL → fetch, SQL formatter
 - [ ] **Security and numbers:** JWT decoder, SHA-256 / SHA-512 hashes, number bases
 - [ ] **Text and generators:** case converter, word counter, Lorem ipsum, UUID v4, passwords
 - [ ] **Time and reference:** Unix timestamps, cron expressions, HTTP status codes, IP / CIDR subnets
