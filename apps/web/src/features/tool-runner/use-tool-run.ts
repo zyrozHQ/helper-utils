@@ -9,14 +9,24 @@ import { loadTool } from "@helperutils/tools";
 const LARGE_INPUT = 100_000;
 const PAUSE_MS = 250;
 
+const NOTHING: ToolResult<string> = { ok: true, output: "" };
+
+interface Run {
+  input: string;
+  options: ToolOptionValues;
+  result: ToolResult<string>;
+}
+
 /**
  * Holds a tool's input and options, and runs the tool whenever they change. The tool's plugin
- * loads after the page appears; until then the page shows `initialResult`, made at build time.
+ * loads after the page appears; until then a tool page shows `initialResult`, made at build time.
  */
-export function useToolRun(manifest: ToolManifest, initialResult: ToolResult<string>) {
+export function useToolRun(manifest: ToolManifest, initialResult?: ToolResult<string>) {
   const [input, setInput] = useState(manifest.sample ?? "");
   const [options, setOptions] = useState<ToolOptionValues>(() => defaultOptions(manifest));
-  const [done, setDone] = useState({ input, options, result: initialResult });
+  const [done, setDone] = useState<Run | undefined>(
+    () => initialResult && { input, options, result: initialResult },
+  );
   const [tool, setTool] = useState<Tool>();
   const [attempt, setAttempt] = useState(1);
   const [failedAttempt, setFailedAttempt] = useState(0);
@@ -32,7 +42,7 @@ export function useToolRun(manifest: ToolManifest, initialResult: ToolResult<str
     };
   }, [manifest.id, attempt]);
 
-  const upToDate = done.input === input && done.options === options;
+  const upToDate = done?.input === input && done.options === options;
 
   useEffect(() => {
     if (!tool || upToDate) return;
@@ -65,7 +75,7 @@ export function useToolRun(manifest: ToolManifest, initialResult: ToolResult<str
     setInput,
     options,
     setOption: (id: string, value: string) => setOptions((all) => ({ ...all, [id]: value })),
-    result: done.result,
+    result: done?.result ?? NOTHING,
     state,
     retry: () => setAttempt((n) => n + 1),
   };

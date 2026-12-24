@@ -2,7 +2,7 @@
 
 What HelperUtils is building, in order. Plans can change, so this page gives an order and no dates.
 
-**Now:** the first tool, the JSON formatter, is built. The workbench is next.
+**Now:** the workbench is built, with the JSON formatter as its first tool. The other 24 tools are next.
 
 ## Version 1: the workbench and 25 tools
 
@@ -18,7 +18,7 @@ A free workbench that installs as an app and works offline. Nothing you type lea
 
 These can be built in any order once the first tool works.
 
-- [ ] **Workbench:** tool list, tabs, one-click copy, and dark and light themes
+- [x] **Workbench:** tool list, tabs, one-click copy, and dark and light themes
 - [ ] **Encoding:** Base64, URL, HTML entities
 - [ ] **Data and code:** JSON ↔ YAML, JSON → TypeScript, cURL → fetch, SQL formatter
 - [ ] **Security and numbers:** JWT decoder, SHA-256 / SHA-512 hashes, number bases

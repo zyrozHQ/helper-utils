@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import type { ToolManifest, ToolResult } from "@helperutils/core";
 import styles from "./tool-runner.module.css";
 import { useToolRun } from "./use-tool-run";
@@ -12,14 +12,20 @@ const COPIED_FOR_MS = 2000;
 
 const noSubscription = () => () => {};
 
-/** The standard tool layout: the input above the result. */
+/**
+ * The standard tool layout: the input above the result. A tool page gives it `initialResult`,
+ * made at build time. The workbench gives it `title`, and lets it fill its panel.
+ */
 export function ToolRunner({
   manifest,
   initialResult,
+  title,
 }: {
   manifest: ToolManifest;
-  initialResult: ToolResult<string>;
+  initialResult?: ToolResult<string>;
+  title?: string;
 }) {
+  const inputId = useId();
   const { input, setInput, options, setOption, result, state, retry } = useToolRun(
     manifest,
     initialResult,
@@ -89,28 +95,31 @@ export function ToolRunner({
   }
 
   return (
-    <div className={styles.runner} data-ready={ready}>
-      {manifest.options?.map((option) => (
-        <div key={option.id} role="group" aria-label={option.label} className={styles.options}>
-          {option.choices.map((choice) => (
-            <button
-              key={choice.value}
-              type="button"
-              className={styles.choice}
-              aria-pressed={options[option.id] === choice.value}
-              onClick={() => {
-                changed.current = true;
-                setOption(option.id, choice.value);
-              }}
-            >
-              {choice.label}
-            </button>
-          ))}
-        </div>
-      ))}
+    <div className={title ? `${styles.runner} ${styles.fill}` : styles.runner} data-ready={ready}>
+      <div className={styles.head}>
+        {title && <h2 className={styles.title}>{title}</h2>}
+        {manifest.options?.map((option) => (
+          <div key={option.id} role="group" aria-label={option.label} className={styles.options}>
+            {option.choices.map((choice) => (
+              <button
+                key={choice.value}
+                type="button"
+                className={styles.choice}
+                aria-pressed={options[option.id] === choice.value}
+                onClick={() => {
+                  changed.current = true;
+                  setOption(option.id, choice.value);
+                }}
+              >
+                {choice.label}
+              </button>
+            ))}
+          </div>
+        ))}
+      </div>
 
       <div className={styles.bar}>
-        <label htmlFor="tool-input" className={styles.label}>
+        <label htmlFor={inputId} className={styles.label}>
           Input
         </label>
         {manifest.sample !== undefined && (
@@ -123,7 +132,7 @@ export function ToolRunner({
         </button>
       </div>
       <textarea
-        id="tool-input"
+        id={inputId}
         className={styles.input}
         value={input}
         onChange={(event) => change(event.target.value)}
