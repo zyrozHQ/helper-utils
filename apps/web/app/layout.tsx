@@ -1,7 +1,8 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import { SiteHeader } from "../src/components/ui/site-header";
 import { shortcutScript } from "../src/features/command-bar/shortcut";
+import { AppUpdate } from "../src/features/offline/app-update";
 import "./globals.css";
 
 // Downloaded when the site is built and served by the site itself.
@@ -21,6 +22,8 @@ export const metadata: Metadata = {
     "Format JSON, decode a JWT, convert a timestamp, test a regex and more. Free, fast, and private: tools run in your browser.",
 };
 
+export const viewport: Viewport = { themeColor: "#121319" };
+
 /** Every page is built in advance; nothing is rendered per visitor. */
 export const ensureStatic = "navigation";
 
@@ -31,6 +34,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <script dangerouslySetInnerHTML={{ __html: shortcutScript }} />
         <SiteHeader />
         {children}
+        <AppUpdate />
       </body>
     </html>
   );

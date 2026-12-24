@@ -31,6 +31,8 @@ export default defineConfig({
   use: {
     baseURL: `http://localhost:${PORT}`,
     trace: "on-first-retry",
+    // The offline tests turn it on. Elsewhere it would answer requests before a test can.
+    serviceWorkers: "block",
   },
   projects,
   webServer: {

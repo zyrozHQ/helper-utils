@@ -23,7 +23,7 @@ flowchart TB
   subgraph web["apps/web"]
     workbench["Workbench at /"]
     pages["Tool pages at /tool-id"]
-    sw["Service worker (planned)"]
+    sw["Service worker: keeps the whole site on the device"]
   end
   core["packages/core: tool types, options, registry and search"]
   tools["packages/tools: one manifest and one plugin per tool, and paste detection"]
