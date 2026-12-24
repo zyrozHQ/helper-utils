@@ -1,0 +1,20 @@
+{
+  "docs": {
+    "status": "done",
+    "note": "README, idea, techstack, architecture and brand docs describe the base.",
+    "by": "unknown@example.com",
+    "at": "2026-12-24T17:34:29.199918+00:00"
+  },
+  "observability": {
+    "status": "not_needed",
+    "note": "Static offline site with no backend; nothing about its use is collected.",
+    "by": "unknown@example.com",
+    "at": "2026-12-24T17:34:29.212291+00:00"
+  },
+  "rollback": {
+    "status": "not_needed",
+    "note": "Nothing is deployed yet; a change is undone by reverting its commit.",
+    "by": "unknown@example.com",
+    "at": "2026-12-24T17:34:29.224169+00:00"
+  }
+}

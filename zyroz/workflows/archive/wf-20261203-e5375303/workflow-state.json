@@ -1,0 +1,74 @@
+{
+  "id": "wf-20261203-e5375303",
+  "type": "bootstrap",
+  "title": "Bootstrap HelperUtils base",
+  "description": "Set up the base of HelperUtils: idea, tech stack, codebase layout, local services; scaffold and verify. Existing inputs: idea.md and tools.md at repo root, plus the product plan Claude Doc (Idea, Tool catalog, Release plan tabs).",
+  "status": "completed",
+  "current_step_index": 7,
+  "created_at": "2026-12-03T18:04:12.753918+00:00",
+  "updated_at": "2026-12-24T17:36:29.572447+00:00",
+  "developer_name": "Unknown Developer",
+  "developer_email": "unknown@example.com",
+  "jira_issue": null,
+  "metadata": {
+    "approvals": [
+      {
+        "step": "scaffold",
+        "approved_by": "Project owner (confirmed in chat on 2026-12-24)",
+        "developer": "unknown@example.com",
+        "at": "2026-12-24T17:21:56.421841+00:00"
+      }
+    ],
+    "gate_warnings": [
+      {
+        "step": "ship",
+        "warnings": [
+          "No check writes a software bill of materials: add one with set_checks, e.g. syft dir:. -o cyclonedx-json=zyroz/.cache/sbom.cdx.json (or cdxgen -o zyroz/.cache/sbom.cdx.json .), set as a check with sbom: zyroz/.cache/sbom.cdx.json",
+          "The project has package lists (npm) but no dependency scan check: add one with set_checks (get_dependency_changes gives a Trivy check), or set dependency_scan: true on the project's own scanner's SARIF check (required from workflows started after this Zyroz version)"
+        ],
+        "at": "2026-12-24T17:36:20.304781+00:00"
+      }
+    ],
+    "work_log": {
+      "what_was_done": "Set up HelperUtils from idea to a published base: scope, stack, layout, scaffold, docs, brand guide, backlog, checks and repository. During the work the owner chose an IDE-style workbench for v1 and a fully offline app, so search logging and its backend were removed.",
+      "tests": "9/9 passing (8 unit, 1 e2e); engine coverage 100%; lint and typecheck pass",
+      "affected_files": [
+        "apps/web/ \u2014 Next.js website with a placeholder home page and a browser smoke test",
+        "packages/core/ \u2014 tool types, defineTool and ToolRegistry",
+        "packages/tools/ \u2014 empty tool list and its test",
+        "packages/config/ \u2014 shared TypeScript, ESLint and Prettier presets",
+        "vitest.config.mts \u2014 one coverage report for the engine packages",
+        "package.json, pnpm-lock.yaml, pnpm-workspace.yaml, turbo.json, lefthook.yml and other root config \u2014 monorepo tooling",
+        ".github/workflows/ci.yml \u2014 checks on every pull request and push to main",
+        "README.md, idea.md, LICENSE, AGENTS.md, CLAUDE.md, .clinerules, .cursor/rules/ \u2014 project and agent guides",
+        "zyroz/docs/ \u2014 idea, techstack, architecture, brand, tools and two decision records",
+        "zyroz/backlog/ \u2014 v1 epic and 15 stories",
+        "zyroz/profile.yaml, zyroz/rules/, zyroz/knowledge-base/ \u2014 profile, checks, quality bar, rules and three knowledge entries"
+      ],
+      "changelog": [
+        "Scaffolded the monorepo",
+        "Aligned the docs with the v1 PRD and kept offline use in v1",
+        "Dropped search logging and removed apps/api and packages/contracts",
+        "Added the architecture and brand docs and the v1 backlog",
+        "Set the quality bar and checks",
+        "Published the first commit to zyrozHQ/helper-utils",
+        "Added coverage measurement and opened pull request 1"
+      ],
+      "follow_ups": [
+        "Review and merge pull request 1 in zyrozHQ/helper-utils",
+        "Start story 1: format-json-on-its-own-page",
+        "Add a dependency scan check before story 1 ships (Trivy is not installed)",
+        "Set the security level: the owner agreed to standard, but the form could not be shown, so it is still strict",
+        "Start a new session so Zyroz picks up the developer's git email",
+        "Decide before release 2 what to do with catalog tools that need a network",
+        "Set up Vercel for the launch story"
+      ]
+    },
+    "completed_at": "2026-12-24T17:36:29.572447+00:00"
+  },
+  "owner_name": "Unknown Developer",
+  "owner_email": "unknown@example.com",
+  "branch": null,
+  "handovers": [],
+  "current_step_id": null
+}

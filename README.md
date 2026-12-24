@@ -137,6 +137,7 @@ Ctrl+C stops everything. There is no backend and there are no local services to 
 
 ```sh
 pnpm test         # Vitest in every package
+pnpm test:coverage  # the same tests, with a coverage report
 pnpm e2e          # builds the website, then runs Playwright against it
 pnpm lint         # ESLint
 pnpm typecheck    # TypeScript

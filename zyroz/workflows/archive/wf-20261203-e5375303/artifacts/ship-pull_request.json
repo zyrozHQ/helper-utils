@@ -1,0 +1,7 @@
+{
+  "workflow_id": "wf-20261203-e5375303",
+  "step_id": "ship",
+  "artifact_type": "pull_request",
+  "content": "## Commit\n- `eeffcb8` \"chore: scaffold the HelperUtils base (9/9 passing)\" on `main`: the repository's first commit, 109 files (the whole base).\n- `aee7f7e` \"test: measure unit test coverage (9/9 passing)\" on `chore/finish-bootstrap`: README.md, package.json, pnpm-lock.yaml, vitest.config.mts, zyroz/docs/techstack.md, zyroz/profile.yaml and this workflow's records.\n\n## Pull Request\nhttps://github.com/zyrozHQ/helper-utils/pull/1 (`chore/finish-bootstrap` into `main`)\n\nThe first commit has no pull request, because the repository had no earlier commit to compare with.\n",
+  "created_at": "2026-12-24T17:36:09.240726+00:00"
+}

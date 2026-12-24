@@ -18,7 +18,7 @@ HelperUtils is a static website that installs as an app and works fully offline.
 | On-device storage | IndexedDB via `idb` | 8.0 (added with the history/pins feature) | History, pins and session stay on the device; async; handles large inputs |
 | Backend, database, auth | None | — | An offline app for individual users needs none |
 | Hosting | Vercel, Hobby (free) | — | Native Next.js hosting on a CDN |
-| Unit tests | Vitest | 5.1.2 | Fast, TS-native, used in `core` and `tools` |
+| Unit tests | Vitest + `@vitest/coverage-v8` | 5.1.2 | Fast, TS-native, used in `core` and `tools` |
 | E2E / offline tests | Playwright (Chromium) | 1.65.2 | Real-browser tests, including offline and PWA install |
 | Lint / format | ESLint (flat config) + `typescript-eslint` / `eslint-config-next` + Prettier | 10.16.0 / 8.74.0 / 16.5.0 / 3.10.2 | Standard tooling. `eslint-config-next`'s plugins (import, react, jsx-a11y) declare ESLint ≤ 9 as a peer; it works with 10 (pnpm prints a peer warning). |
 | Git hooks | Lefthook | 2.2.4 | Prettier + ESLint on staged files before each commit |
@@ -71,7 +71,7 @@ Library packages build to `dist/` with `tsc` (`tsconfig.build.json`) and export 
 - Turborepo runs in strict env mode: environment variables reach tasks only if `turbo.json` declares them. `NEXT_PUBLIC_*` is declared for `build` and `dev`, although nothing uses it yet. Add new variables there.
 
 ### Testing
-- **Unit tests (Vitest):** next to the code as `*.test.ts`. Every tool has at least one typical-input and one invalid-input test.
+- **Unit tests (Vitest):** next to the code as `*.test.ts`. Every tool has at least one typical-input and one invalid-input test. At least 80% of new code is covered; the root `vitest.config.mts` sets up the coverage report.
 - **End-to-end tests (Playwright):** in `apps/web/e2e`, against a production build on port 3100, covering the palette, a tool page, and offline use after install (only the home page smoke test exists so far).
 
 ### Environments
@@ -118,6 +118,7 @@ Root pnpm scripts that run Turborepo (no Makefile).
 | `pnpm typecheck` | TypeScript type check (`next typegen && tsc --noEmit` in web) |
 | `pnpm format` / `pnpm format:check` | Prettier write / check |
 | `pnpm test` | Vitest in `core` and `tools` |
+| `pnpm test:coverage` | The same tests in one run, with a coverage report in `coverage/lcov.info`; this is Zyroz's `test` check |
 | `pnpm e2e` | Builds the website, then runs Playwright against `next start` on port 3100 |
 
 ## Alternatives considered
