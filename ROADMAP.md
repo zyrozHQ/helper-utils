@@ -2,7 +2,7 @@
 
 What HelperUtils is building, in order. Plans can change, so this page gives an order and no dates.
 
-**Now:** the workbench with its command bar, side by side view, pins and history, and all 25 tools are built. The rest of the workbench is next: the phone layout and offline use.
+**Now:** the workbench with its command bar, side by side view, pins, history and a phone layout, and all 25 tools are built. Offline use is next.
 
 ## Version 1: the workbench and 25 tools
 
@@ -32,7 +32,7 @@ These can be built in any order once the first tool works.
 - [x] **Command bar:** find a tool by name, or paste something and get the right tool
 - [x] **Side by side:** two tools at once, pinned tools, and tabs that are still there when you return
 - [x] **History:** reopen recent inputs, kept only on your device
-- [ ] **Phone layout:** one tool fills the screen
+- [x] **Phone layout:** one tool fills the screen
 - [ ] **Offline app:** install it and use every tool without a network
 
 ### 4. Launch
