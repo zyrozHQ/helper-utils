@@ -39,8 +39,16 @@ export interface ToolManifest {
   /** Where the tool runs. v1 ships only local tools. */
   runtime: "local";
   options?: readonly ToolOption[];
-  /** The input box, if it isn't many lines of text labelled "Input". */
-  field?: ToolField;
+  /**
+   * The input boxes, if not one box of text labelled "Input". A tool with several boxes gets
+   * their texts as one string; see `joinInputs`.
+   */
+  fields?: readonly ToolField[];
+  /**
+   * True if some input could keep the tool busy without end, as a slow regex does. Such a tool
+   * has to run where it can be stopped, away from the page.
+   */
+  canHang?: boolean;
   /** "generator": the tool has no input, and makes its result from its options alone. */
   layout?: "generator";
   /**
@@ -63,6 +71,26 @@ export type ToolResult<Output> =
 export interface Tool<Input = string, Output = string> {
   manifest: ToolManifest;
   run(input: Input, options: ToolOptionValues): ToolResult<Output> | Promise<ToolResult<Output>>;
+}
+
+/** Puts the texts of several input boxes in one string, so every tool takes one input. */
+export function joinInputs(texts: readonly string[]): string {
+  return texts.some((text) => text !== "") ? JSON.stringify(texts) : "";
+}
+
+/** The texts of `count` input boxes. Anything that `joinInputs` didn't make goes in the first. */
+export function splitInputs(input: string, count: number): string[] {
+  let texts: unknown;
+  try {
+    texts = JSON.parse(input);
+  } catch {
+    texts = undefined;
+  }
+  const isJoined =
+    Array.isArray(texts) &&
+    texts.length === count &&
+    texts.every((text): text is string => typeof text === "string");
+  return isJoined ? (texts as string[]) : [input, ...Array<string>(count - 1).fill("")];
 }
 
 const TOOL_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { defaultOptions, defineTool } from "./tool.js";
+import { defaultOptions, defineTool, joinInputs, splitInputs } from "./tool.js";
 import type { ToolManifest, ToolOption } from "./tool.js";
 
 const size: ToolOption = {
@@ -64,5 +64,25 @@ describe("defineTool", () => {
     expect(define([{ ...size, choices: [] }])).toThrow(/No choices/);
     expect(define([{ ...size, default: "huge" }])).toThrow(/not one of its choices/);
     expect(define([size, size])).toThrow(/Duplicate option/);
+  });
+});
+
+describe("several input boxes", () => {
+  it("travel as one string and come back", () => {
+    for (const texts of [
+      ["a", ""],
+      ["", '["x"]\n'],
+      ["é😀", "\\"],
+    ]) {
+      expect(splitInputs(joinInputs(texts), 2)).toEqual(texts);
+    }
+    expect(joinInputs(["", ""])).toBe("");
+    expect(splitInputs("", 2)).toEqual(["", ""]);
+  });
+
+  it("put any other text in the first box", () => {
+    for (const text of ["plain", "[1,2]", '["one"]', "{}"]) {
+      expect(splitInputs(text, 2)).toEqual([text, ""]);
+    }
   });
 });

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { defaultOptions } from "@helperutils/core";
 import type { Tool, ToolManifest, ToolOptionValues, ToolResult } from "@helperutils/core";
 import { loadTool } from "@helperutils/tools";
+import { runInWorker } from "./run-in-worker";
 
 /** Above this many characters, the tool waits for a pause in typing before it runs. */
 const LARGE_INPUT = 100_000;
@@ -50,10 +51,13 @@ export function useToolRun(manifest: ToolManifest, initialResult?: ToolResult<st
   useEffect(() => {
     if (!tool || upToDate) return;
     let current = true;
+    const stop = new AbortController();
     const run = async () => {
       let result: ToolResult<string>;
       try {
-        result = await tool.run(input, options);
+        result = manifest.canHang
+          ? await runInWorker(manifest.id, input, options, stop.signal)
+          : await tool.run(input, options);
       } catch {
         result = {
           ok: false,
@@ -66,9 +70,10 @@ export function useToolRun(manifest: ToolManifest, initialResult?: ToolResult<st
     if (timer === undefined) void run();
     return () => {
       current = false; // A newer input or option has taken over.
+      stop.abort();
       clearTimeout(timer);
     };
-  }, [tool, input, options, round, upToDate]);
+  }, [manifest, tool, input, options, round, upToDate]);
 
   const state: "ready" | "updating" | "load-failed" =
     failedAttempt === attempt ? "load-failed" : upToDate ? "ready" : "updating";

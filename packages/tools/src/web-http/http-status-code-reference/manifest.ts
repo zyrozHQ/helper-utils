@@ -7,7 +7,7 @@ export const manifest: ToolManifest = {
   category: "web-http",
   aliases: ["http codes", "404", "500", "response code", "status codes"],
   runtime: "local",
-  field: { label: "Search", kind: "line" },
+  fields: [{ label: "Search", kind: "line" }],
   help: [
     {
       heading: "The five groups",
