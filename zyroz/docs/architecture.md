@@ -27,7 +27,7 @@ flowchart TB
   end
   core["packages/core: tool types, options, registry and search"]
   tools["packages/tools: one manifest and one plugin per tool, and paste detection"]
-  store[("IndexedDB on the device: theme, pins and session; history planned")]
+  store[("IndexedDB on the device: theme, pins, session and history")]
   workbench --> core
   pages --> core
   workbench --> tools

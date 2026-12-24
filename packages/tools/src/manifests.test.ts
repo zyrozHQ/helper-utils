@@ -22,6 +22,11 @@ describe("tool manifests", () => {
     expect(result).toMatchObject({ ok: true });
   });
 
+  it("mark the tools that handle secrets", () => {
+    const secret = manifests.filter((manifest) => manifest.secret).map(({ id }) => id);
+    expect(secret).toEqual(["jwt-decoder", "password-generator"]);
+  });
+
   it("refuses an id that no tool has", async () => {
     await expect(loadTool("no-such-tool")).rejects.toThrow(/No tool/);
   });

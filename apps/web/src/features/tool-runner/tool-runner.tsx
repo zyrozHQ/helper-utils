@@ -5,6 +5,7 @@ import type { ReactNode } from "react";
 import type { ToolManifest, ToolResult } from "@helperutils/core";
 import { onToolRequest } from "../command-bar/open-tool";
 import type { OpenRequest } from "../command-bar/open-tool";
+import { useRecordInput } from "../history/use-record-input";
 import { InputBox, InputBoxes } from "./input-box";
 import { OptionControl } from "./option-control";
 import styles from "./tool-runner.module.css";
@@ -104,7 +105,10 @@ export function ToolRunner({
     return () => clearTimeout(timer);
   }, [copy]);
 
-  // Input that comes from the command bar.
+  const isWorthKeeping = state === "ready" && output !== "" && !isGenerator;
+  useRecordInput(manifest, isWorthKeeping ? input : undefined, options);
+
+  // Input that comes from the command bar or the history.
   const takeRequest = useEffectEvent(({ input: text, options: values }: OpenRequest) => {
     changed.current = true;
     if (text !== undefined && !isGenerator) setInput(text);

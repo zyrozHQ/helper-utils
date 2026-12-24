@@ -56,6 +56,8 @@ export interface ToolManifest {
    * must not be made ahead of time, because every visitor would get the same one.
    */
   varies?: boolean;
+  /** True if what goes in or comes out is often a secret. Its input is not remembered by default. */
+  secret?: boolean;
   /** Input the tool starts with, so its page shows a result at once. */
   sample?: string;
   /** Text shown under the tool on its page. */

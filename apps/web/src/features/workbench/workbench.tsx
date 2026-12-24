@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useEffectEvent, useRef } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import type { ToolResult } from "@helperutils/core";
-import { onOpenTool } from "../command-bar/open-tool";
+import { onOpenTool, openTool } from "../command-bar/open-tool";
+import { HistoryList } from "../history/history-list";
 import { ToolRunner } from "../tool-runner/tool-runner";
 import { close, show, toggleSplit } from "./bench";
 import { ToolList } from "./tool-list";
@@ -24,6 +25,7 @@ export function Workbench({
   const [bench, change] = useBench(firstTool);
   const [pins, setPinned] = usePins();
   const { tabs, active, beside, isSplit, seen } = bench;
+  const [showsHistory, setShowsHistory] = useState(false);
   const tabButtons = useRef(new Map<string, HTMLButtonElement>());
 
   const open = (id: string) => change((now) => show(now, id));
@@ -39,7 +41,18 @@ export function Workbench({
 
   return (
     <div className={styles.bench}>
-      <ToolList activeId={active} pins={pins} onOpen={open} />
+      <aside className={styles.side} aria-label="Tools and history">
+        <div role="group" aria-label="Side panel" className={styles.views}>
+          <button type="button" aria-pressed={!showsHistory} onClick={() => setShowsHistory(false)}>
+            Tools
+          </button>
+          <button type="button" aria-pressed={showsHistory} onClick={() => setShowsHistory(true)}>
+            History
+          </button>
+        </div>
+        <ToolList activeId={active} pins={pins} isHidden={showsHistory} onOpen={open} />
+        {showsHistory && <HistoryList onOpen={(request) => openTool(request, () => {})} />}
+      </aside>
       <main className={styles.main}>
         <h1 className="visually-hidden">HelperUtils workbench</h1>
         {tabs.length > 0 && (

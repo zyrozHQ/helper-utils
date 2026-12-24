@@ -49,11 +49,13 @@ function ToolLink({
 export function ToolList({
   activeId,
   pins,
+  isHidden,
   onOpen,
 }: {
   activeId?: string;
   /** The ids of the pinned tools, in the order they were pinned. */
   pins: readonly string[];
+  isHidden: boolean;
   onOpen: (id: string) => void;
 }) {
   const [filter, setFilter] = useState("");
@@ -77,9 +79,9 @@ export function ToolList({
   }
 
   return (
-    <nav className={styles.side} aria-label="Tools">
+    <nav className={styles.view} aria-label="Tools" hidden={isHidden}>
       <label className={styles.filter}>
-        <span>Tools</span>
+        <span className="visually-hidden">Tools</span>
         <input
           type="search"
           value={filter}

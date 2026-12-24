@@ -1,12 +1,14 @@
 import { openDB } from "idb";
 import type { DBSchema, IDBPDatabase } from "idb";
 
+import type { HistoryEntry } from "../features/history/history-store";
 import type { Session } from "../features/workbench/bench";
 
 export type Theme = "dark" | "light";
 
 interface DeviceDb extends DBSchema {
-  settings: { key: "theme"; value: Theme };
+  settings: { key: "theme" | "keepSecrets"; value: Theme | boolean };
+  history: { key: [tool: string, input: string]; value: HistoryEntry; indexes: { at: number } };
   session: { key: "last"; value: Session };
   pins: { key: "tools"; value: readonly string[] };
 }
@@ -29,12 +31,16 @@ async function connect(): Promise<IDBPDatabase<DeviceDb>> {
   const forget = () => {
     connection = undefined;
   };
-  const db = await openDB<DeviceDb>("helperutils", 2, {
+  const db = await openDB<DeviceDb>("helperutils", 3, {
     upgrade(database, oldVersion) {
       if (oldVersion < 1) database.createObjectStore("settings");
       if (oldVersion < 2) {
         database.createObjectStore("session");
         database.createObjectStore("pins");
+      }
+      if (oldVersion < 3) {
+        const history = database.createObjectStore("history", { keyPath: ["tool", "input"] });
+        history.createIndex("at", "at");
       }
     },
     blocking() {
