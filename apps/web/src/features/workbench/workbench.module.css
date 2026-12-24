@@ -13,7 +13,9 @@
 }
 
 .side svg,
-.tab svg {
+.tab svg,
+.split svg,
+.pin svg {
   fill: none;
   stroke: var(--muted);
   stroke-width: 1.6;
@@ -116,11 +118,49 @@
   min-width: 0;
 }
 
-.tabs {
+.strip {
   display: flex;
   flex: none;
-  overflow-x: auto;
+  align-items: center;
   border-bottom: 1px solid var(--line);
+}
+
+.tabs {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.split,
+.pin {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+}
+
+.split {
+  margin: 0 8px;
+}
+
+.split[aria-pressed="true"] svg,
+.pin[aria-pressed="true"] svg {
+  stroke: var(--accent);
+}
+
+.pin[aria-pressed="true"] svg {
+  fill: var(--accent);
+}
+
+.pinned {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 8px 0 26px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .tab {
@@ -143,7 +183,12 @@
   white-space: nowrap;
 }
 
-.tab[data-active="true"] button:first-child {
+.tab[data-beside="true"] {
+  background: var(--panel);
+}
+
+.tab[data-active="true"] button:first-child,
+.tab[data-beside="true"] button:first-child {
   color: var(--text);
 }
 
@@ -154,6 +199,12 @@
   height: 28px;
   margin-right: 4px;
   padding: 0;
+}
+
+.panels {
+  display: flex;
+  flex: 1;
+  min-height: 0;
 }
 
 .panel {
@@ -168,6 +219,21 @@
 
 .panel > * {
   min-width: 0;
+}
+
+/* Two halves of the same size, whatever is in them, with a line between. */
+.panels[data-split="true"] > :not([hidden]) {
+  flex: 1 1 0;
+  min-width: 0;
+  border-top: 2px solid transparent;
+}
+
+.panels[data-split="true"] > [data-active="true"] {
+  border-top-color: var(--accent);
+}
+
+.panels[data-split="true"] > :not([hidden]) ~ :not([hidden]) {
+  border-left: 1px solid var(--line);
 }
 
 .empty {
@@ -202,6 +268,12 @@
   .main {
     min-height: 640px;
   }
+
+  /* Too narrow for two tools: show the active one only. */
+  .split,
+  .panels[data-split="true"] > :not([data-active="true"]) {
+    display: none;
+  }
 }
 
 @media (max-width: 820px), (pointer: coarse) {
@@ -209,6 +281,12 @@
   .tree a,
   .filter input {
     min-height: 44px;
+  }
+
+  .split,
+  .pin {
+    width: 44px;
+    height: 44px;
   }
 
   .tab button,

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent, useId, useRef, useState, useSyncExternalStore } from "react";
+import type { ReactNode } from "react";
 import type { ToolManifest, ToolResult } from "@helperutils/core";
 import { onToolRequest } from "../command-bar/open-tool";
 import type { OpenRequest } from "../command-bar/open-tool";
@@ -26,10 +27,13 @@ export function ToolRunner({
   manifest,
   initialResult,
   title,
+  titleAction,
 }: {
   manifest: ToolManifest;
   initialResult?: ToolResult<string>;
   title?: string;
+  /** A button beside the title. */
+  titleAction?: ReactNode;
 }) {
   const inputId = useId();
   const {
@@ -140,6 +144,7 @@ export function ToolRunner({
     >
       <div className={styles.head}>
         {title && <h2 className={styles.title}>{title}</h2>}
+        {titleAction}
         {manifest.options?.map((option) => (
           <OptionControl
             key={option.id}
@@ -214,7 +219,12 @@ export function ToolRunner({
           Showing the first {DRAWN.toLocaleString("en-US")} characters. Copy includes everything.
         </p>
       )}
-      <div className={styles.result} role="region" aria-label="Result" tabIndex={0}>
+      <div
+        className={styles.result}
+        role="region"
+        aria-label={title ? `${title} result` : "Result"}
+        tabIndex={0}
+      >
         {ResultView && output !== "" ? (
           <ResultView output={output} input={resultInput} options={options} />
         ) : (

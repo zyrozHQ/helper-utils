@@ -42,7 +42,7 @@ test("finds a tool by name or alias and opens it with Enter", async ({ page }) =
   await expect(bar(page).getByRole("option")).toHaveText([/^UUID v4 generator/]);
   await page.keyboard.press("Enter");
   await expect(bar(page)).toBeHidden();
-  await expect(page.getByRole("region", { name: "UUID v4 generator" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "UUID v4 generator", exact: true })).toBeVisible();
 
   await page.keyboard.press("Meta+k");
   await expect(box(page)).toHaveValue("");
