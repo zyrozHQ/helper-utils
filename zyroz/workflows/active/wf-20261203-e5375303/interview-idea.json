@@ -1,0 +1,97 @@
+{
+  "workflow_id": "wf-20261203-e5375303",
+  "step_id": "idea",
+  "feature_summary": "Project: HelperUtils. Existing inputs in the folder: idea.md (summary of the product plan Claude Doc https://claude.ai/artifact/AeUMQrhT5fo6ymoEmU5cBN) and tools.md (catalog of 1,000 tools, 25 categories \u00d7 4 subcategories \u00d7 10, each with milestone/target week). The plan: a one-stop developer tools product (JSON formatter, JWT decoder, timestamp converter, regex tester...) reachable in under 3 seconds from wherever the developer is. One shared core tool engine (tool = manifest + plugin), with thin entry points: website + PWA, browser extension, Tauri desktop app with global hotkey, VS Code/JetBrains extension, CLI, Raycast/Alfred, public API. Principles: instant, everywhere, private (local-first, no input tracking), complete (unmet searches feed roadmap), connected (chains, workflows, history). Always free. Roadmap: Phase 1 Foundation (months 0-3): core engine, SEO site, PWA, Ctrl+K palette, 100 tools; M1 (week 6) = 25 most-used tools. Success metrics: time to result, weekly returning users, entry points per user, unmet searches, organic traffic per tool page.",
+  "proposed_design": "The base being bootstrapped targets Phase 1 / M1: an entry-point-agnostic core tool engine (manifest + plugin per tool, pure local functions) plus the SEO website/PWA with one page per tool and a Ctrl+K command palette, shipping the 25 M1 tools. Browser extension, desktop app, editor plugins, CLI, API, accounts/sync and teams are out of scope for the first version but the layout must leave room for them as thin shells over the core.",
+  "topics": [
+    {
+      "id": "problem",
+      "label": "Problem",
+      "hint": "What problem does this solve, and why now?",
+      "required": true
+    },
+    {
+      "id": "users",
+      "label": "Target Users",
+      "hint": "Who uses it? Roles, how many, technical level, where they use it (web, mobile, CLI, API).",
+      "required": true
+    },
+    {
+      "id": "core_features",
+      "label": "Core Features (MVP)",
+      "hint": "The smallest set of features that makes the first version useful.",
+      "required": true
+    },
+    {
+      "id": "out_of_scope",
+      "label": "Out of Scope",
+      "hint": "What the first version deliberately does not do.",
+      "required": true
+    },
+    {
+      "id": "success_criteria",
+      "label": "Success Criteria",
+      "hint": "How the user will know the first version works (usage, a demo, a deadline).",
+      "required": true
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "hint": "",
+      "required": false
+    }
+  ],
+  "artifact": "idea_qa_log",
+  "awaiting_answer": false,
+  "current_question_id": null,
+  "questions": [
+    {
+      "id": "q-1",
+      "question": "The plan defines the problem as: developers waste time and break their flow hunting for one-off tools (JSON formatting, JWT decoding, timestamps\u2026) across scattered, ad-heavy, often privacy-unsafe sites, and nothing gets them a result in under 3 seconds from wherever they already are. Is that the problem statement to use, or would you change or add anything, including why now?",
+      "topic": "problem",
+      "asked_at": "2026-12-03T18:04:29.154015+00:00",
+      "answer": "Use the same problem statement as proposed: developers lose time and focus hunting for one-off tools across scattered, ad-heavy, often privacy-unsafe sites, and nothing gets them a result in under 3 seconds from wherever they already are. (No separate \"why now\" given.)",
+      "answered_at": "2026-12-03T18:06:23.554448+00:00"
+    },
+    {
+      "id": "q-2",
+      "question": "Target users: software developers of all levels (frontend, backend, DevOps, students) who reach the first version through Google search and the website/PWA on desktop browsers, anonymous with no sign-up. Is that right, or is there a narrower group to design for first (e.g. web/JS developers) or should mobile web matter for v1?",
+      "topic": "users",
+      "asked_at": "2026-12-03T18:06:27.654601+00:00",
+      "answer": "Yes, all developers. It's a website with PWA capability, which lets users install it as a desktop app.",
+      "answered_at": "2026-12-03T18:07:30.027332+00:00"
+    },
+    {
+      "id": "q-3",
+      "question": "Core MVP features, proposed: (1) core tool engine where each tool is a manifest + plugin and runs locally in the browser; (2) the 25 M1 tools; (3) one SEO-friendly page per tool plus a home page listing tools by category; (4) Ctrl+K command palette to search and jump to any tool; (5) installable PWA that works offline; (6) auto-detect pasted input to suggest the right tool; (7) on-device history of recent inputs and pinned tools; (8) logging of unmet searches (the query only, never tool input). Keep all 8, or trim/add any?",
+      "topic": "core_features",
+      "asked_at": "2026-12-03T18:07:30.063357+00:00",
+      "answer": "Keep all 8: (1) core tool engine, manifest + plugin, local in browser; (2) 25 M1 tools; (3) SEO page per tool + category home page; (4) Ctrl+K command palette; (5) installable offline PWA; (6) auto-detect pasted input; (7) on-device history and pinned tools; (8) unmet-search logging (query only).",
+      "answered_at": "2026-12-03T18:08:09.816600+00:00"
+    },
+    {
+      "id": "q-4",
+      "question": "Out of scope for v1, proposed: browser extension, native desktop app (Tauri) and global hotkey, VS Code/JetBrains extensions, CLI, Raycast/Alfred, public API, user accounts and sync, saved workflows/tool chains, team workspaces, server-side tools (DNS lookup, headers inspector, API tester), tools beyond M1, and any monetization (ads, sponsorship). Agree, or should anything move into v1?",
+      "topic": "out_of_scope",
+      "asked_at": "2026-12-03T18:08:09.849861+00:00",
+      "answer": "Agree, keep all out of v1: browser extension, native Tauri desktop app + global hotkey, VS Code/JetBrains extensions, CLI, Raycast/Alfred, public API, accounts and sync, saved workflows/tool chains, team workspaces, server-side tools, tools beyond M1, any monetization.",
+      "answered_at": "2026-12-03T18:08:33.957516+00:00"
+    },
+    {
+      "id": "q-5",
+      "question": "Success criteria for v1, proposed: (a) all 25 M1 tools live by week 6 from project start; (b) open \u2192 paste \u2192 result in under 3 seconds (page load under 1s on a typical connection, tool output effectively instant); (c) every tool works offline once the PWA is installed and no tool input leaves the device; (d) each tool page is indexable (Lighthouse SEO and performance scores \u2265 90). Use these, or change any (e.g. add a traffic or returning-user target)?",
+      "topic": "success_criteria",
+      "asked_at": "2026-12-03T18:08:33.991629+00:00",
+      "answer": "Approved as proposed: (a) 25 M1 tools live by week 6; (b) open\u2192paste\u2192result under 3s, page load under 1s, instant output; (c) works offline after PWA install, no tool input leaves the device; (d) every tool page indexable, Lighthouse SEO and performance \u2265 90.",
+      "answered_at": "2026-12-03T18:09:11.477157+00:00"
+    }
+  ],
+  "topic_coverage": {
+    "problem": 1,
+    "users": 1,
+    "core_features": 1,
+    "out_of_scope": 1,
+    "success_criteria": 1
+  },
+  "started_at": "2026-12-03T18:04:26.056950+00:00"
+}

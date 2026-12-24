@@ -1,0 +1,12 @@
+# Runs on staged files only. Installed by `pnpm install` (the prepare script runs `lefthook install`).
+pre-commit:
+  parallel: true
+  jobs:
+    - name: prettier
+      glob: "*.{js,mjs,cjs,ts,tsx,json,md,css,yml,yaml}"
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    - name: eslint
+      glob: "{apps,packages}/**/*.{js,mjs,ts,tsx}"
+      # ESLint 10 finds the nearest eslint.config.* for each file, so each package's config applies.
+      run: pnpm exec eslint --max-warnings 0 --no-warn-ignored {staged_files}

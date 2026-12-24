@@ -1,0 +1,8 @@
+{
+  "extends": "@helperutils/config/tsconfig/library.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "noEmit": true
+  },
+  "include": ["src"]
+}

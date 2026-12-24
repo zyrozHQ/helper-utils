@@ -1,0 +1,128 @@
+{
+  "workflow_id": "wf-20261203-e5375303",
+  "step_id": "stack",
+  "feature_summary": "Approved brief (zyroz/docs/idea.md): v1 is a static SEO website + installable offline PWA with the 25 M1 developer tools running locally in the browser, Ctrl+K palette, paste auto-detect, on-device history/pins, and unmet-search logging (query only). No accounts, no server-side tools. Core engine must be entry-point-agnostic so a browser extension, Tauri desktop app, VS Code extension, CLI and API can be thin shells later; it grows to 1,000 tools. Local machine: Node v20.19.2 (end of life since April 2026), pnpm 10.34.6, Docker 29.4.3; no Rust, Bun or Deno.",
+  "proposed_design": "TypeScript everywhere on Node 24 LTS, pnpm workspaces monorepo. Core engine = framework-free TS package (tool manifest + plugin, pure functions, no DOM), reusable later by CLI (Node), extension and Tauri (webview). Website = Astro (static pre-rendering of one page per tool for SEO, small interactive islands) with Preact or React islands, plus a PWA service worker (vite-pwa). On-device storage = IndexedDB. Unmet-search logging = a single tiny serverless endpoint (e.g. Cloudflare Worker) or privacy-friendly analytics custom event. Hosting = static CDN (Cloudflare Pages). No auth. Tests: Vitest for tools, Playwright for e2e/offline.",
+  "topics": [
+    {
+      "id": "language_runtime",
+      "label": "Language & Runtime",
+      "hint": "Main language(s) and runtime versions (e.g. TypeScript on Node 22, Python 3.12).",
+      "required": true
+    },
+    {
+      "id": "frameworks",
+      "label": "Frameworks",
+      "hint": "Backend, frontend, mobile or CLI frameworks the features need.",
+      "required": true
+    },
+    {
+      "id": "data_storage",
+      "label": "Data Storage",
+      "hint": "Database(s) and why (relational, document, key-value, search, files).",
+      "required": true
+    },
+    {
+      "id": "auth_integrations",
+      "label": "Auth & Integrations",
+      "hint": "How users sign in; third-party APIs or services the MVP depends on.",
+      "required": true
+    },
+    {
+      "id": "hosting_deployment",
+      "label": "Hosting & Deployment",
+      "hint": "Where it will run later; anything that constrains the stack now.",
+      "required": true
+    },
+    {
+      "id": "team_constraints",
+      "label": "Team & Constraints",
+      "hint": "Skills the team already has, budget, licensing, company standards.",
+      "required": true
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "hint": "",
+      "required": false
+    }
+  ],
+  "artifact": "stack_qa_log",
+  "awaiting_answer": false,
+  "current_question_id": null,
+  "questions": [
+    {
+      "id": "q-1",
+      "question": "Language & runtime. Options: (A) TypeScript everywhere on Node 24 LTS with pnpm workspaces, so one language runs in the browser, the extension, the desktop webview and the CLI (recommended); (B) TypeScript but stay on your installed Node 20 (it is past end of life, so no security fixes); (C) core in Rust compiled to WebAssembly with a TypeScript UI, which is faster for heavy tools but slower to build 1,000 tools in and needs a Rust toolchain. Which do you want?",
+      "topic": "language_runtime",
+      "asked_at": "2026-12-03T18:11:46.398433+00:00",
+      "answer": "Option A: TypeScript on Node 24 LTS, as a monorepo using Nx or Turborepo (choice of the two still open).",
+      "answered_at": "2026-12-03T18:13:36.279478+00:00"
+    },
+    {
+      "id": "q-2",
+      "question": "Monorepo tool. (A) Turborepo on top of pnpm workspaces: small and simple, just caches and runs package scripts in the right order, and each package keeps its own normal config; easy to add later entry points as packages (recommended). (B) Nx: more powerful (generators, module-boundary lint rules, affected-only builds, plugins for Vite/Playwright), but more config and more Nx-specific conventions to learn. Which one?",
+      "topic": "frameworks",
+      "asked_at": "2026-12-03T18:13:36.312380+00:00",
+      "answer": "A: Turborepo on top of pnpm workspaces.",
+      "answered_at": "2026-12-03T18:13:59.514761+00:00"
+    },
+    {
+      "id": "q-3",
+      "question": "Website framework (the core engine stays framework-free either way). (A) Astro with Preact islands: pre-renders every tool page to plain HTML for SEO and sub-1s loads, ships JS only for the interactive tool widget and palette; Preact keeps bundles tiny and its components can be reused in the extension popup later (recommended). (B) Astro with React islands: same SEO/speed model, larger bundles but the biggest ecosystem (e.g. Monaco/CodeMirror wrappers, UI kits). (C) SvelteKit with static prerendering: very small, fast output and one framework for routing + UI, but a smaller ecosystem and the UI is less reusable in a VS Code webview/extension. Which one?",
+      "topic": "frameworks",
+      "asked_at": "2026-12-03T18:13:59.545800+00:00",
+      "answer": "Next.js (App Router, static export) with React, plus Serwist for the PWA service worker/offline. Chosen over Astro+Preact, Astro+React and SvelteKit after discussing trade-offs: bigger ecosystem and React reuse for later extension/VS Code webviews, at the cost of more baseline JS per page and a third-party PWA library.",
+      "answered_at": "2026-12-03T18:15:27.097057+00:00"
+    },
+    {
+      "id": "q-4",
+      "question": "Data storage. v1 has no server database: history and pins live on the device, and unmet searches go to a small endpoint. On-device options: (A) IndexedDB through the small 'idb-keyval'/'idb' wrapper: async, holds large inputs, works in the PWA and later in the browser extension (recommended); (B) Dexie on IndexedDB: adds queries and indexes, useful for searchable history at 1,000s of entries, slightly bigger; (C) localStorage: simplest but synchronous, about 5 MB, and blocks the page with big inputs. For unmet searches: (1) a serverless function writing to a hosted key-value/SQL store (e.g. Cloudflare Worker + D1, or Vercel function + KV) (recommended), or (2) privacy-friendly analytics custom events (Plausible/Umami), no backend code. Which for each?",
+      "topic": "data_storage",
+      "asked_at": "2026-12-03T18:15:27.130226+00:00",
+      "answer": "On-device: IndexedDB via the 'idb' wrapper for history and pins. Unmet searches: build our own in v1 instead of third-party analytics (Umami/PostHog/GA4 considered and rejected): an API hosted on Render, called from the Next.js app. Reverses the earlier \"no backend\" preference for this one feature. Server-side store and API shape to settle under hosting.",
+      "answered_at": "2026-12-03T18:21:54.878082+00:00"
+    },
+    {
+      "id": "q-5",
+      "question": "Hosting on Render for the unmet-search API. (A) Two Render services: the Next.js site as a Render Static Site (static export, CDN, free) + a small separate Node/TypeScript API web service (e.g. Fastify or Hono) in the monorepo, writing to Render Postgres; the site stays fully static and offline-first, and the API later grows into the public API (recommended). (B) One Render web service running Next.js as a Node server with a Route Handler (/api/unmet-search) + Render Postgres: one deploy, but every page is then served by a Node server instead of a CDN, which works against sub-1s loads and spins down on the free plan. Notes for both: Render's free web service sleeps after ~15 min idle (first call takes ~1 min, fine for fire-and-forget logging), and free Postgres expires after 30 days, so the database needs the paid plan (~$6-7/month) or a free external Postgres (e.g. Neon). Which setup, and which database?",
+      "topic": "hosting_deployment",
+      "asked_at": "2026-12-03T18:21:54.908732+00:00",
+      "answer": "Next.js site hosted on Vercel (free Hobby plan). Unmet-search API is a separate service hosted on Render (free plan). Stay on free plans; if limits are exhausted, plan a move to other cloud services later.",
+      "answered_at": "2026-12-03T18:24:02.464013+00:00"
+    },
+    {
+      "id": "q-6",
+      "question": "Database for the unmet-search API, staying free. Render's free Postgres is deleted after 30 days, so it isn't a lasting free option. (A) Neon free Postgres: serverless Postgres with a permanent free tier, standard Postgres so moving later is easy (recommended). (B) Supabase free Postgres: also permanent free, but projects pause after a week with no activity. (C) Render free Postgres anyway, accepting it must be recreated/upgraded every 30 days. Which one?",
+      "topic": "data_storage",
+      "asked_at": "2026-12-03T18:24:02.496432+00:00",
+      "answer": "MongoDB Atlas (MongoDB cloud) free tier for the unmet-search data, chosen over Neon, Supabase and Render Postgres.",
+      "answered_at": "2026-12-03T18:24:17.142749+00:00"
+    },
+    {
+      "id": "q-7",
+      "question": "Auth & integrations. Users never sign in (no accounts in v1). The only open question is protecting the public unmet-search endpoint from spam, since anyone can call it. Options: (A) no auth, plus server-side guards: CORS limited to the HelperUtils domain, per-IP rate limiting, short max length on the query, and storing only the normalized query text + a count (recommended); (B) the same plus a bot check such as Cloudflare Turnstile (free), which adds a third-party script and a little latency; (C) nothing beyond basic validation for now. Any other third-party services the MVP must integrate with?",
+      "topic": "auth_integrations",
+      "asked_at": "2026-12-03T18:24:17.175697+00:00",
+      "answer": "A: no user auth; protect the unmet-search endpoint with CORS limited to the HelperUtils domain, per-IP rate limiting, max query length, and storing only normalized query text + count (no IPs). No other third-party integrations in v1.",
+      "answered_at": "2026-12-03T18:24:50.848167+00:00"
+    },
+    {
+      "id": "q-8",
+      "question": "Team & constraints. Proposed: you as a solo developer (with AI help), $0 budget on free tiers, code license MIT (or keep it private/proprietary for now?), and default tooling: Vitest for unit tests, Playwright for end-to-end/offline tests, ESLint + Prettier, GitHub + GitHub Actions for CI. Is that right, and which license?",
+      "topic": "team_constraints",
+      "asked_at": "2026-12-03T18:24:50.882095+00:00",
+      "answer": "Confirmed: solo developer with AI help, $0 budget on free tiers, MIT license, tooling Vitest + Playwright + ESLint + Prettier, GitHub + GitHub Actions CI.",
+      "answered_at": "2026-12-03T18:25:15.433204+00:00"
+    }
+  ],
+  "topic_coverage": {
+    "language_runtime": 1,
+    "frameworks": 2,
+    "data_storage": 2,
+    "auth_integrations": 1,
+    "hosting_deployment": 1,
+    "team_constraints": 1
+  },
+  "started_at": "2026-12-03T18:11:46.370242+00:00"
+}

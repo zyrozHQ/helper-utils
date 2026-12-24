@@ -1,0 +1,4 @@
+# Managed by Zyroz — machine-local files, never commit
+.cache/
+logs/
+worklogs/

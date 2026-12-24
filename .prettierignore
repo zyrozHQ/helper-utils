@@ -1,0 +1,15 @@
+pnpm-lock.yaml
+.next
+dist
+coverage
+playwright-report
+test-results
+.turbo
+zyroz
+idea.md
+# Managed by Zyroz / framework tools
+AGENTS.md
+CLAUDE.md
+.clinerules
+.cursor
+apps/web/AGENTS.md

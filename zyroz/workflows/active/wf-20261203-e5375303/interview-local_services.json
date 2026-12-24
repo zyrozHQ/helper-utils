@@ -1,0 +1,97 @@
+{
+  "workflow_id": "wf-20261203-e5375303",
+  "step_id": "local_services",
+  "feature_summary": "Stack: Next.js web (Vercel) + Hono API (Render) + MongoDB Atlas; IndexedDB on device. Already decided in layout step: no local Docker MongoDB; a separate dev Atlas cluster for local development and tests (tests use a helperutils_test database), a separate prod Atlas cluster for Render, in two Atlas projects. Secrets in git-ignored .env files with committed .env.example. Docker 29 installed but not needed. Only backing service implied: MongoDB. Rate limiting for the single API endpoint can be in-memory (one Render instance), so no Redis. No queue, mail, object storage or cache.",
+  "proposed_design": "Services: MongoDB only, as the hosted dev Atlas cluster (no Docker, no native install). Processes run natively via Turborepo: web on http://localhost:3000 (next dev), api on http://localhost:8787 (tsx watch). Config: apps/api/.env (MONGODB_URI, MONGODB_DB=helperutils_dev, PORT=8787, ALLOWED_ORIGINS=http://localhost:3000, RATE_LIMIT_PER_MINUTE=30), apps/web/.env.local (NEXT_PUBLIC_API_URL=http://localhost:8787); .env.example files committed. Data: no seed data needed beyond a unique index on the normalized query, created by an idempotent `db:setup` script at API startup; `db:reset` drops the dev database's collections. Commands: pnpm install, pnpm dev, pnpm build, pnpm lint, pnpm typecheck, pnpm test, pnpm e2e, pnpm --filter api db:reset.",
+  "topics": [
+    {
+      "id": "services_needed",
+      "label": "Services Needed",
+      "hint": "Which backing services the MVP needs locally, and which can be mocked or skipped.",
+      "required": true
+    },
+    {
+      "id": "run_mode",
+      "label": "How Services Run",
+      "hint": "Docker Compose, native installs (brew/apt/winget), or hosted dev services (e.g. a cloud database branch).",
+      "required": true
+    },
+    {
+      "id": "configuration",
+      "label": "Configuration & Secrets",
+      "hint": "Environment variables, .env files, how secrets reach a developer.",
+      "required": true
+    },
+    {
+      "id": "data_seeding",
+      "label": "Data & Seeding",
+      "hint": "Migrations, seed data, resetting to a clean state.",
+      "required": true
+    },
+    {
+      "id": "dev_commands",
+      "label": "Developer Commands",
+      "hint": "The commands to start, stop, reset, run tests (make, npm scripts, just, task, ...).",
+      "required": true
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "hint": "",
+      "required": false
+    }
+  ],
+  "artifact": "services_qa_log",
+  "awaiting_answer": false,
+  "current_question_id": null,
+  "questions": [
+    {
+      "id": "q-1",
+      "question": "Services needed locally: the only backing service is MongoDB (for the unmet-search API). Rate limiting can be in-memory in the API process (Render free runs one instance), so no Redis; no queue, mail, cache or file storage in v1. Also, the website should run fully without the API (palette just skips logging if the API is down), so front-end-only work needs no services at all. Agree, or is there any other service you want available locally?",
+      "topic": "services_needed",
+      "asked_at": "2026-12-03T18:32:52.712206+00:00",
+      "answer": "Agree: MongoDB is the only backing service. In-memory rate limiting in the API (no Redis); no queue, mail, cache or file storage. Website runs fully without the API.",
+      "answered_at": "2026-12-03T18:33:13.215920+00:00"
+    },
+    {
+      "id": "q-2",
+      "question": "How services run locally. You already chose a hosted dev Atlas cluster for MongoDB. Confirming the trade-offs before we lock it in: (A) hosted dev Atlas cluster (your choice): nothing to install and the same engine as production, but local dev and the API tests need internet, and the free cluster is shared by any other developer; (B) add an optional Docker Compose MongoDB as an offline fallback (`pnpm db:local`), switching by changing MONGODB_URI; (C) native install via Homebrew. The web and API processes themselves run natively with Node 24 through Turborepo (no containers). Keep A only, or A with the B fallback?",
+      "topic": "run_mode",
+      "asked_at": "2026-12-03T18:33:13.248542+00:00",
+      "answer": "A: hosted dev Atlas cluster only, no Docker or native MongoDB fallback. Web and API run natively on Node 24 via Turborepo.",
+      "answered_at": "2026-12-03T18:33:35.095953+00:00"
+    },
+    {
+      "id": "q-3",
+      "question": "Configuration & secrets. Proposed variables, with committed .env.example files holding placeholders only: apps/api/.env \u2192 MONGODB_URI (dev Atlas connection string), MONGODB_DB=helperutils_dev (tests use helperutils_test), PORT=8787, ALLOWED_ORIGINS=http://localhost:3000, RATE_LIMIT_PER_MINUTE=30, MAX_QUERY_LENGTH=100; apps/web/.env.local \u2192 NEXT_PUBLIC_API_URL=http://localhost:8787. The API validates its env with Zod at startup and fails fast with a clear message. You copy the dev Atlas connection string into apps/api/.env by hand (it's never committed); production values are set in Render and Vercel dashboards. Look right?",
+      "topic": "configuration",
+      "asked_at": "2026-12-03T18:33:35.127697+00:00",
+      "answer": "Approved: apps/api/.env with MONGODB_URI, MONGODB_DB=helperutils_dev (tests helperutils_test), PORT=8787, ALLOWED_ORIGINS=http://localhost:3000, RATE_LIMIT_PER_MINUTE=30, MAX_QUERY_LENGTH=100; apps/web/.env.local with NEXT_PUBLIC_API_URL=http://localhost:8787; committed .env.example placeholders; Zod env validation at API startup; dev Atlas URI pasted by hand; prod values in Render/Vercel dashboards.",
+      "answered_at": "2026-12-03T18:34:07.151648+00:00"
+    },
+    {
+      "id": "q-4",
+      "question": "Data & seeding. MongoDB has no schema migrations; the API needs one collection, unmet_searches, with documents { query (normalized, unique), count, firstSeen, lastSeen }. Proposed: (1) an idempotent setup that creates the unique index on query when the API starts (safe to run every time, also on prod); (2) no seed data, since the collection fills itself as people search; (3) `pnpm --filter @helperutils/api db:reset` drops the collections in the dev database only, and refuses to run if MONGODB_DB doesn't end in _dev or _test, so it can never wipe production. Look right?",
+      "topic": "data_seeding",
+      "asked_at": "2026-12-03T18:34:07.183005+00:00",
+      "answer": "Approved: one collection unmet_searches {query (normalized, unique), count, firstSeen, lastSeen}; idempotent unique-index setup at API startup; no seed data; db:reset drops collections only when MONGODB_DB ends in _dev or _test.",
+      "answered_at": "2026-12-03T18:34:26.975107+00:00"
+    },
+    {
+      "id": "q-5",
+      "question": "Developer commands, as pnpm scripts at the repo root running Turborepo (no Makefile): `pnpm install` (also installs Lefthook hooks); `pnpm dev` (web on :3000 + API on :8787, Ctrl+C stops both); `pnpm dev --filter @helperutils/web` (website only, no services needed); `pnpm build`; `pnpm lint`; `pnpm typecheck`; `pnpm test` (Vitest everywhere; API tests use helperutils_test); `pnpm e2e` (Playwright against a production build); `pnpm format`; `pnpm db:reset` (dev database only). Plus `nvm use` / `.nvmrc` to pick Node 24. Look right, or do you want a Makefile/justfile wrapper instead?",
+      "topic": "dev_commands",
+      "asked_at": "2026-12-03T18:34:27.002166+00:00",
+      "answer": "Approved: root pnpm scripts over Turborepo, no Makefile: pnpm install, dev, dev --filter @helperutils/web, build, lint, typecheck, format, test, e2e, db:reset; .nvmrc pins Node 24.",
+      "answered_at": "2026-12-03T18:34:41.209342+00:00"
+    }
+  ],
+  "topic_coverage": {
+    "services_needed": 1,
+    "run_mode": 1,
+    "configuration": 1,
+    "data_seeding": 1,
+    "dev_commands": 1
+  },
+  "started_at": "2026-12-03T18:32:52.676590+00:00"
+}

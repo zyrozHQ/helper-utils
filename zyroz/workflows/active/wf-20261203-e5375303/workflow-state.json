@@ -1,0 +1,28 @@
+{
+  "id": "wf-20261203-e5375303",
+  "type": "bootstrap",
+  "title": "Bootstrap HelperUtils base",
+  "description": "Set up the base of HelperUtils: idea, tech stack, codebase layout, local services; scaffold and verify. Existing inputs: idea.md and tools.md at repo root, plus the product plan Claude Doc (Idea, Tool catalog, Release plan tabs).",
+  "status": "in_progress",
+  "current_step_index": 6,
+  "created_at": "2026-12-03T18:04:12.753918+00:00",
+  "updated_at": "2026-12-24T17:25:19.500663+00:00",
+  "developer_name": "Unknown Developer",
+  "developer_email": "unknown@example.com",
+  "jira_issue": null,
+  "metadata": {
+    "approvals": [
+      {
+        "step": "scaffold",
+        "approved_by": "Project owner (confirmed in chat on 2026-12-24)",
+        "developer": "unknown@example.com",
+        "at": "2026-12-24T17:21:56.421841+00:00"
+      }
+    ]
+  },
+  "owner_name": "Unknown Developer",
+  "owner_email": "unknown@example.com",
+  "branch": null,
+  "handovers": [],
+  "current_step_id": "ship"
+}

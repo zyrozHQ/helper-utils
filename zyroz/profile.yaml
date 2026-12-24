@@ -1,0 +1,41 @@
+name: HelperUtils
+scale: mvp
+phase: greenfield
+domain: general
+stack:
+- typescript
+- node
+- nextjs
+- react
+- turborepo
+- pnpm
+topology: single
+description: 'One-stop developer tools for individual developers: a shared TypeScript
+  tool engine behind a static Next.js website that installs as an app and works fully
+  offline. No backend, no accounts, nothing collected.'
+team_size: solo
+git: {}
+checks:
+  test:
+    command: pnpm test
+    exit_code_only: true
+  lint:
+    command: pnpm lint
+    exit_code_only: true
+  typecheck:
+    command: pnpm typecheck
+    exit_code_only: true
+  e2e:
+    command: pnpm e2e
+    exit_code_only: true
+stuck_after: 3
+quality:
+  coverage_new_code: 80
+  accessibility: wcag22-aa
+  required_checks:
+  - lint
+  - typecheck
+  - test
+  - e2e
+security: {}
+custom: {}

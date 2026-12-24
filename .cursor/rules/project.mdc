@@ -1,0 +1,8 @@
+---
+description: HelperUtils project guide (what it is, Zyroz workflow, repo map, rules, commands)
+alwaysApply: true
+---
+
+Read `AGENTS.md` at the repo root before starting any work. It describes HelperUtils, how Zyroz drives all development here, the repository map, the rules that are easy to break, and the commands.
+
+@AGENTS.md
