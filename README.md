@@ -148,9 +148,9 @@ pnpm build        # build everything
 ## Contributing
 
 1. Start the work through Zyroz: describe it to your AI assistant, which opens the right workflow.
-2. Branch from `main` (`feat/<topic>`, `fix/<topic>`) and use [Conventional Commits](https://www.conventionalcommits.org/).
+2. Branch from the current release branch (`feat/<topic>`, `fix/<topic>`), named in [`releasing.md`](zyroz/docs/releasing.md), and use [Conventional Commits](https://www.conventionalcommits.org/).
 3. Commit the `zyroz/` changes the workflow produces (artifacts, docs, knowledge-base entries) along with the code.
-4. Open a pull request. It is squash-merged once CI passes.
+4. Open a pull request against the release branch. It is squash-merged once CI passes. `main` is updated once per release.
 
 ## License
 
@@ -163,7 +163,7 @@ pnpm build        # build everything
 This project is developed with [Zyroz](https://github.com/zyrozHQ/zyroz), which guides AI coding
 assistants (Claude Code, Codex, Cursor, Cline, ...) through gated development workflows.
 
-- **Project docs:** `zyroz/docs/` holds the source of truth (`idea.md`, `techstack.md`, `architecture.md`, `brand.md`, `decisions/2026-12-24-no-search-logging-and-no-backend.md`, `decisions/2026-12-24-workbench-choices-for-v1.md`, `tools.md`). Every AI session reads
+- **Project docs:** `zyroz/docs/` holds the source of truth (`idea.md`, `techstack.md`, `architecture.md`, `brand.md`, `decisions/2026-12-24-no-search-logging-and-no-backend.md`, `decisions/2026-12-24-release-branches.md`, `decisions/2026-12-24-workbench-choices-for-v1.md`, `releasing.md`, `tools.md`). Every AI session reads
   them in full; update them when a decision changes.
 - **Get set up:** install Zyroz and connect your AI client once per machine (see the Zyroz
   README), then open an AI session in this folder. Zyroz greets you in the assistant's first reply.

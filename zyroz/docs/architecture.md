@@ -43,11 +43,11 @@ The workbench and the tool pages use the same engine and tools, so they behave t
 ```mermaid
 flowchart LR
   repo["GitHub repository"] -->|"pull request"| ci["GitHub Actions: checks and tests"]
-  repo -->|"merge to main"| vercel["Vercel: build and CDN"]
+  repo -->|"release merged to main"| vercel["Vercel: build and CDN"]
   vercel -->|"static files"| browser["Browser or installed app"]
 ```
 
-Vercel serves static files only. The GitHub repository and the Vercel project are not set up yet.
+Vercel serves static files only. The Vercel project is not set up yet.
 
 ## Data flow
 
