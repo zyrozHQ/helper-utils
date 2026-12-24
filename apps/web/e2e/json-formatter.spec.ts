@@ -113,7 +113,7 @@ async function formatterFile(page: Page): Promise<string> {
   page.on("response", async (response) => {
     if (!response.url().includes(".js")) return;
     const text = await response.text().catch(() => "");
-    if (text.includes("is never closed. Add")) files.push(response.url());
+    if (text.includes("The formatted result would be longer than")) files.push(response.url());
   });
   await open(page);
   await expect.poll(() => files.length).toBe(1);

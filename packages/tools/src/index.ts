@@ -27,6 +27,8 @@ import { manifest as httpStatusCodeReference } from "./web-http/http-status-code
 
 export { catalog } from "./catalog.js";
 export type { CatalogCategory } from "./catalog.js";
+export { detect } from "./detect.js";
+export type { Detection } from "./detect.js";
 export { isPixels, writePixels } from "./lib/pixels.js";
 
 /**

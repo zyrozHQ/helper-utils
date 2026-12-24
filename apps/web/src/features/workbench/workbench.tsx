@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ToolRegistry } from "@helperutils/core";
 import type { ToolResult } from "@helperutils/core";
 import { manifests } from "@helperutils/tools";
+import { onOpenTool } from "../command-bar/open-tool";
 import { ToolRunner } from "../tool-runner/tool-runner";
 import { ToolList } from "./tool-list";
 import styles from "./workbench.module.css";
@@ -26,9 +27,11 @@ export function Workbench({
   const tabButtons = useRef(new Map<string, HTMLButtonElement>());
 
   function open(id: string) {
-    if (!tabs.includes(id)) setTabs([...tabs, id]);
+    setTabs((all) => (all.includes(id) ? all : [...all, id]));
     setActive(id);
   }
+
+  useEffect(() => onOpenTool(open), []);
 
   function close(id: string) {
     const index = tabs.indexOf(id);

@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useEffectEvent, useId, useRef, useState, useSyncExternalStore } from "react";
 import type { ToolManifest, ToolResult } from "@helperutils/core";
+import { onToolRequest } from "../command-bar/open-tool";
+import type { OpenRequest } from "../command-bar/open-tool";
 import { InputBox, InputBoxes } from "./input-box";
 import { OptionControl } from "./option-control";
 import styles from "./tool-runner.module.css";
@@ -30,8 +32,18 @@ export function ToolRunner({
   title?: string;
 }) {
   const inputId = useId();
-  const { input, setInput, options, setOption, result, resultInput, state, runAgain, retry } =
-    useToolRun(manifest, initialResult);
+  const {
+    input,
+    setInput,
+    options,
+    setOption,
+    setOptions,
+    result,
+    resultInput,
+    state,
+    runAgain,
+    retry,
+  } = useToolRun(manifest, initialResult);
   const InputView = inputViews[manifest.id];
   const ResultView = resultViews[manifest.id];
   const fields = manifest.fields ?? [{ label: "Input", kind: "text" }];
@@ -41,6 +53,7 @@ export function ToolRunner({
   const [copy, setCopy] = useState<{ result: ToolResult<string>; ok: boolean }>();
   const [announcement, setAnnouncement] = useState("");
   const changed = useRef(false);
+  const root = useRef<HTMLDivElement>(null);
   // False in the server's HTML, true once the page's scripts run.
   const ready = useSyncExternalStore(
     noSubscription,
@@ -87,6 +100,22 @@ export function ToolRunner({
     return () => clearTimeout(timer);
   }, [copy]);
 
+  // Input that comes from the command bar.
+  const takeRequest = useEffectEvent(({ input: text, options: values }: OpenRequest) => {
+    changed.current = true;
+    if (text !== undefined && !isGenerator) setInput(text);
+    if (values) setOptions(values);
+    // The tool may only be on screen after the next drawing. On a phone this would open the
+    // keyboard over the result.
+    if (matchMedia("(pointer: fine)").matches) {
+      requestAnimationFrame(() => {
+        const find = (what: string) => root.current?.querySelector<HTMLElement>(what);
+        (find("textarea, input") ?? find("button"))?.focus();
+      });
+    }
+  });
+  useEffect(() => onToolRequest(manifest.id, takeRequest), [manifest.id]);
+
   function change(text: string) {
     changed.current = true;
     setInput(text);
@@ -104,7 +133,11 @@ export function ToolRunner({
   }
 
   return (
-    <div className={title ? `${styles.runner} ${styles.fill}` : styles.runner} data-ready={ready}>
+    <div
+      ref={root}
+      className={title ? `${styles.runner} ${styles.fill}` : styles.runner}
+      data-ready={ready}
+    >
       <div className={styles.head}>
         {title && <h2 className={styles.title}>{title}</h2>}
         {manifest.options?.map((option) => (

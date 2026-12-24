@@ -87,6 +87,7 @@ export function useToolRun(manifest: ToolManifest, initialResult?: ToolResult<st
     /** The input that `result` belongs to. It lags behind `input` while the tool works. */
     resultInput: done?.input ?? "",
     state,
+    setOptions: (values: ToolOptionValues) => setOptions((all) => ({ ...all, ...values })),
     runAgain: () => setRound((n) => n + 1),
     retry: () => setAttempt((n) => n + 1),
   };

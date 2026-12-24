@@ -8,4 +8,5 @@ export type {
   ToolOptionValues,
   ToolResult,
 } from "./tool.js";
+export { matchesSearch, searchTools } from "./search.js";
 export { ToolRegistry } from "./registry.js";
