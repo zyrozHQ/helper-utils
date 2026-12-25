@@ -1,6 +1,6 @@
 # HelperUtils — Architecture
 
-HelperUtils v1 is a static website that installs as an app and works fully offline. There is no backend. Parts marked "planned" are in the v1 backlog and not built yet.
+HelperUtils v1 is a static website that installs as an app and works fully offline. There is no backend.
 
 ## System context
 
