@@ -228,7 +228,9 @@ test("a refused copy of a long result shows all of it", async ({ page }) => {
 });
 
 // T-3: a pasted secret must not reach a request, the address or storage
-test("sends nothing the user types", async ({ page }) => {
+test("sends nothing the user types, and keeps it only in the history on the device", async ({
+  page,
+}) => {
   await open(page);
   const sent: string[] = [];
   page.on("request", (request) => sent.push(request.url() + (request.postData() ?? "")));
@@ -247,6 +249,7 @@ test("sends nothing the user types", async ({ page }) => {
         request.onerror = () => reject(request.error);
       });
       for (const store of db.objectStoreNames) {
+        if (store === "history") continue;
         const request = db.transaction(store).objectStore(store).getAll();
         await new Promise((resolve) => (request.onsuccess = resolve));
         found.push(JSON.stringify(request.result));

@@ -16,7 +16,7 @@ HelperUtils is a static website that installs as an app and works fully offline.
 | Website | Next.js (App Router, Turbopack, Cache Components) + React | 16.5.0 / 19.3.1 | Biggest ecosystem; React UI reusable in the extension and VS Code webviews; tool pages pre-rendered for SEO |
 | Tool libraries | `markdown-it`, `qrcode-generator`, `jsqr`; `yaml`, `sql-formatter`; `entities` (HTML entity names) | exact versions in `packages/tools/package.json` | Only where writing it ourselves would be large or risky. Each must be plain JavaScript, with a permissive licence, and is loaded only by the tool that needs it |
 | PWA / offline | Serwist (`@serwist/next`) | 9.6 (added with the PWA feature) | Standard service-worker library for Next.js; all tools work offline |
-| On-device storage | IndexedDB via `idb` | 8.0.4 | The theme, pins and open tabs now; history later. Everything stays on the device; async; handles large inputs |
+| On-device storage | IndexedDB via `idb` | 8.0.4 | The theme, pins, open tabs and history. Everything stays on the device; async; handles large inputs |
 | Backend, database, auth | None | — | An offline app for individual users needs none |
 | Hosting | Vercel, Hobby (free) | — | Native Next.js hosting on a CDN |
 | Unit tests | Vitest + `@vitest/coverage-v8` | 5.1.2 | Fast, TS-native, used in `core` and `tools` |
@@ -45,7 +45,7 @@ helper-utils/
 ├── apps/
 │   └── web/                      @helperutils/web: Next.js site + PWA (Vercel)
 │       ├── app/                  routes only: / (the workbench), /[toolId] (one page per tool); later manifest, sw
-│       ├── src/features/         one folder per feature: workbench, tool-runner, tool-views, command-bar, theme; later history
+│       ├── src/features/         one folder per feature: workbench, tool-runner, tool-views, command-bar, history, theme
 │       ├── src/components/ui/    shared UI primitives
 │       ├── src/lib/device-db.ts      the only place that opens the on-device database
 │       ├── e2e/                  Playwright tests: workbench, json-formatter, theme, design, accessibility

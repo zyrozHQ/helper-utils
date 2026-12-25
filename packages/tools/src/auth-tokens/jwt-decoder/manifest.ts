@@ -7,6 +7,7 @@ export const manifest: ToolManifest = {
   category: "auth-tokens",
   aliases: ["json web token", "bearer token", "jws", "claims"],
   runtime: "local",
+  secret: true,
   varies: true,
   options: [
     {

@@ -7,6 +7,7 @@ export const manifest: ToolManifest = {
   category: "auth-tokens",
   aliases: ["random password", "secret", "passphrase"],
   runtime: "local",
+  secret: true,
   layout: "generator",
   varies: true,
   options: [

@@ -4,7 +4,8 @@ import type { Theme } from "../../lib/device-db";
 export type { Theme };
 
 export async function readTheme(): Promise<Theme | undefined> {
-  return (await openDeviceDb()).get("settings", "theme");
+  const theme = await (await openDeviceDb()).get("settings", "theme");
+  return theme === "dark" || theme === "light" ? theme : undefined;
 }
 
 export async function saveTheme(theme: Theme): Promise<void> {
