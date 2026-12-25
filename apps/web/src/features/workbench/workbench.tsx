@@ -26,9 +26,26 @@ export function Workbench({
   const [pins, setPinned] = usePins();
   const { tabs, active, beside, isSplit, seen } = bench;
   const [showsHistory, setShowsHistory] = useState(false);
+  /** On a phone the list and the history cover the tool, and this says if they do. */
+  const [isSideOpen, setSideOpen] = useState(false);
+  const side = useRef<HTMLElement>(null);
   const tabButtons = useRef(new Map<string, HTMLButtonElement>());
 
-  const open = (id: string) => change((now) => show(now, id));
+  function open(id: string) {
+    change((now) => show(now, id));
+    if (!isSideOpen) return;
+    setSideOpen(false);
+    // What was pressed is hidden now, so go on from the tool's tab.
+    requestAnimationFrame(() => tabButtons.current.get(id)?.focus());
+  }
+
+  function toggleSide(history: boolean) {
+    const opens = !isSideOpen || showsHistory !== history;
+    setShowsHistory(history);
+    setSideOpen(opens);
+    if (opens) requestAnimationFrame(() => side.current?.focus());
+  }
+
   const openFromBar = useEffectEvent(open);
   useEffect(() => onOpenTool((id) => openFromBar(id)), []);
 
@@ -40,8 +57,15 @@ export function Workbench({
   }
 
   return (
-    <div className={styles.bench}>
-      <aside className={styles.side} aria-label="Tools and history">
+    <main className={styles.bench}>
+      <h1 className="visually-hidden">HelperUtils workbench</h1>
+      <section
+        ref={side}
+        className={styles.side}
+        aria-label="Tools and history"
+        data-open={isSideOpen}
+        tabIndex={-1}
+      >
         <div role="group" aria-label="Side panel" className={styles.views}>
           <button type="button" aria-pressed={!showsHistory} onClick={() => setShowsHistory(false)}>
             Tools
@@ -52,9 +76,8 @@ export function Workbench({
         </div>
         <ToolList activeId={active} pins={pins} isHidden={showsHistory} onOpen={open} />
         {showsHistory && <HistoryList onOpen={(request) => openTool(request, () => {})} />}
-      </aside>
-      <main className={styles.main}>
-        <h1 className="visually-hidden">HelperUtils workbench</h1>
+      </section>
+      <div className={styles.main}>
         {tabs.length > 0 && (
           <div className={styles.strip}>
             <div role="group" aria-label="Open tools" className={styles.tabs}>
@@ -152,7 +175,24 @@ export function Workbench({
             </div>
           )}
         </div>
-      </main>
-    </div>
+      </div>
+      <div role="group" aria-label="Bottom bar" className={styles.bottom}>
+        {[false, true].map((history) => (
+          <button
+            key={String(history)}
+            type="button"
+            aria-expanded={isSideOpen && showsHistory === history}
+            onClick={() => toggleSide(history)}
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+              <path
+                d={history ? "M10 5.5V10l3 2M3 10a7 7 0 1 0 2-5M3 3v3h3" : "M3 5h14M3 10h14M3 15h9"}
+              />
+            </svg>
+            {history ? "History" : "Tools"}
+          </button>
+        ))}
+      </div>
+    </main>
   );
 }
