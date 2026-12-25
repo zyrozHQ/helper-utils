@@ -8,6 +8,7 @@ import type { OpenRequest } from "../command-bar/open-tool";
 import { InputBox, InputBoxes } from "./input-box";
 import { OptionControl } from "./option-control";
 import styles from "./tool-runner.module.css";
+import { useEarlyInput } from "./use-early-input";
 import { useToolRun } from "./use-tool-run";
 import { inputViews, resultViews } from "./views";
 
@@ -46,6 +47,7 @@ export function ToolRunner({
     resultInput,
     state,
     runAgain,
+    canRetry,
     retry,
   } = useToolRun(manifest, initialResult);
   const InputView = inputViews[manifest.id];
@@ -57,13 +59,16 @@ export function ToolRunner({
   const [copy, setCopy] = useState<{ result: ToolResult<string>; ok: boolean }>();
   const [announcement, setAnnouncement] = useState("");
   const changed = useRef(false);
+  const retried = useRef(false);
   const root = useRef<HTMLDivElement>(null);
+  const resultBox = useRef<HTMLDivElement>(null);
   // False in the server's HTML, true once the page's scripts run.
   const ready = useSyncExternalStore(
     noSubscription,
     () => true,
     () => false,
   );
+  useEarlyInput(root, ready);
 
   const output = state !== "load-failed" && result.ok ? result.output : "";
   const canCopy = state === "ready" && output !== "";
@@ -93,7 +98,8 @@ export function ToolRunner({
 
   // Screen readers hear the message once typing pauses, not on every key.
   useEffect(() => {
-    if (!changed.current || state === "updating") return;
+    // A page that has just opened stays silent, unless its tool can't load.
+    if (state === "updating" || (!changed.current && state !== "load-failed")) return;
     const timer = setTimeout(() => setAnnouncement(message), ANNOUNCE_AFTER_MS);
     return () => clearTimeout(timer);
   }, [message, state, input]);
@@ -119,6 +125,13 @@ export function ToolRunner({
     }
   });
   useEffect(() => onToolRequest(manifest.id, takeRequest), [manifest.id]);
+
+  // Try again goes away once the tool has loaded, so the keyboard's place moves to the result.
+  useEffect(() => {
+    if (canRetry || !retried.current) return;
+    retried.current = false;
+    if (document.activeElement === document.body) resultBox.current?.focus();
+  }, [canRetry]);
 
   function change(text: string) {
     changed.current = true;
@@ -194,8 +207,16 @@ export function ToolRunner({
         <p data-testid="status" className={isError ? styles.error : styles.label}>
           {message}
         </p>
-        {state === "load-failed" && (
-          <button type="button" onClick={retry}>
+        {canRetry && (
+          <button
+            type="button"
+            className={styles.retry}
+            onClick={() => {
+              retried.current = true;
+              changed.current = true;
+              retry();
+            }}
+          >
             Try again
           </button>
         )}
@@ -220,6 +241,7 @@ export function ToolRunner({
         </p>
       )}
       <div
+        ref={resultBox}
         className={styles.result}
         role="region"
         aria-label={title ? `${title} result` : "Result"}
