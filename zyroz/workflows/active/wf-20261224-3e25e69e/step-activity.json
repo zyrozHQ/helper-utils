@@ -52,5 +52,15 @@
       "code-review"
     ],
     "user_turns_captured": 0
+  },
+  "ship": {
+    "kb_searches": 0,
+    "skills_validated": [
+      "commit"
+    ],
+    "skills_executed": [
+      "commit"
+    ],
+    "user_turns_captured": 0
   }
 }
