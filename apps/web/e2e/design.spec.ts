@@ -37,6 +37,7 @@ const COLOURS = {
 const rgb = (hex: string) =>
   `rgb(${[1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(", ")})`;
 
+// AC-9
 test("uses the brand's colours and fonts, and loads nothing from other sites", async ({
   page,
   baseURL,
@@ -57,13 +58,13 @@ test("uses the brand's colours and fonts, and loads nothing from other sites", a
     const colour = COLOURS[theme];
     async function check(name: string, element: Locator, property: string, expected: string) {
       const isColour = expected.startsWith("#");
-      const value = await element.evaluate(
-        (e, p) => getComputedStyle(e).getPropertyValue(p),
-        property,
-      );
+      // Of a font list, the first font is the one the design names; the rest are fallbacks.
+      const value = await element.evaluate((e, p) => {
+        const all = getComputedStyle(e).getPropertyValue(p);
+        return p === "font-family" ? (all.split(",")[0] ?? "").replaceAll('"', "") : all;
+      }, property);
       measured.push({ screen: `Tool page, ${theme}`, element: name, property, value, expected });
-      if (isColour) expect.soft(value, `${theme} ${name} ${property}`).toBe(rgb(expected));
-      else expect.soft(value, `${theme} ${name} ${property}`).toContain(expected);
+      expect.soft(value, `${theme} ${name} ${property}`).toBe(isColour ? rgb(expected) : expected);
     }
 
     if (theme === "light") {
@@ -83,6 +84,9 @@ test("uses the brand's colours and fonts, and loads nothing from other sites", a
     await check("input", input, "font-family", "JetBrains Mono");
     await check("input", input, "font-size", "13px");
     await check("input", input, "border-top-color", colour.control);
+    await check("input", input, "font-variant-ligatures", "none");
+    const result = page.getByRole("region", { name: "Result" });
+    await check("result", result, "font-variant-ligatures", "none");
     await check(
       "chosen mode",
       page.locator("[aria-pressed=true]"),
@@ -99,6 +103,8 @@ test("uses the brand's colours and fonts, and loads nothing from other sites", a
   }
 
   expect(await page.evaluate(() => document.fonts.check("13px 'JetBrains Mono'"))).toBe(true);
+  const codeFonts = await input.evaluate((e) => getComputedStyle(e).fontFamily);
+  expect(codeFonts, "without its font, code falls back to monospace").toMatch(/^[^,]+, monospace$/);
   expect(outside).toEqual([]);
   mkdirSync(dirname(REPORT), { recursive: true });
   writeFileSync(REPORT, JSON.stringify(measured, null, 2));
