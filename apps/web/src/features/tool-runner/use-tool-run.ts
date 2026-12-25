@@ -86,6 +86,8 @@ export function useToolRun(manifest: ToolManifest, initialResult?: ToolResult<st
     result: done?.result ?? NOTHING,
     state,
     runAgain: () => setRound((n) => n + 1),
+    /** Loading has failed, and has not worked since. */
+    canRetry: failedAttempt > 0 && !tool,
     retry: () => setAttempt((n) => n + 1),
   };
 }
