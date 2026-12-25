@@ -21,8 +21,8 @@ Individual developers are the only users. The app calls no external system. Sear
 ```mermaid
 flowchart TB
   subgraph web["apps/web"]
-    workbench["Workbench at / (planned)"]
-    pages["Home page and tool pages at /tool-id"]
+    workbench["Workbench at /"]
+    pages["Tool pages at /tool-id"]
     sw["Service worker (planned)"]
   end
   core["packages/core: tool types, options and registry; search and paste detection planned"]
@@ -37,7 +37,7 @@ flowchart TB
   pages -->|"theme"| store
 ```
 
-The workbench and the tool pages use the same engine and tools, so they behave the same. Each tool page is built in advance with its sample and result in it, and then loads only its own tool's plugin. `core` and `tools` import no React, DOM or Node code. `packages/config` holds development presets only.
+The workbench and the tool pages use the same engine and tools, so they behave the same. Both also show it with the same component, the tool runner. Each tool page is built in advance with its sample and result in it, and then loads only its own tool's plugin. `core` and `tools` import no React, DOM or Node code. `packages/config` holds development presets only.
 
 ## Deployment
 

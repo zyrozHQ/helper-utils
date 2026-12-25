@@ -1,6 +1,9 @@
 import type { Tool, ToolManifest } from "@helperutils/core";
 import { manifest as jsonFormatter } from "./json/json-formatter/manifest.js";
 
+export { catalog } from "./catalog.js";
+export type { CatalogCategory } from "./catalog.js";
+
 /**
  * Manifests of every tool, in catalog order. Each tool lives in
  * `src/<category>/<tool-id>/{manifest.ts, run.ts, run.test.ts}`; add its manifest here and its

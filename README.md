@@ -18,7 +18,7 @@ For individual developers who need a quick result without hunting through scatte
 - Installable, and works fully offline
 - History and pins kept only on the device
 
-The JSON formatter exists so far, on its own page. See the [roadmap](ROADMAP.md) for what comes next.
+The workbench and the JSON formatter exist so far. See the [roadmap](ROADMAP.md) for what comes next.
 
 ## Tech stack
 

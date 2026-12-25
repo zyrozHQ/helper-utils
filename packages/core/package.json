@@ -5,6 +5,7 @@
   "license": "MIT",
   "description": "Framework-free tool engine: tool manifests, registry, search, paste detection, runner.",
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

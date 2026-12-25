@@ -61,8 +61,11 @@ test("every control works from the keyboard, in reading order", async ({ page, c
   for (let i = 0; i < 10; i++) {
     const focused = page.locator(":focus");
     names.push(
-      (await focused.evaluate((e) => e.getAttribute("aria-label") ?? e.id ?? e.textContent)) ||
-        ((await focused.textContent()) ?? ""),
+      await focused.evaluate(
+        (e) =>
+          e.getAttribute("aria-label") ??
+          (e instanceof HTMLTextAreaElement ? "Input" : e.textContent),
+      ),
     );
     const outline = await focused.evaluate((e) => getComputedStyle(e).outlineStyle);
     expect(outline, names.at(-1)).toBe("solid");
@@ -77,7 +80,7 @@ test("every control works from the keyboard, in reading order", async ({ page, c
     "Sort keys",
     "Sample",
     "Clear",
-    "tool-input",
+    "Input",
     "Copy",
     "Result",
   ]);

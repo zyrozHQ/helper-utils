@@ -1,24 +1,18 @@
-import Link from "next/link";
-import { manifests } from "@helperutils/tools";
+import { defaultOptions } from "@helperutils/core";
+import { loadTool } from "@helperutils/tools";
+import { SiteFooter } from "../src/components/ui/site-footer";
+import { Workbench } from "../src/features/workbench/workbench";
 
-export default function Home() {
+const FIRST_TOOL = "json-formatter";
+
+export default async function Home() {
+  // Run on the sample while building, so the page arrives with a result in it.
+  const tool = await loadTool(FIRST_TOOL);
+  const result = await tool.run(tool.manifest.sample ?? "", defaultOptions(tool.manifest));
   return (
-    <main className="page">
-      <h1>HelperUtils</h1>
-      <p className="lead">
-        Every developer tool you need, in under 3 seconds. Free, fast, and private.
-      </p>
-      <p data-testid="tool-count">
-        {manifests.length === 1 ? "1 tool available." : `${manifests.length} tools available.`}
-      </p>
-      <ul className="tool-list">
-        {manifests.map((manifest) => (
-          <li key={manifest.id}>
-            <Link href={`/${manifest.id}`}>{manifest.name}</Link>
-            <p>{manifest.description}</p>
-          </li>
-        ))}
-      </ul>
-    </main>
+    <>
+      <Workbench firstTool={FIRST_TOOL} firstResult={result} />
+      <SiteFooter />
+    </>
   );
 }

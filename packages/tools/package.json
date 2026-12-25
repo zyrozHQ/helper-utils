@@ -5,6 +5,7 @@
   "license": "MIT",
   "description": "Tool plugins, one folder per tool, grouped by catalog category.",
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

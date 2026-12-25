@@ -43,15 +43,15 @@ HelperUtils is a static website that installs as an app and works fully offline.
 helper-utils/
 ├── apps/
 │   └── web/                      @helperutils/web: Next.js site + PWA (Vercel)
-│       ├── app/                  routes only: / (list of tools now, later the workbench), /[toolId] (one page per tool); later manifest, sw
-│       ├── src/features/         one folder per feature: tool-runner, theme; later palette, detect, history, pins
+│       ├── app/                  routes only: / (the workbench), /[toolId] (one page per tool); later manifest, sw
+│       ├── src/features/         one folder per feature: workbench, tool-runner, theme; later palette, detect, history, pins
 │       ├── src/components/ui/    shared UI primitives
 │       ├── src/lib/device-db.ts      the only place that opens the on-device database
-│       ├── e2e/                  Playwright tests: home, json-formatter, theme, design, accessibility
+│       ├── e2e/                  Playwright tests: workbench, json-formatter, theme, design, accessibility
 │       └── playwright.config.ts  runs against `next start` on port 3100
 ├── packages/
 │   ├── core/                     @helperutils/core: Tool + manifest types (options, sample, help, notes), defineTool, ToolRegistry (later: search, paste detection)
-│   ├── tools/                    @helperutils/tools: manifests list, loadTool + src/<category>/<tool-id>/{manifest.ts, run.ts, run.test.ts}
+│   ├── tools/                    @helperutils/tools: manifests list, loadTool, catalog.ts (names of all 1,000 tools, from tools.md) + src/<category>/<tool-id>/{manifest.ts, run.ts, run.test.ts}
 │   └── config/                   @helperutils/config: tsconfig bases (base, library), ESLint flat config (base, node), Prettier config
 ├── zyroz/                        Zyroz workflows and docs (idea.md, techstack.md, tools.md = full tool catalog, decisions/)
 ├── idea.md                       product plan summary
@@ -75,7 +75,7 @@ Library packages build to `dist/` with `tsc` (`tsconfig.build.json`) and export 
 
 ### Testing
 - **Unit tests (Vitest):** next to the code as `*.test.ts`. Every tool has at least one typical-input and one invalid-input test. At least 80% of new code is covered; the root `vitest.config.mts` sets up the coverage report.
-- **End-to-end tests (Playwright):** in `apps/web/e2e`, against a production build on port 3100, covering the home page, tool pages, the theme, brand colours and fonts, and accessibility. The accessibility tests run on desktop (1440 px) and phone (390 px) in both themes; the rest run once, on a dark desktop. The palette and offline use follow with their features. The runs write `zyroz/.cache/ui/playwright.json` and `zyroz/.cache/design/design.json`, which Zyroz reads.
+- **End-to-end tests (Playwright):** in `apps/web/e2e`, against a production build on port 3100, covering the workbench, tool pages, the theme, brand colours and fonts, and accessibility. The accessibility tests run on desktop (1440 px) and phone (390 px) in both themes; the rest run once, on a dark desktop. The palette and offline use follow with their features. The runs write `zyroz/.cache/ui/playwright.json` and `zyroz/.cache/design/design.json`, which Zyroz reads.
 
 ### Environments
 - Local development and production (Vercel) only. No environment variables or secrets are needed.
