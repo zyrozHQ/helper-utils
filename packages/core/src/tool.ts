@@ -26,13 +26,18 @@ export interface ToolManifest {
   name: string;
   /** One-line description, used for search results and SEO meta descriptions. */
   description: string;
-  /** Catalog category id, e.g. `json`, `encoding`, `date-time` (see zyroz/docs/tools.md). */
+  /** Catalog category id, e.g. `json`, `encoding-decoding`, `date-time` (see zyroz/docs/tools.md). */
   category: string;
   /** Extra search terms. */
   aliases?: readonly string[];
   /** Where the tool runs. v1 ships only local tools. */
   runtime: "local";
   options?: readonly ToolOption[];
+  /**
+   * True if the result also depends on chance or on the clock, as for a password. Such a result
+   * must not be made ahead of time, because every visitor would get the same one.
+   */
+  varies?: boolean;
   /** Input the tool starts with, so its page shows a result at once. */
   sample?: string;
   /** Text shown under the tool on its page. */

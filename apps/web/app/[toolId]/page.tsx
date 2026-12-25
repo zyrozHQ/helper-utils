@@ -15,13 +15,18 @@ export async function generateMetadata({ params }: PageProps<"/[toolId]">): Prom
   return manifest ? { title: manifest.name, description: manifest.description } : {};
 }
 
+/** Runs a tool on its sample while building, so its page arrives with a result in it. */
+async function runOnSample(id: string) {
+  "use cache";
+  const { manifest, run } = await loadTool(id);
+  return run(manifest.sample ?? "", defaultOptions(manifest));
+}
+
 export default async function ToolPage({ params }: PageProps<"/[toolId]">) {
   const manifest = registry.get((await params).toolId);
   if (!manifest) notFound();
 
-  // Run on the sample while building, so the page arrives with a result in it.
-  const tool = await loadTool(manifest.id);
-  const initialResult = await tool.run(manifest.sample ?? "", defaultOptions(manifest));
+  const initialResult = manifest.varies ? undefined : await runOnSample(manifest.id);
 
   return (
     <main className="page">

@@ -11,5 +11,12 @@ declare class TextDecoder {
   decode(bytes: Uint8Array): string;
 }
 
+/** Missing when a page is not on https or localhost. */
+declare const crypto: {
+  readonly subtle?: {
+    digest(algorithm: string, data: Uint8Array<ArrayBuffer>): Promise<ArrayBuffer>;
+  };
+};
+
 declare function atob(base64: string): string;
 declare function btoa(binary: string): string;
