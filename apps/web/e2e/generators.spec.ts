@@ -5,7 +5,7 @@ for (const { id, name } of manifests.filter(({ layout }) => layout === "generato
   test(`${name}: has no input, and gives a new result each time`, async ({ page, request }) => {
     // A result made at build time would be the same for every visitor.
     expect(await (await request.get(`/${id}`)).text()).toMatch(
-      /<pre[^>]*aria-label="Result"[^>]*><\/pre>/,
+      /<div[^>]*aria-label="Result"[^>]*><\/div>/,
     );
     await page.goto(`/${id}`);
     const result = page.getByRole("region", { name: "Result" });

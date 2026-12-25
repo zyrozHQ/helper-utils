@@ -1,6 +1,7 @@
 export { defaultOptions, defineTool, isValidToolId } from "./tool.js";
 export type {
   Tool,
+  ToolField,
   ToolHelpSection,
   ToolManifest,
   ToolOption,

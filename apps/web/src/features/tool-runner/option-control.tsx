@@ -7,10 +7,13 @@ const MOST_BUTTONS = 4;
 export function OptionControl({
   option: { label, choices },
   value,
+  showLabel,
   onChange,
 }: {
   option: ToolOption;
   value: string;
+  /** Needed when a tool has several options, or a row like "1 5 10" says too little. */
+  showLabel: boolean;
   onChange: (value: string) => void;
 }) {
   if (choices.length > MOST_BUTTONS) {
@@ -29,6 +32,11 @@ export function OptionControl({
   }
   return (
     <div role="group" aria-label={label} className={styles.options}>
+      {showLabel && (
+        <span className={styles.optionLabel} aria-hidden="true">
+          {label}
+        </span>
+      )}
       {choices.map((choice) => (
         <button
           key={choice.value}

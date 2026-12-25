@@ -4,6 +4,8 @@ import { manifest as passwordGenerator } from "./auth-tokens/password-generator/
 import { manifest as sqlFormatter } from "./code-formatters/sql-formatter/manifest.js";
 import { manifest as curlToFetch } from "./code-generation/curl-to-fetch/manifest.js";
 import { manifest as jsonToTypescript } from "./code-generation/json-to-typescript/manifest.js";
+import { manifest as cronExpressionBuilder } from "./date-time/cron-expression-builder/manifest.js";
+import { manifest as unixTimestampConverter } from "./date-time/unix-timestamp-converter/manifest.js";
 import { manifest as base64EncodeDecode } from "./encoding-decoding/base64-encode-decode/manifest.js";
 import { manifest as htmlEntityEncodeDecode } from "./encoding-decoding/html-entity-encode-decode/manifest.js";
 import { manifest as urlEncodeDecode } from "./encoding-decoding/url-encode-decode/manifest.js";
@@ -12,9 +14,11 @@ import { manifest as numberBaseConverter } from "./format-converters/number-base
 import { manifest as uuidV4Generator } from "./generators/uuid-v4-generator/manifest.js";
 import { manifest as shaHashGenerator } from "./hashing-checksums/sha-hash-generator/manifest.js";
 import { manifest as jsonFormatter } from "./json/json-formatter/manifest.js";
+import { manifest as ipCidrSubnetCalculator } from "./network-dns/ip-cidr-subnet-calculator/manifest.js";
 import { manifest as caseConverter } from "./text-strings/case-converter/manifest.js";
 import { manifest as loremIpsumGenerator } from "./text-strings/lorem-ipsum-generator/manifest.js";
 import { manifest as wordCharacterCounter } from "./text-strings/word-character-counter/manifest.js";
+import { manifest as httpStatusCodeReference } from "./web-http/http-status-code-reference/manifest.js";
 
 export { catalog } from "./catalog.js";
 export type { CatalogCategory } from "./catalog.js";
@@ -41,6 +45,10 @@ export const manifests: readonly ToolManifest[] = [
   wordCharacterCounter,
   loremIpsumGenerator,
   uuidV4Generator,
+  unixTimestampConverter,
+  cronExpressionBuilder,
+  httpStatusCodeReference,
+  ipCidrSubnetCalculator,
 ];
 
 /** Written out one by one, so a bundler gives each tool its own file. */
@@ -64,6 +72,10 @@ const plugins = new Map<string, () => Promise<{ default: Tool }>>([
   ["word-character-counter", () => import("./text-strings/word-character-counter/run.js")],
   ["lorem-ipsum-generator", () => import("./text-strings/lorem-ipsum-generator/run.js")],
   ["uuid-v4-generator", () => import("./generators/uuid-v4-generator/run.js")],
+  ["unix-timestamp-converter", () => import("./date-time/unix-timestamp-converter/run.js")],
+  ["cron-expression-builder", () => import("./date-time/cron-expression-builder/run.js")],
+  ["http-status-code-reference", () => import("./web-http/http-status-code-reference/run.js")],
+  ["ip-cidr-subnet-calculator", () => import("./network-dns/ip-cidr-subnet-calculator/run.js")],
 ]);
 
 /** Loads the plugin of a tool. A page only downloads the tool it shows. */

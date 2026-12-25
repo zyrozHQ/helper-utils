@@ -15,6 +15,12 @@ export interface ToolHelpSection {
   text: string;
 }
 
+/** The input box of a tool: many lines of text, or one line for a short value. */
+export interface ToolField {
+  label: string;
+  kind: "text" | "line";
+}
+
 /**
  * A tool is a manifest (static, serializable metadata used for pages, search and detection)
  * plus a plugin (the pure function that does the work). Tools never touch the DOM or a
@@ -33,6 +39,8 @@ export interface ToolManifest {
   /** Where the tool runs. v1 ships only local tools. */
   runtime: "local";
   options?: readonly ToolOption[];
+  /** The input box, if it isn't many lines of text labelled "Input". */
+  field?: ToolField;
   /** "generator": the tool has no input, and makes its result from its options alone. */
   layout?: "generator";
   /**
