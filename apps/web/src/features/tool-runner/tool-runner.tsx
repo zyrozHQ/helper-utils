@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import type { ToolManifest, ToolResult } from "@helperutils/core";
+import { OptionControl } from "./option-control";
 import styles from "./tool-runner.module.css";
 import { useEarlyInput } from "./use-early-input";
 import { useToolRun } from "./use-tool-run";
@@ -116,22 +117,15 @@ export function ToolRunner({
       <div className={styles.head}>
         {title && <h2 className={styles.title}>{title}</h2>}
         {manifest.options?.map((option) => (
-          <div key={option.id} role="group" aria-label={option.label} className={styles.options}>
-            {option.choices.map((choice) => (
-              <button
-                key={choice.value}
-                type="button"
-                className={styles.choice}
-                aria-pressed={options[option.id] === choice.value}
-                onClick={() => {
-                  changed.current = true;
-                  setOption(option.id, choice.value);
-                }}
-              >
-                {choice.label}
-              </button>
-            ))}
-          </div>
+          <OptionControl
+            key={option.id}
+            option={option}
+            value={options[option.id] ?? option.default}
+            onChange={(value) => {
+              changed.current = true;
+              setOption(option.id, value);
+            }}
+          />
         ))}
       </div>
 

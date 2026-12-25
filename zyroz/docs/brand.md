@@ -5,6 +5,7 @@ The look of the workbench. "Clickable design" means https://claude.ai/artifact/9
 ## Fonts
 - Interface: Hanken Grotesk, weights 400, 600 and 700, falling back to Segoe UI and sans-serif (source: clickable design)
 - Code, input and results: JetBrains Mono, weight 400, falling back to monospace (source: clickable design)
+- Code is shown without ligatures, so `>=` stays two characters (source: screenshot check, 2026-12-24; chosen by the agent, for the owner to review)
 - Both fonts are served from the site itself, never from Google at run time (source: offline requirement W11 in the PRD)
 
 ## Colours

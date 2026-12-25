@@ -1,3 +1,5 @@
+import { largeNumber } from "./text.js";
+
 /**
  * A small JSON parser that keeps every number, string and key exactly as written, and every
  * duplicate key. `JSON.parse` would round large numbers and drop duplicates, and its error
@@ -50,6 +52,32 @@ const REPLACEMENTS = new Map([
 ]);
 
 type Bracket = { open: "{" | "["; close: "}" | "]"; at: number };
+
+/** The most characters to accept, so a huge paste can't crash the page. */
+const MAX_INPUT = 20_000_000;
+
+/** Parses JSON, or gives the sentence to show the user. */
+export function readJson(
+  input: string,
+  maxInput = MAX_INPUT,
+): { ok: true; node: JsonNode } | { ok: false; error: string } {
+  if (input.length > maxInput) {
+    return {
+      ok: false,
+      error: `This input is longer than ${largeNumber(maxInput)} characters, which is too much to format here.`,
+    };
+  }
+  try {
+    return { ok: true, node: parseJson(input) };
+  } catch (error) {
+    if (error instanceof JsonTooDeepError) return { ok: false, error: error.message };
+    if (error instanceof JsonError) {
+      const { line, column } = positionToLineColumn(input, error.position);
+      return { ok: false, error: `Line ${line}, column ${column}: ${error.message}` };
+    }
+    throw error;
+  }
+}
 
 export function parseJson(text: string): JsonNode {
   let at = text.startsWith(BYTE_ORDER_MARK) ? 1 : 0;
