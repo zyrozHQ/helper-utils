@@ -7,6 +7,7 @@ const LIGHT = "rgb(233, 235, 241)";
 const toLight = (page: Page) => page.getByRole("button", { name: "Switch to light theme" });
 const toDark = (page: Page) => page.getByRole("button", { name: "Switch to dark theme" });
 
+// AC-10
 test("is dark at first, and remembers a switch to light on every page", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("body")).toHaveCSS("background-color", DARK);
@@ -22,6 +23,7 @@ test("is dark at first, and remembers a switch to light on every page", async ({
   await expect(page.locator("body")).toHaveCSS("background-color", DARK);
 });
 
+// EC-6
 test("still switches when the device refuses storage", async ({ page }) => {
   await page.addInitScript(() => {
     IDBFactory.prototype.open = () => {
