@@ -1,10 +1,14 @@
 import { openDB } from "idb";
 import type { DBSchema, IDBPDatabase } from "idb";
 
+import type { Session } from "../features/workbench/bench";
+
 export type Theme = "dark" | "light";
 
 interface DeviceDb extends DBSchema {
   settings: { key: "theme"; value: Theme };
+  session: { key: "last"; value: Session };
+  pins: { key: "tools"; value: readonly string[] };
 }
 
 let connection: Promise<IDBPDatabase<DeviceDb>> | undefined;
@@ -25,9 +29,13 @@ async function connect(): Promise<IDBPDatabase<DeviceDb>> {
   const forget = () => {
     connection = undefined;
   };
-  const db = await openDB<DeviceDb>("helperutils", 1, {
-    upgrade(database) {
-      database.createObjectStore("settings");
+  const db = await openDB<DeviceDb>("helperutils", 2, {
+    upgrade(database, oldVersion) {
+      if (oldVersion < 1) database.createObjectStore("settings");
+      if (oldVersion < 2) {
+        database.createObjectStore("session");
+        database.createObjectStore("pins");
+      }
     },
     blocking() {
       // Another tab has a newer version of the site and needs to upgrade the database.

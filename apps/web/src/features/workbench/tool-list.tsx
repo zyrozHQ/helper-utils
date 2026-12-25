@@ -3,10 +3,12 @@
 import Link from "next/link";
 import { useDeferredValue, useState } from "react";
 import { matchesSearch } from "@helperutils/core";
+import type { ToolManifest } from "@helperutils/core";
 import { catalog, manifests } from "@helperutils/tools";
 import styles from "./workbench.module.css";
 
 const TOTAL = catalog.reduce((sum, category) => sum + category.tools.length, 0);
+const byId = new Map(manifests.map((manifest) => [manifest.id, manifest]));
 const byName = new Map(manifests.map((manifest) => [manifest.name, manifest]));
 
 /** The catalog with built tools first in each category. */
@@ -15,12 +17,43 @@ const categories = catalog.map(({ id, name, tools }) => {
   return { id, name, count: tools.length, built, planned: tools.filter((t) => !byName.has(t)) };
 });
 
-/** The full catalog by category. Tools that aren't built yet are marked "Planned". */
-export function ToolList({
+function ToolLink({
+  manifest,
   activeId,
   onOpen,
 }: {
+  manifest: ToolManifest;
   activeId?: string;
+  onOpen: (id: string) => void;
+}) {
+  return (
+    <li>
+      <Link
+        href={`/${manifest.id}`}
+        prefetch={false}
+        aria-current={manifest.id === activeId || undefined}
+        onClick={(event) => {
+          // A click that asks for a new browser tab still opens the tool's page.
+          if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+          event.preventDefault();
+          onOpen(manifest.id);
+        }}
+      >
+        {manifest.name}
+      </Link>
+    </li>
+  );
+}
+
+/** Pinned tools, then the full catalog by category. Tools that aren't built yet are marked "Planned". */
+export function ToolList({
+  activeId,
+  pins,
+  onOpen,
+}: {
+  activeId?: string;
+  /** The ids of the pinned tools, in the order they were pinned. */
+  pins: readonly string[];
   onOpen: (id: string) => void;
 }) {
   const [filter, setFilter] = useState("");
@@ -55,6 +88,19 @@ export function ToolList({
         />
       </label>
       <div className={styles.tree}>
+        {pins.length > 0 && query === "" && (
+          <section aria-label="Pinned">
+            <h2 className={styles.pinned}>Pinned</h2>
+            <ul>
+              {pins.map((id) => {
+                const manifest = byId.get(id);
+                return (
+                  manifest && <ToolLink key={id} manifest={manifest} {...{ activeId, onOpen }} />
+                );
+              })}
+            </ul>
+          </section>
+        )}
         {shown.map(({ id, name, count, built, planned }) => {
           // Categories with a built tool start open. A filter opens every category with a match.
           const open = query !== "" || built.length > 0 !== toggled.has(id);
@@ -76,21 +122,7 @@ export function ToolList({
               {open && (
                 <ul>
                   {built.map((manifest) => (
-                    <li key={manifest.id}>
-                      <Link
-                        href={`/${manifest.id}`}
-                        prefetch={false}
-                        aria-current={manifest.id === activeId || undefined}
-                        onClick={(event) => {
-                          // A click that asks for a new browser tab still opens the tool's page.
-                          if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-                          event.preventDefault();
-                          onOpen(manifest.id);
-                        }}
-                      >
-                        {manifest.name}
-                      </Link>
-                    </li>
+                    <ToolLink key={manifest.id} manifest={manifest} {...{ activeId, onOpen }} />
                   ))}
                   {planned.map((tool) => (
                     <li key={tool} className={styles.planned}>
