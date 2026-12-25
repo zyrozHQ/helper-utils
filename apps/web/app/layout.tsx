@@ -11,7 +11,13 @@ const ui = Hanken_Grotesk({
   subsets: ["latin"],
   weight: ["400", "600", "700"],
 });
-const code = JetBrains_Mono({ variable: "--font-code", subsets: ["latin"], weight: "400" });
+const code = JetBrains_Mono({
+  variable: "--font-code",
+  subsets: ["latin"],
+  weight: "400",
+  fallback: ["monospace"],
+  adjustFontFallback: false, // The adjusted fallback is Arial, which isn't a code font.
+});
 
 export const metadata: Metadata = {
   title: {

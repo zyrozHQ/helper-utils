@@ -16,6 +16,7 @@ async function open(page: Page) {
 test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
+  // AC-2
   test("the page holds its title, description, help and the formatted sample", async ({ page }) => {
     await page.goto("/json-formatter");
     await expect(page).toHaveTitle("JSON formatter | HelperUtils");
@@ -29,6 +30,7 @@ test.describe("without JavaScript", () => {
   });
 });
 
+// AC-3, AC-7
 test("updates the result as the input and the mode change", async ({ page }) => {
   await open(page);
   await input(page).fill('{"b":1,"a":[2]}');
@@ -44,6 +46,7 @@ test("updates the result as the input and the mode change", async ({ page }) => 
   await expect(result(page)).toContainText(/"a"[\s\S]*"b"/);
 });
 
+// AC-4
 test("explains a mistake, removes the old result and announces it", async ({ page }) => {
   await open(page);
   await input(page).fill('{\n  "a": 1,\n}');
@@ -54,6 +57,7 @@ test("explains a mistake, removes the old result and announces it", async ({ pag
   await expect(page.getByRole("status")).toHaveText(message);
 });
 
+// AC-8
 test("Clear, Sample and Copy", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await open(page);
@@ -75,6 +79,7 @@ test("Clear, Sample and Copy", async ({ page, context }) => {
 });
 
 for (const name of ["refused", "missing"]) {
+  // EC-7
   test(`says so when the clipboard is ${name}`, async ({ page }) => {
     await page.addInitScript((isMissing) => {
       const refuse = { writeText: () => Promise.reject(new Error("refused")) };
@@ -87,6 +92,7 @@ for (const name of ["refused", "missing"]) {
   });
 }
 
+// EC-9, T-1: the attacker's markup must show as text and never run
 test("shows HTML in the input as text and never runs it", async ({ page }) => {
   await open(page);
   const attack = '<img src=x onerror="window.hacked=true"><script>window.hacked=true</script>';
@@ -98,6 +104,7 @@ test("shows HTML in the input as text and never runs it", async ({ page }) => {
   expect(await page.evaluate(() => "hacked" in window)).toBe(false);
 });
 
+// EC-8
 test("an address without a tool gives the not-found page", async ({ page }) => {
   const response = await page.goto("/no-such-tool");
   expect(response?.status()).toBe(404);
@@ -125,13 +132,20 @@ test("offers Try again when the tool can't load", async ({ page, context }) => {
   const blocked = await context.newPage();
   await blocked.route(file, (route) => route.abort());
   await blocked.goto("/json-formatter");
-  await expect(status(blocked)).toHaveText(
-    "The tool could not load. Check your connection and try again.",
-  );
+  const failed = "The tool could not load. Check your connection and try again.";
+  await expect(status(blocked)).toHaveText(failed);
+  await expect(blocked.getByRole("status")).toHaveText(failed);
   await input(blocked).fill("[1]");
+  // The keyboard's place is kept, whether trying again fails or works.
+  const tried = blocked.waitForEvent("requestfailed");
+  await button(blocked, "Try again").press("Enter");
+  await tried;
+  await expect(status(blocked)).toContainText("could not load");
+  await expect(button(blocked, "Try again")).toBeFocused();
   await blocked.unroute(file);
-  await button(blocked, "Try again").click();
+  await button(blocked, "Try again").press("Enter");
   await expect(status(blocked)).toHaveText("Valid JSON, 7 bytes");
+  await expect(result(blocked)).toBeFocused();
 });
 
 test("runs the latest text when typing starts before the tool has loaded", async ({
@@ -157,6 +171,24 @@ test("runs the latest text when typing starts before the tool has loaded", async
   await expect(status(slow)).toHaveText("Valid JSON, 8 bytes");
 });
 
+// AC-3
+test("keeps what is typed before the page's scripts start", async ({ page }) => {
+  let release = () => {};
+  const released = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/*.js*", async (route) => {
+    await released;
+    await route.continue();
+  });
+  await page.goto("/json-formatter", { waitUntil: "commit" });
+  await input(page).fill("[1,2]");
+  await expect(page.locator("[data-ready=false]")).toBeVisible();
+  release();
+  await expect(page.locator("[data-ready=true]")).toBeVisible();
+  await expect(input(page)).toHaveValue("[1,2]");
+  await expect(status(page)).toHaveText("Valid JSON, 12 bytes");
+});
+
+// T-2: a huge paste must not freeze the page
 test("a 5 MB paste stays usable, and Copy gives all of it", async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   await open(page);
@@ -195,7 +227,10 @@ test("a refused copy of a long result shows all of it", async ({ page }) => {
   expect((await result(page).textContent())?.length).toBe(text.length);
 });
 
-test("sends nothing the user types", async ({ page }) => {
+// T-3: a pasted secret must not reach a request, the address or storage
+test("sends nothing the user types, and keeps it only in the history on the device", async ({
+  page,
+}) => {
   await open(page);
   const sent: string[] = [];
   page.on("request", (request) => sent.push(request.url() + (request.postData() ?? "")));
@@ -205,4 +240,23 @@ test("sends nothing the user types", async ({ page }) => {
   await page.waitForTimeout(1000);
   expect(sent.filter((text) => text.includes("SECRET"))).toEqual([]);
   expect(page.url()).not.toContain("SECRET");
+  const stored = await page.evaluate(async () => {
+    const found = [JSON.stringify(localStorage), JSON.stringify(sessionStorage), document.cookie];
+    for (const { name = "" } of await indexedDB.databases()) {
+      const db = await new Promise<IDBDatabase>((resolve, reject) => {
+        const request = indexedDB.open(name);
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+      for (const store of db.objectStoreNames) {
+        if (store === "history") continue;
+        const request = db.transaction(store).objectStore(store).getAll();
+        await new Promise((resolve) => (request.onsuccess = resolve));
+        found.push(JSON.stringify(request.result));
+      }
+      db.close();
+    }
+    return found.join();
+  });
+  expect(stored).not.toContain("SECRET");
 });

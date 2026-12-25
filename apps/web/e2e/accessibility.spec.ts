@@ -31,6 +31,7 @@ async function expectNoViolations(page: Page) {
   expect(extra, "the page scrolls sideways").toBeLessThanOrEqual(0);
 }
 
+// AC-12
 test("pages have no accessibility violations", async ({ page, colorScheme }) => {
   const theme = colorScheme ?? "dark";
   await open(page, "/", theme);
@@ -51,6 +52,7 @@ test("pages have no accessibility violations", async ({ page, colorScheme }) => 
   await expectNoViolations(page);
 });
 
+// AC-12
 test("every control works from the keyboard, in reading order", async ({ page, colorScheme }) => {
   await open(page, "/json-formatter", colorScheme ?? "dark");
   await expect(page.locator("[data-ready=true]")).toBeVisible();
@@ -97,4 +99,12 @@ test("controls are big enough to touch", async ({ page, isMobile, colorScheme })
     const box = await button.boundingBox();
     expect(box?.height, (await button.textContent()) ?? "").toBeGreaterThanOrEqual(44);
   }
+  await page.setViewportSize({ width: 320, height: 640 });
+  const sample = await page.getByRole("button", { name: "Sample" }).boundingBox();
+  const clear = await page.getByRole("button", { name: "Clear" }).boundingBox();
+  expect(clear?.y, "Clear stays beside Sample").toBe(sample?.y);
+
+  await page.goto("/no-such-tool");
+  const link = await page.getByRole("link", { name: "See all tools" }).boundingBox();
+  expect(link?.height).toBeGreaterThanOrEqual(44);
 });
