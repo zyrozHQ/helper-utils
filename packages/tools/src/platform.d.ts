@@ -11,8 +11,9 @@ declare class TextDecoder {
   decode(bytes: Uint8Array): string;
 }
 
-/** Missing when a page is not on https or localhost. */
 declare const crypto: {
+  getRandomValues(array: Uint32Array<ArrayBuffer>): Uint32Array;
+  /** Missing when a page is not on https or localhost. */
   readonly subtle?: {
     digest(algorithm: string, data: Uint8Array<ArrayBuffer>): Promise<ArrayBuffer>;
   };

@@ -15,7 +15,8 @@ const COPIED_FOR_MS = 2000;
 const noSubscription = () => () => {};
 
 /**
- * The standard tool layout: the input above the result. A tool page gives it `initialResult`,
+ * The standard tool layout: the input above the result. A generator has no input, and a button
+ * for another result instead. A tool page gives it `initialResult`,
  * made at build time. The workbench gives it `title`, and lets it fill its panel.
  */
 export function ToolRunner({
@@ -28,10 +29,9 @@ export function ToolRunner({
   title?: string;
 }) {
   const inputId = useId();
-  const { input, setInput, options, setOption, result, state, canRetry, retry } = useToolRun(
-    manifest,
-    initialResult,
-  );
+  const { input, setInput, options, setOption, result, state, runAgain, canRetry, retry } =
+    useToolRun(manifest, initialResult);
+  const isGenerator = manifest.layout === "generator";
   /** What the last Copy did, and for which result. */
   const [copy, setCopy] = useState<{ result: ToolResult<string>; ok: boolean }>();
   const [announcement, setAnnouncement] = useState("");
@@ -129,29 +129,33 @@ export function ToolRunner({
         ))}
       </div>
 
-      <div className={styles.bar}>
-        <label htmlFor={inputId} className={styles.label}>
-          Input
-        </label>
-        {manifest.sample !== undefined && (
-          <button type="button" onClick={() => change(manifest.sample ?? "")}>
-            Sample
-          </button>
-        )}
-        <button type="button" onClick={() => change("")}>
-          Clear
-        </button>
-      </div>
-      <textarea
-        id={inputId}
-        className={styles.input}
-        value={input}
-        onChange={(event) => change(event.target.value)}
-        placeholder="Paste or type here"
-        spellCheck={false}
-        autoCapitalize="off"
-        autoComplete="off"
-      />
+      {!isGenerator && (
+        <>
+          <div className={styles.bar}>
+            <label htmlFor={inputId} className={styles.label}>
+              Input
+            </label>
+            {manifest.sample !== undefined && (
+              <button type="button" onClick={() => change(manifest.sample ?? "")}>
+                Sample
+              </button>
+            )}
+            <button type="button" onClick={() => change("")}>
+              Clear
+            </button>
+          </div>
+          <textarea
+            id={inputId}
+            className={styles.input}
+            value={input}
+            onChange={(event) => change(event.target.value)}
+            placeholder="Paste or type here"
+            spellCheck={false}
+            autoCapitalize="off"
+            autoComplete="off"
+          />
+        </>
+      )}
 
       <div className={styles.bar}>
         <p data-testid="status" className={isError ? styles.error : styles.label}>
@@ -168,6 +172,17 @@ export function ToolRunner({
             }}
           >
             Try again
+          </button>
+        )}
+        {isGenerator && (
+          <button
+            type="button"
+            onClick={() => {
+              changed.current = true;
+              runAgain();
+            }}
+          >
+            Generate again
           </button>
         )}
         <button type="button" className={styles.primary} disabled={!canCopy} onClick={copyResult}>

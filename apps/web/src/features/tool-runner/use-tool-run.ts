@@ -14,6 +14,8 @@ const NOTHING: ToolResult<string> = { ok: true, output: "" };
 interface Run {
   input: string;
   options: ToolOptionValues;
+  /** Counts the times the user asked for another result. */
+  round: number;
   result: ToolResult<string>;
 }
 
@@ -24,8 +26,9 @@ interface Run {
 export function useToolRun(manifest: ToolManifest, initialResult?: ToolResult<string>) {
   const [input, setInput] = useState(manifest.sample ?? "");
   const [options, setOptions] = useState<ToolOptionValues>(() => defaultOptions(manifest));
+  const [round, setRound] = useState(0);
   const [done, setDone] = useState<Run | undefined>(
-    () => initialResult && { input, options, result: initialResult },
+    () => initialResult && { input, options, round: 0, result: initialResult },
   );
   const [tool, setTool] = useState<Tool>();
   const [attempt, setAttempt] = useState(1);
@@ -42,7 +45,7 @@ export function useToolRun(manifest: ToolManifest, initialResult?: ToolResult<st
     };
   }, [manifest.id, attempt]);
 
-  const upToDate = done?.input === input && done.options === options;
+  const upToDate = done?.input === input && done.options === options && done.round === round;
 
   useEffect(() => {
     if (!tool || upToDate) return;
@@ -57,7 +60,7 @@ export function useToolRun(manifest: ToolManifest, initialResult?: ToolResult<st
           error: "Something went wrong in this tool. Your input is unchanged.",
         };
       }
-      if (current) setDone({ input, options, result });
+      if (current) setDone({ input, options, round, result });
     };
     const timer = input.length > LARGE_INPUT ? setTimeout(run, PAUSE_MS) : undefined;
     if (timer === undefined) void run();
@@ -65,7 +68,7 @@ export function useToolRun(manifest: ToolManifest, initialResult?: ToolResult<st
       current = false; // A newer input or option has taken over.
       clearTimeout(timer);
     };
-  }, [tool, input, options, upToDate]);
+  }, [tool, input, options, round, upToDate]);
 
   const state: "ready" | "updating" | "load-failed" =
     failedAttempt === attempt ? "load-failed" : upToDate ? "ready" : "updating";
@@ -77,6 +80,7 @@ export function useToolRun(manifest: ToolManifest, initialResult?: ToolResult<st
     setOption: (id: string, value: string) => setOptions((all) => ({ ...all, [id]: value })),
     result: done?.result ?? NOTHING,
     state,
+    runAgain: () => setRound((n) => n + 1),
     /** Loading has failed, and has not worked since. */
     canRetry: failedAttempt > 0 && !tool,
     retry: () => setAttempt((n) => n + 1),

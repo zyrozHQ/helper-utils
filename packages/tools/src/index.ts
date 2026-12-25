@@ -1,5 +1,6 @@
 import type { Tool, ToolManifest } from "@helperutils/core";
 import { manifest as jwtDecoder } from "./auth-tokens/jwt-decoder/manifest.js";
+import { manifest as passwordGenerator } from "./auth-tokens/password-generator/manifest.js";
 import { manifest as sqlFormatter } from "./code-formatters/sql-formatter/manifest.js";
 import { manifest as curlToFetch } from "./code-generation/curl-to-fetch/manifest.js";
 import { manifest as jsonToTypescript } from "./code-generation/json-to-typescript/manifest.js";
@@ -8,8 +9,12 @@ import { manifest as htmlEntityEncodeDecode } from "./encoding-decoding/html-ent
 import { manifest as urlEncodeDecode } from "./encoding-decoding/url-encode-decode/manifest.js";
 import { manifest as jsonYaml } from "./format-converters/json-yaml/manifest.js";
 import { manifest as numberBaseConverter } from "./format-converters/number-base-converter/manifest.js";
+import { manifest as uuidV4Generator } from "./generators/uuid-v4-generator/manifest.js";
 import { manifest as shaHashGenerator } from "./hashing-checksums/sha-hash-generator/manifest.js";
 import { manifest as jsonFormatter } from "./json/json-formatter/manifest.js";
+import { manifest as caseConverter } from "./text-strings/case-converter/manifest.js";
+import { manifest as loremIpsumGenerator } from "./text-strings/lorem-ipsum-generator/manifest.js";
+import { manifest as wordCharacterCounter } from "./text-strings/word-character-counter/manifest.js";
 
 export { catalog } from "./catalog.js";
 export type { CatalogCategory } from "./catalog.js";
@@ -31,6 +36,11 @@ export const manifests: readonly ToolManifest[] = [
   htmlEntityEncodeDecode,
   shaHashGenerator,
   jwtDecoder,
+  passwordGenerator,
+  caseConverter,
+  wordCharacterCounter,
+  loremIpsumGenerator,
+  uuidV4Generator,
 ];
 
 /** Written out one by one, so a bundler gives each tool its own file. */
@@ -49,6 +59,11 @@ const plugins = new Map<string, () => Promise<{ default: Tool }>>([
   ],
   ["sha-hash-generator", () => import("./hashing-checksums/sha-hash-generator/run.js")],
   ["jwt-decoder", () => import("./auth-tokens/jwt-decoder/run.js")],
+  ["password-generator", () => import("./auth-tokens/password-generator/run.js")],
+  ["case-converter", () => import("./text-strings/case-converter/run.js")],
+  ["word-character-counter", () => import("./text-strings/word-character-counter/run.js")],
+  ["lorem-ipsum-generator", () => import("./text-strings/lorem-ipsum-generator/run.js")],
+  ["uuid-v4-generator", () => import("./generators/uuid-v4-generator/run.js")],
 ]);
 
 /** Loads the plugin of a tool. A page only downloads the tool it shows. */
