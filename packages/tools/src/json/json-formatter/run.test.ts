@@ -5,7 +5,9 @@ import tool, { formatJson } from "./run.js";
 
 const run = (input: string, mode = "format") => tool.run(input, { mode });
 
+// AC-5: typical and invalid input
 describe("JSON formatter", () => {
+  // AC-7
   it("formats with a 2-space indent and keeps empty brackets on one line", () => {
     expect(run('{"a":[1,{"b":null}],"c":{},"d":[ ]}')).toEqual({
       ok: true,
@@ -23,6 +25,7 @@ describe("JSON formatter", () => {
     });
   });
 
+  // AC-7
   it("minifies", () => {
     expect(run('{ "a" : [ 1 , "b c" ] }\n', "minify")).toEqual({
       ok: true,
@@ -31,6 +34,7 @@ describe("JSON formatter", () => {
     });
   });
 
+  // AC-7
   it("sorts keys at every level and leaves arrays alone", () => {
     expect(run('{"b":[{"d":1,"c":2},3,1],"a":0}', "sort-keys")).toMatchObject({
       output: `{
@@ -61,12 +65,14 @@ describe("JSON formatter", () => {
     expect(run(input, "minify")).toMatchObject({ note });
   });
 
+  // EC-1
   it.each(["12345678901234567890", "1.0", "1e400", "-0"])("keeps %s as written", (number) => {
     for (const mode of ["format", "minify", "sort-keys"]) {
       expect(run(number, mode)).toMatchObject({ output: number });
     }
   });
 
+  // EC-2
   it("keeps duplicate keys in order, and __proto__ as a key", () => {
     expect(run('{"b":1,"a":2,"a":3}', "minify")).toMatchObject({ output: '{"b":1,"a":2,"a":3}' });
     expect(run('{"b":1,"a":2,"a":3}')).toMatchObject({
@@ -80,11 +86,13 @@ describe("JSON formatter", () => {
     });
   });
 
+  // EC-3
   it("shows neither a result nor an error for empty input", () => {
     expect(run("")).toEqual({ ok: true, output: "" });
     expect(run(" \n")).toEqual({ ok: true, output: "" });
   });
 
+  // AC-4
   it("explains invalid JSON with its line and column", () => {
     expect(run('{\n  "a": 1,\n}')).toEqual({
       ok: false,
@@ -92,6 +100,7 @@ describe("JSON formatter", () => {
     });
   });
 
+  // EC-4, T-2: deep nesting must not crash the tool
   it("explains nesting that is too deep, without a position", () => {
     expect(run("[".repeat(100_000))).toEqual({
       ok: false,
@@ -99,6 +108,7 @@ describe("JSON formatter", () => {
     });
   });
 
+  // T-2: input and output have limits
   it("refuses input and output that are too long", () => {
     expect(formatJson("[1,2,3]", "format", { input: 5, output: 100 })).toEqual({
       ok: false,

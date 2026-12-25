@@ -12,5 +12,45 @@
       "writing-plans"
     ],
     "user_turns_captured": 0
+  },
+  "testing": {
+    "kb_searches": 0,
+    "skills_validated": [
+      "tdd"
+    ],
+    "skills_executed": [
+      "tdd"
+    ],
+    "user_turns_captured": 0
+  },
+  "implementation": {
+    "kb_searches": 0,
+    "skills_validated": [
+      "tdd"
+    ],
+    "skills_executed": [
+      "tdd"
+    ],
+    "user_turns_captured": 0
+  },
+  "verification": {
+    "kb_searches": 0,
+    "skills_validated": [
+      "live-verification"
+    ],
+    "skills_executed": [
+      "live-verification"
+    ],
+    "user_turns_captured": 0
+  },
+  "code_review": {
+    "kb_searches": 0,
+    "skills_validated": [
+      "code-review"
+    ],
+    "skills_executed": [
+      "code-review"
+    ],
+    "user_turns_captured": 0
   }
 }

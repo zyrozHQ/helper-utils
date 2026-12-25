@@ -174,3 +174,19 @@ button:hover {
     min-height: 44px;
   }
 }
+
+@media (max-width: 820px), (pointer: coarse) {
+  .page > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+/* Show code as typed: the code font would otherwise draw >= as one symbol. */
+code,
+input,
+textarea,
+[role="region"] {
+  font-variant-ligatures: none;
+}

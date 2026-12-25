@@ -87,9 +87,11 @@ Library packages build to `dist/` with `tsc` (`tsconfig.build.json`) and export 
 - `.gitignore`: `node_modules`, `.next`, `.turbo`, `dist`, `coverage`, `playwright-report`, `test-results`, `*.tsbuildinfo`, `next-env.d.ts`, `.env*` (except `.env.example`), `.vercel`, and Zyroz's `zyroz/worklogs/`, `zyroz/logs/`, `zyroz/.cache/`.
 
 ## Design system
-- Tokens: CSS variables in `apps/web/app/globals.css` (values in `brand.md`)
-- Components: hand-written, plain CSS; shared ones in `apps/web/src/components/ui/`
+- Tokens: `apps/web/app/globals.css`
+- Components: `apps/web/src/components/ui`
 - Storybook: none
+
+The tokens are CSS variables, with their values in `brand.md`. Components are written by hand with plain CSS. Spacing has no tokens: use the values in `brand.md`.
 
 ## Local Services
 
