@@ -23,7 +23,8 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@helperutils/core": "workspace:*"
+    "@helperutils/core": "workspace:*",
+    "entities": "9.0.0"
   },
   "devDependencies": {
     "@helperutils/config": "workspace:*",

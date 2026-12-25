@@ -1,5 +1,7 @@
 import { defineTool } from "@helperutils/core";
 import type { ToolResult } from "@helperutils/core";
+import { utf8Length } from "../../lib/bytes.js";
+import { plural } from "../../lib/text.js";
 import { manifest } from "./manifest.js";
 import { JsonError, JsonTooDeepError, parseJson, positionToLineColumn } from "./parse.js";
 import { OutputTooLongError, printJson } from "./print.js";
@@ -18,12 +20,7 @@ export function formatJson(input: string, mode: JsonMode, limits = LIMITS): Tool
   if (input.trim() === "") return { ok: true, output: "" };
   try {
     const output = printJson(parseJson(input), mode, limits.output);
-    const bytes = utf8Length(output);
-    return {
-      ok: true,
-      output,
-      note: `Valid JSON, ${bytes.toLocaleString("en-US")} ${bytes === 1 ? "byte" : "bytes"}`,
-    };
+    return { ok: true, output, note: `Valid JSON, ${plural(utf8Length(output), "byte")}` };
   } catch (error) {
     if (error instanceof JsonTooDeepError) return { ok: false, error: error.message };
     if (error instanceof JsonError) {
@@ -42,17 +39,6 @@ export function formatJson(input: string, mode: JsonMode, limits = LIMITS): Tool
 
 function count(characters: number): string {
   return characters >= 1_000_000 ? `${characters / 1_000_000} million` : String(characters);
-}
-
-/** Size of the text in UTF-8. (`TextEncoder` is a Web API, which this package can't use.) */
-function utf8Length(text: string): number {
-  let bytes = 0;
-  for (let i = 0; i < text.length; i++) {
-    const code = text.codePointAt(i) ?? 0;
-    if (code > 0xffff) i++; // This character takes two places in the string.
-    bytes += code < 0x80 ? 1 : code < 0x800 ? 2 : code < 0x10000 ? 3 : 4;
-  }
-  return bytes;
 }
 
 export default defineTool({
