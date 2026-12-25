@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useEffectEvent, useId, useRef, useState, useSyncExternalStore } from "react";
 import type { ToolManifest, ToolResult } from "@helperutils/core";
+import { onToolRequest } from "../command-bar/open-tool";
+import type { OpenRequest } from "../command-bar/open-tool";
 import { InputBox, InputBoxes } from "./input-box";
 import { OptionControl } from "./option-control";
 import styles from "./tool-runner.module.css";
@@ -36,6 +38,7 @@ export function ToolRunner({
     setInput,
     options,
     setOption,
+    setOptions,
     result,
     resultInput,
     state,
@@ -102,6 +105,22 @@ export function ToolRunner({
     const timer = setTimeout(() => setCopy(undefined), COPIED_FOR_MS);
     return () => clearTimeout(timer);
   }, [copy]);
+
+  // Input that comes from the command bar.
+  const takeRequest = useEffectEvent(({ input: text, options: values }: OpenRequest) => {
+    changed.current = true;
+    if (text !== undefined && !isGenerator) setInput(text);
+    if (values) setOptions(values);
+    // The tool may only be on screen after the next drawing. On a phone this would open the
+    // keyboard over the result.
+    if (matchMedia("(pointer: fine)").matches) {
+      requestAnimationFrame(() => {
+        const find = (what: string) => root.current?.querySelector<HTMLElement>(what);
+        (find("textarea, input") ?? find("button"))?.focus();
+      });
+    }
+  });
+  useEffect(() => onToolRequest(manifest.id, takeRequest), [manifest.id]);
 
   // Try again goes away once the tool has loaded, so the keyboard's place moves to the result.
   useEffect(() => {

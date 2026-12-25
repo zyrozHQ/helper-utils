@@ -25,8 +25,8 @@ flowchart TB
     pages["Tool pages at /tool-id"]
     sw["Service worker (planned)"]
   end
-  core["packages/core: tool types, options and registry; search and paste detection planned"]
-  tools["packages/tools: one manifest and one plugin per tool"]
+  core["packages/core: tool types, options, registry and search"]
+  tools["packages/tools: one manifest and one plugin per tool, and paste detection"]
   store[("IndexedDB on the device: theme; history, pins and session planned")]
   workbench --> core
   pages --> core

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useDeferredValue, useState } from "react";
-import type { ToolManifest } from "@helperutils/core";
+import { matchesSearch } from "@helperutils/core";
 import { catalog, manifests } from "@helperutils/tools";
 import styles from "./workbench.module.css";
 
@@ -14,12 +14,6 @@ const categories = catalog.map(({ id, name, tools }) => {
   const built = tools.flatMap((tool) => byName.get(tool) ?? []);
   return { id, name, count: tools.length, built, planned: tools.filter((t) => !byName.has(t)) };
 });
-
-function matches(filter: string, name: string, manifest?: ToolManifest): boolean {
-  const words = filter.toLowerCase().split(/\s+/).filter(Boolean);
-  const text = [name, ...(manifest?.aliases ?? [])].join(" ").toLowerCase();
-  return words.every((word) => text.includes(word));
-}
 
 /** The full catalog by category. Tools that aren't built yet are marked "Planned". */
 export function ToolList({
@@ -36,8 +30,10 @@ export function ToolList({
   const shown = categories
     .map((category) => ({
       ...category,
-      built: category.built.filter((manifest) => matches(query, manifest.name, manifest)),
-      planned: category.planned.filter((name) => matches(query, name)),
+      built: category.built.filter((manifest) =>
+        matchesSearch(query, [manifest.name, ...(manifest.aliases ?? [])]),
+      ),
+      planned: category.planned.filter((name) => matchesSearch(query, [name])),
     }))
     .filter(({ built, planned }) => built.length + planned.length > 0);
 

@@ -58,7 +58,7 @@ test("every control works from the keyboard, in reading order", async ({ page, c
   await expect(page.locator("[data-ready=true]")).toBeVisible();
   await page.locator("body").press("Tab");
   const names: string[] = [];
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 11; i++) {
     const focused = page.locator(":focus");
     names.push(
       await focused.evaluate(
@@ -74,6 +74,7 @@ test("every control works from the keyboard, in reading order", async ({ page, c
   }
   expect(names).toEqual([
     "HelperUtils home",
+    expect.stringMatching(/^Find a tool, or paste anything/),
     expect.stringMatching(/^Switch to (light|dark) theme$/),
     "Format",
     "Minify",

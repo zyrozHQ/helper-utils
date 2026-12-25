@@ -45,14 +45,14 @@ helper-utils/
 ├── apps/
 │   └── web/                      @helperutils/web: Next.js site + PWA (Vercel)
 │       ├── app/                  routes only: / (the workbench), /[toolId] (one page per tool); later manifest, sw
-│       ├── src/features/         one folder per feature: workbench, tool-runner, theme; later palette, detect, history, pins
+│       ├── src/features/         one folder per feature: workbench, tool-runner, tool-views, command-bar, theme; later history, pins
 │       ├── src/components/ui/    shared UI primitives
 │       ├── src/lib/device-db.ts      the only place that opens the on-device database
 │       ├── e2e/                  Playwright tests: workbench, json-formatter, theme, design, accessibility
 │       └── playwright.config.ts  runs against `next start` on port 3100
 ├── packages/
-│   ├── core/                     @helperutils/core: Tool + manifest types (options, sample, help, notes), defineTool, ToolRegistry (later: search, paste detection)
-│   ├── tools/                    @helperutils/tools: manifests list, loadTool, catalog.ts (names of all 1,000 tools, from tools.md) + src/<category>/<tool-id>/{manifest.ts, run.ts, run.test.ts}
+│   ├── core/                     @helperutils/core: Tool + manifest types (options, sample, help, notes), defineTool, ToolRegistry, searchTools
+│   ├── tools/                    @helperutils/tools: manifests list, loadTool, catalog.ts (names of all 1,000 tools, from tools.md) detect.ts (paste detection) + src/<category>/<tool-id>/{manifest.ts, run.ts, run.test.ts}
 │   └── config/                   @helperutils/config: tsconfig bases (base, library), ESLint flat config (base, node), Prettier config
 ├── zyroz/                        Zyroz workflows and docs (idea.md, techstack.md, tools.md = full tool catalog, decisions/)
 ├── idea.md                       product plan summary
