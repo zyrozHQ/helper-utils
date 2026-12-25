@@ -23,6 +23,7 @@ dist
 .turbo
 *.tsbuildinfo
 next-env.d.ts
+apps/web/public/sw.js*
 
 # Vercel
 .vercel

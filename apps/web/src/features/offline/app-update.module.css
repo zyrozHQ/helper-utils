@@ -1,0 +1,40 @@
+.update {
+  position: fixed;
+  right: 12px;
+  bottom: 42px;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  max-width: min(460px, calc(100vw - 24px));
+  padding: 10px 14px;
+  background: var(--panel);
+  border: 1px solid var(--control);
+  border-radius: 8px;
+}
+
+.update span {
+  flex: 1 1 220px;
+}
+
+.update button {
+  min-height: 36px;
+  padding: 0 12px;
+}
+
+.update button:first-of-type {
+  font-weight: 600;
+  color: var(--on-accent);
+  background: var(--accent);
+}
+
+@media (max-width: 820px), (pointer: coarse) {
+  .update {
+    bottom: 72px;
+  }
+
+  .update button {
+    min-height: 44px;
+  }
+}

@@ -15,7 +15,7 @@ HelperUtils is a static website that installs as an app and works fully offline.
 | Core engine | Framework-free TS package `@helperutils/core`: tool = manifest + plugin, pure functions, no DOM or framework imports | — | Every later entry point (extension, desktop, editor, CLI) reuses it as-is |
 | Website | Next.js (App Router, Turbopack, Cache Components) + React | 16.5.0 / 19.3.1 | Biggest ecosystem; React UI reusable in the extension and VS Code webviews; tool pages pre-rendered for SEO |
 | Tool libraries | `markdown-it`, `qrcode-generator`, `jsqr`; `yaml`, `sql-formatter`; `entities` (HTML entity names) | exact versions in `packages/tools/package.json` | Only where writing it ourselves would be large or risky. Each must be plain JavaScript, with a permissive licence, and is loaded only by the tool that needs it |
-| PWA / offline | Serwist (`@serwist/next`) | 9.6 (added with the PWA feature) | Standard service-worker library for Next.js; all tools work offline |
+| PWA / offline | Serwist (`serwist`, `@serwist/next`, `@serwist/cli`) | 9.6.0 | Standard service-worker library for Next.js. After `next build`, `serwist build` makes `public/sw.js` from `src/features/offline/sw.ts`, with a list of every page, script and font (about 2.5 MB), so all tools work offline. A new version waits until the user agrees or closes every window |
 | On-device storage | IndexedDB via `idb` | 8.0.4 | The theme, pins, open tabs and history. Everything stays on the device; async; handles large inputs |
 | Backend, database, auth | None | — | An offline app for individual users needs none |
 | Hosting | Vercel, Hobby (free) | — | Native Next.js hosting on a CDN |
@@ -44,8 +44,8 @@ HelperUtils is a static website that installs as an app and works fully offline.
 helper-utils/
 ├── apps/
 │   └── web/                      @helperutils/web: Next.js site + PWA (Vercel)
-│       ├── app/                  routes only: / (the workbench), /[toolId] (one page per tool); later manifest, sw
-│       ├── src/features/         one folder per feature: workbench, tool-runner, tool-views, command-bar, history, theme
+│       ├── app/                  routes only: / (the workbench), /[toolId] (one page per tool); manifest.ts (installing as an app)
+│       ├── src/features/         one folder per feature: workbench, tool-runner, tool-views, command-bar, history, offline, theme
 │       ├── src/components/ui/    shared UI primitives
 │       ├── src/lib/device-db.ts      the only place that opens the on-device database
 │       ├── e2e/                  Playwright tests: workbench, json-formatter, theme, design, accessibility
@@ -76,7 +76,7 @@ Library packages build to `dist/` with `tsc` (`tsconfig.build.json`) and export 
 
 ### Testing
 - **Unit tests (Vitest):** next to the code as `*.test.ts`. Every tool has at least one typical-input and one invalid-input test. In the browser, `every-tool.spec.ts` opens each built tool's page, tries its options and checks accessibility, so a new tool gets that without a new test. At least 80% of new code is covered; the root `vitest.config.mts` sets up the coverage report.
-- **End-to-end tests (Playwright):** in `apps/web/e2e`, against a production build on port 3100, covering the workbench, tool pages, the theme, brand colours and fonts, and accessibility. The accessibility tests run on desktop (1440 px) and phone (390 px) in both themes; the rest run once, on a dark desktop. The palette and offline use follow with their features. The runs write `zyroz/.cache/ui/playwright.json` and `zyroz/.cache/design/design.json`, which Zyroz reads.
+- **End-to-end tests (Playwright):** in `apps/web/e2e`, against a production build on port 3100, covering the workbench, tool pages, the theme, brand colours and fonts, and accessibility. The accessibility tests run on desktop (1440 px) and phone (390 px) in both themes; the rest run once, on a dark desktop. The offline tests go through a small server that they turn off, or that serves a changed version; all other tests block the service worker. The runs write `zyroz/.cache/ui/playwright.json` and `zyroz/.cache/design/design.json`, which Zyroz reads.
 
 ### Environments
 - Local development and production (Vercel) only. No environment variables or secrets are needed.
