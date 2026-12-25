@@ -13,6 +13,7 @@ function mistake(text: string): string {
   }
 }
 
+// AC-4, EC-5
 describe("parseJson: common mistakes", () => {
   const NUMBER = "This number isn't written the way JSON needs.";
   const STRING = "This text is never closed. Add a double quote at the end.";
@@ -79,6 +80,7 @@ describe("parseJson: common mistakes", () => {
   });
 });
 
+// EC-4, T-2
 describe("parseJson: nesting", () => {
   it("accepts 1,000 levels and refuses more in plain words", () => {
     expect(mistake("[".repeat(1000) + "]".repeat(1000))).toBe("valid");
