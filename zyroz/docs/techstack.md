@@ -14,7 +14,7 @@ HelperUtils is a static website that installs as an app and works fully offline.
 | Monorepo | Turborepo | 2.11.13 | Simple task runner and cache over pnpm workspaces; each package keeps a normal config |
 | Core engine | Framework-free TS package `@helperutils/core`: tool = manifest + plugin, pure functions, no DOM or framework imports | — | Every later entry point (extension, desktop, editor, CLI) reuses it as-is |
 | Website | Next.js (App Router, Turbopack, Cache Components) + React | 16.5.0 / 19.3.1 | Biggest ecosystem; React UI reusable in the extension and VS Code webviews; tool pages pre-rendered for SEO |
-| Tool libraries | `yaml`, `sql-formatter`; `entities` (HTML entity names) | exact versions in `packages/tools/package.json` | Only where writing it ourselves would be large or risky. Each must be plain JavaScript, with a permissive licence, and is loaded only by the tool that needs it |
+| Tool libraries | `markdown-it`, `qrcode-generator`, `jsqr`; `yaml`, `sql-formatter`; `entities` (HTML entity names) | exact versions in `packages/tools/package.json` | Only where writing it ourselves would be large or risky. Each must be plain JavaScript, with a permissive licence, and is loaded only by the tool that needs it |
 | PWA / offline | Serwist (`@serwist/next`) | 9.6 (added with the PWA feature) | Standard service-worker library for Next.js; all tools work offline |
 | On-device storage | IndexedDB via `idb` | 8.0.4 | The theme now; history, pins and session later. Everything stays on the device; async; handles large inputs |
 | Backend, database, auth | None | — | An offline app for individual users needs none |

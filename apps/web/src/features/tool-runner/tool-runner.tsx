@@ -31,8 +31,18 @@ export function ToolRunner({
   title?: string;
 }) {
   const inputId = useId();
-  const { input, setInput, options, setOption, result, state, runAgain, canRetry, retry } =
-    useToolRun(manifest, initialResult);
+  const {
+    input,
+    setInput,
+    options,
+    setOption,
+    result,
+    resultInput,
+    state,
+    runAgain,
+    canRetry,
+    retry,
+  } = useToolRun(manifest, initialResult);
   const InputView = inputViews[manifest.id];
   const ResultView = resultViews[manifest.id];
   const fields = manifest.fields ?? [{ label: "Input", kind: "text" }];
@@ -129,7 +139,9 @@ export function ToolRunner({
             key={option.id}
             option={option}
             value={options[option.id] ?? option.default}
-            showLabel={(manifest.options?.length ?? 0) > 1}
+            showLabel={
+              (manifest.options?.length ?? 0) > 1 || /^\d/.test(option.choices[0]?.label ?? "")
+            }
             onChange={(value) => {
               changed.current = true;
               setOption(option.id, value);
@@ -205,7 +217,11 @@ export function ToolRunner({
         </p>
       )}
       <div ref={resultBox} className={styles.result} role="region" aria-label="Result" tabIndex={0}>
-        {ResultView && output !== "" ? <ResultView output={output} /> : drawn}
+        {ResultView && output !== "" ? (
+          <ResultView output={output} input={resultInput} options={options} />
+        ) : (
+          drawn
+        )}
       </div>
       <p role="status" className="visually-hidden">
         {announcement}

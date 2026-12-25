@@ -2,7 +2,7 @@
 
 What HelperUtils is building, in order. Plans can change, so this page gives an order and no dates.
 
-**Now:** the workbench is built, with the JSON formatter as its first tool. The other 24 tools are next.
+**Now:** the workbench and all 25 tools are built. The rest of the workbench is next: the command bar, side by side, history, the phone layout and offline use.
 
 ## Version 1: the workbench and 25 tools
 
@@ -25,7 +25,7 @@ These can be built in any order once the first tool works.
 - [x] **Text and generators:** case converter, word counter, Lorem ipsum, UUID v4, passwords
 - [x] **Time and reference:** Unix timestamps, cron expressions, HTTP status codes, IP / CIDR subnets
 - [x] **Compare and convert:** regex tester, text diff, color converter
-- [ ] **QR codes and Markdown:** QR code generator and reader, Markdown editor with live preview
+- [x] **QR codes and Markdown:** QR code generator and reader, Markdown editor with live preview
 
 ### 3. Workbench features
 

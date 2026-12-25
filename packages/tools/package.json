@@ -25,6 +25,9 @@
   "dependencies": {
     "@helperutils/core": "workspace:*",
     "entities": "9.0.0",
+    "jsqr": "1.4.0",
+    "markdown-it": "15.1.1",
+    "qrcode-generator": "2.0.4",
     "sql-formatter": "15.10.1",
     "yaml": "2.9.1"
   },

@@ -7,11 +7,13 @@ import { manifest as jsonToTypescript } from "./code-generation/json-to-typescri
 import { manifest as colorConverter } from "./color-design/color-converter/manifest.js";
 import { manifest as cronExpressionBuilder } from "./date-time/cron-expression-builder/manifest.js";
 import { manifest as unixTimestampConverter } from "./date-time/unix-timestamp-converter/manifest.js";
+import { manifest as markdownEditorLivePreview } from "./docs-diagrams-math/markdown-editor-live-preview/manifest.js";
 import { manifest as base64EncodeDecode } from "./encoding-decoding/base64-encode-decode/manifest.js";
 import { manifest as htmlEntityEncodeDecode } from "./encoding-decoding/html-entity-encode-decode/manifest.js";
 import { manifest as urlEncodeDecode } from "./encoding-decoding/url-encode-decode/manifest.js";
 import { manifest as jsonYaml } from "./format-converters/json-yaml/manifest.js";
 import { manifest as numberBaseConverter } from "./format-converters/number-base-converter/manifest.js";
+import { manifest as qrCodeGeneratorReader } from "./generators/qr-code-generator-reader/manifest.js";
 import { manifest as uuidV4Generator } from "./generators/uuid-v4-generator/manifest.js";
 import { manifest as shaHashGenerator } from "./hashing-checksums/sha-hash-generator/manifest.js";
 import { manifest as jsonFormatter } from "./json/json-formatter/manifest.js";
@@ -25,6 +27,7 @@ import { manifest as httpStatusCodeReference } from "./web-http/http-status-code
 
 export { catalog } from "./catalog.js";
 export type { CatalogCategory } from "./catalog.js";
+export { isPixels, writePixels } from "./lib/pixels.js";
 
 /**
  * Manifests of every tool, in catalog order. Each tool lives in
@@ -50,11 +53,13 @@ export const manifests: readonly ToolManifest[] = [
   regexTester,
   textDiffChecker,
   uuidV4Generator,
+  qrCodeGeneratorReader,
   unixTimestampConverter,
   cronExpressionBuilder,
   httpStatusCodeReference,
   colorConverter,
   ipCidrSubnetCalculator,
+  markdownEditorLivePreview,
 ];
 
 /** Written out one by one, so a bundler gives each tool its own file. */
@@ -80,11 +85,16 @@ const plugins = new Map<string, () => Promise<{ default: Tool }>>([
   ["regex-tester", () => import("./regex-diff-search/regex-tester/run.js")],
   ["text-diff-checker", () => import("./regex-diff-search/text-diff-checker/run.js")],
   ["uuid-v4-generator", () => import("./generators/uuid-v4-generator/run.js")],
+  ["qr-code-generator-reader", () => import("./generators/qr-code-generator-reader/run.js")],
   ["unix-timestamp-converter", () => import("./date-time/unix-timestamp-converter/run.js")],
   ["cron-expression-builder", () => import("./date-time/cron-expression-builder/run.js")],
   ["http-status-code-reference", () => import("./web-http/http-status-code-reference/run.js")],
   ["color-converter", () => import("./color-design/color-converter/run.js")],
   ["ip-cidr-subnet-calculator", () => import("./network-dns/ip-cidr-subnet-calculator/run.js")],
+  [
+    "markdown-editor-live-preview",
+    () => import("./docs-diagrams-math/markdown-editor-live-preview/run.js"),
+  ],
 ]);
 
 /** Loads the plugin of a tool. A page only downloads the tool it shows. */
