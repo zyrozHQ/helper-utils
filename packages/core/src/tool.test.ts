@@ -22,6 +22,7 @@ const manifest: ToolManifest = {
   sample: "hello",
 };
 
+// AC-1
 describe("a tool with options and a sample", () => {
   const shout = defineTool({
     manifest,
