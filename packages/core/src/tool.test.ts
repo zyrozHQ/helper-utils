@@ -1,0 +1,69 @@
+import { describe, expect, it } from "vitest";
+import { defaultOptions, defineTool } from "./tool.js";
+import type { ToolManifest, ToolOption } from "./tool.js";
+
+const size: ToolOption = {
+  id: "size",
+  label: "Size",
+  choices: [
+    { value: "small", label: "Small" },
+    { value: "big", label: "Big" },
+  ],
+  default: "big",
+};
+
+const manifest: ToolManifest = {
+  id: "shout",
+  name: "Shout",
+  description: "Makes text loud.",
+  category: "text",
+  runtime: "local",
+  options: [size],
+  sample: "hello",
+};
+
+// AC-1
+describe("a tool with options and a sample", () => {
+  const shout = defineTool({
+    manifest,
+    run: (input, options) =>
+      input === ""
+        ? { ok: false, error: "Type some text first." }
+        : {
+            ok: true,
+            output: options.size === "big" ? input.toUpperCase() : input,
+            note: `${input.length} letters`,
+          },
+  });
+
+  it("returns a result with a status note", async () => {
+    expect(await shout.run(manifest.sample ?? "", defaultOptions(manifest))).toEqual({
+      ok: true,
+      output: "HELLO",
+      note: "5 letters",
+    });
+    expect(await shout.run("hello", { size: "small" })).toMatchObject({ output: "hello" });
+  });
+
+  it("returns a plain-word error", async () => {
+    expect(await shout.run("", {})).toEqual({ ok: false, error: "Type some text first." });
+  });
+});
+
+describe("defaultOptions", () => {
+  it("gives the default of each option", () => {
+    expect(defaultOptions(manifest)).toEqual({ size: "big" });
+    expect(defaultOptions({ ...manifest, options: undefined })).toEqual({});
+  });
+});
+
+describe("defineTool", () => {
+  const define = (options: ToolOption[]) => () =>
+    defineTool({ manifest: { ...manifest, options }, run: () => ({ ok: true, output: "" }) });
+
+  it("rejects options that can't work", () => {
+    expect(define([{ ...size, choices: [] }])).toThrow(/No choices/);
+    expect(define([{ ...size, default: "huge" }])).toThrow(/not one of its choices/);
+    expect(define([size, size])).toThrow(/Duplicate option/);
+  });
+});

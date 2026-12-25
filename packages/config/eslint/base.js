@@ -1,3 +1,4 @@
+import { builtinModules } from "node:module";
 import js from "@eslint/js";
 import eslintConfigPrettier from "eslint-config-prettier";
 import globals from "globals";
@@ -22,6 +23,21 @@ export const base = tseslint.config(
       "@typescript-eslint/no-unused-vars": [
         "error",
         { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
+      ],
+    },
+  },
+  {
+    // Packages run in every entry point (browser, extension, editor, CLI), so their code can't
+    // depend on one of them. The ES2023-only TypeScript setup catches DOM and Node globals.
+    files: ["src/**/*.ts"],
+    ignores: ["**/*.test.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: builtinModules,
+          patterns: ["node:*", "react", "react/*", "react-dom", "react-dom/*", "next", "next/*"],
+        },
       ],
     },
   },

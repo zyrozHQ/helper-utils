@@ -1,0 +1,142 @@
+{
+  "id": "wf-20261224-3e25e69e",
+  "type": "feature",
+  "title": "Format JSON on its own page",
+  "description": "The engine gains tool options, sample input, status notes and plain-word errors, proven by a JSON formatter that works on its own page.\n\nAcceptance criteria:\n- A tool's manifest can declare options and a sample input, and its result can carry a status note or a plain-word error\n- /json-formatter is pre-rendered with a title, description and content\n- The page starts with a sample and updates the result as the input changes\n- Invalid JSON shows an error in plain words\n- The formatter has tests for typical and invalid input\n- The engine and tool packages import no DOM, React or Node code",
+  "status": "in_progress",
+  "current_step_index": 8,
+  "created_at": "2026-12-24T17:47:35.148161+00:00",
+  "updated_at": "2026-12-25T05:16:24.782487+00:00",
+  "developer_name": "Unknown Developer",
+  "developer_email": "thenameisramg@gmail.com",
+  "jira_issue": null,
+  "metadata": {
+    "backlog_item": "format-json-on-its-own-page",
+    "git": {
+      "base_branch": "v0.0.1",
+      "first_commit": false
+    },
+    "dependency_gate": true,
+    "duty_gate": true,
+    "ui_gate": true,
+    "brand_gate": true,
+    "sbom_gate": true,
+    "ai_gate": true,
+    "services_gate": true,
+    "measure_gate": true,
+    "conformance_gate": true,
+    "design_match_gate": true,
+    "gate_warnings": [
+      {
+        "step": "design",
+        "warnings": [
+          "The plan changed after its review (rv-d903e3b8, Ready. I found no blockers: the riskiest framework claims (static route, real 404, one chunk per tool) held in a test bu). Run start_review again so the plan as it is now is reviewed."
+        ],
+        "at": "2026-12-24T17:54:34.088209+00:00"
+      },
+      {
+        "step": "spec",
+        "warnings": [
+          "The plan changed after its review (rv-52846c52, Ready. I found no blockers. The approach works in a test build, including plugin retry and a 4.5 MB paste. Settle findin). Run start_review again so the plan as it is now is reviewed."
+        ],
+        "at": "2026-12-25T04:46:53.714855+00:00"
+      },
+      {
+        "step": "verification",
+        "warnings": [
+          "The code changed after the design review (rv-21f30068, Ready. No blockers: findings 1 to 4 of the last review are solved. The one should-fix is a keyboard focus problem in a r): run start_review again so the screens as they are now are judged."
+        ],
+        "at": "2026-12-25T04:59:19.857682+00:00",
+        "outdated_by": "ret-1"
+      },
+      {
+        "step": "verification",
+        "warnings": [
+          "The screens weren't critiqued by a fresh reviewer. Where your AI client can start a sub-agent, run start_review and give it the brief: it looks at the rendered screens."
+        ],
+        "at": "2026-12-25T05:08:08.331655+00:00"
+      },
+      {
+        "step": "code_review",
+        "warnings": [
+          "This change is 2312 changed lines in 37 files (1 generated files left out), over what reviews well (400 lines or 25 files). Consider splitting it into pull requests by area: apps/web (22 files, 1449 lines); packages/tools (8 files, 712 lines); packages/core (4 files, 129 lines); packages/config (1 files, 16 lines); (root) (2 files, 6 lines). Reviewers miss more in a large diff.",
+          "Findings for AC-1, AC-10, AC-11, AC-12, AC-2, AC-3, AC-4, AC-5, AC-6, AC-7, AC-8, AC-9, EC-1, EC-2, EC-3, EC-4, EC-5, EC-6, EC-7, EC-8, EC-9 came from the author, not the independent reviewer."
+        ],
+        "at": "2026-12-25T05:16:24.782477+00:00"
+      }
+    ],
+    "approvals": [
+      {
+        "step": "design",
+        "approved_by": "Standing autopilot instruction from the user, 2026-12-24; not reviewed by them",
+        "developer": "thenameisramg@gmail.com",
+        "at": "2026-12-24T17:54:34.088215+00:00"
+      },
+      {
+        "step": "verification",
+        "approved_by": "The developer, who checked it in the running app on 2026-12-25 (\"All worked, choices OK\"), before the later fix to the focus after Try again",
+        "developer": "unknown@example.com",
+        "at": "2026-12-25T04:59:19.857690+00:00",
+        "outdated_by": "ret-1"
+      },
+      {
+        "step": "verification",
+        "approved_by": "The developer, who repeated the check in the running app on 2026-12-25 (\"All still work\")",
+        "developer": "unknown@example.com",
+        "at": "2026-12-25T05:08:08.331659+00:00"
+      },
+      {
+        "step": "code_review",
+        "approved_by": "The developer, on 2026-12-25 (\"Approve and merge\"), given for review rv-19b042d3",
+        "developer": "unknown@example.com",
+        "at": "2026-12-25T05:16:24.782481+00:00"
+      }
+    ],
+    "returns": [
+      {
+        "id": "ret-1",
+        "from": "code_review",
+        "to": "testing",
+        "reason": "Code review rv-98133380, RF-1 (AC-3): on a slow connection, text typed or pasted before the page's scripts start is replaced by the sample, and the sample's result is shown as valid. The text must be kept and run. Fixed along with it: RF-2 (a load failure isn't announced) and RF-3 (code falls back to Arial instead of monospace).",
+        "by": "unknown@example.com",
+        "at": "2026-12-25T05:04:41.079618+00:00",
+        "redo": [
+          "testing",
+          "implementation",
+          "verification",
+          "code_review"
+        ],
+        "artifacts_set_aside": [
+          "testing-failing_tests",
+          "implementation-implementation_summary",
+          "implementation-test_results",
+          "verification-design_review",
+          "verification-requirements_table",
+          "verification-review_coverage",
+          "verification-verification_checklist",
+          "code_review-requirements_table",
+          "code_review-review_coverage",
+          "code_review-review_findings",
+          "code_review-review_summary"
+        ],
+        "redone_at": "2026-12-25T05:04:41.204825+00:00"
+      }
+    ]
+  },
+  "owner_name": "Unknown Developer",
+  "owner_email": "unknown@example.com",
+  "branch": "feat/format-json-on-its-own-page",
+  "handovers": [
+    {
+      "from_name": "Unknown Developer",
+      "from_email": "thenameisramg@gmail.com",
+      "from_branch": "feat/format-json-on-its-own-page",
+      "to_name": "Unknown Developer",
+      "to_email": "unknown@example.com",
+      "to_branch": "feat/format-json-on-its-own-page",
+      "at": "2026-12-24T18:00:27.379302+00:00",
+      "reason": "The user deleted the session that started this workflow and asked this session to continue it on autopilot (2026-12-24). Same developer: this session's Zyroz server started without the git email."
+    }
+  ],
+  "current_step_id": "ship"
+}

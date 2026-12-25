@@ -1,0 +1,104 @@
+{
+  "workflow_id": "wf-20261224-3e25e69e",
+  "step_id": "requirements",
+  "feature_summary": "The engine gains tool options, a sample input, status notes and plain-word errors. A JSON formatter proves them on /json-formatter. The owner decided to add the brand colours and fonts in this story.",
+  "proposed_design": "Manifest gains `sample` and `options` (named choices with a default); results gain an optional `note`; errors stay a plain-word string. The formatter offers Format, Minify and Sort keys as in the clickable design, with a small parser of its own that keeps numbers and duplicate keys exactly and reports the line and column of a mistake. A static route /[toolId] renders title, description and content, and a tool-runner component runs the tool in the browser with Sample, Clear and Copy.",
+  "topics": [
+    {
+      "id": "edge_case",
+      "label": "Edge Cases",
+      "required": true
+    },
+    {
+      "id": "technical_constraint",
+      "label": "Technical Constraints",
+      "required": true
+    },
+    {
+      "id": "functional_constraint",
+      "label": "Functional Constraints / Limitations",
+      "required": true
+    },
+    {
+      "id": "impact_on_existing",
+      "label": "Impact on Existing Functionality",
+      "required": true
+    },
+    {
+      "id": "design",
+      "label": "Design",
+      "required": false
+    },
+    {
+      "id": "scope",
+      "label": "Scope",
+      "required": false
+    },
+    {
+      "id": "other",
+      "label": "Other",
+      "required": false
+    }
+  ],
+  "artifact": "requirements_qa_log",
+  "awaiting_answer": false,
+  "current_question_id": null,
+  "questions": [
+    {
+      "id": "q-1",
+      "question": "The browser's built-in JSON parser silently changes some data: 12345678901234567890 becomes 12345678901234567000, 1.0 becomes 1, and duplicate keys disappear. Should the formatter keep the data exactly as written?",
+      "topic": "edge_case",
+      "topics": [
+        "edge_case"
+      ],
+      "asked_at": "2026-12-24T17:48:40.036131+00:00",
+      "answer": "Keep the data exact: use a small parser of our own that keeps every number and key as written and gives the same plain-word error with line and column in every browser.",
+      "answered_at": "2026-12-24T17:49:17.782196+00:00",
+      "outcome": "answered"
+    },
+    {
+      "id": "q-2",
+      "question": "The brand has dark (default) and light themes. The theme switch button is planned for the workbench story. What should this page do about themes?",
+      "topic": "functional_constraint",
+      "topics": [
+        "functional_constraint"
+      ],
+      "asked_at": "2026-12-24T17:49:17.789799+00:00",
+      "answer": "Add the theme switch in this story, including remembering the choice. Dark stays the default.",
+      "answered_at": "2026-12-24T17:49:31.970392+00:00",
+      "outcome": "answered"
+    },
+    {
+      "id": "q-3",
+      "question": "The tech stack plans IndexedDB for on-device storage, but it can only be read after the page has drawn, so a saved light theme would flash dark on every load. Where should the theme choice be stored?",
+      "topic": "technical_constraint",
+      "topics": [
+        "technical_constraint"
+      ],
+      "asked_at": "2026-12-24T17:49:31.982013+00:00",
+      "answer": "Store the theme choice in IndexedDB, one storage system for everything as the tech stack plans. This adds the idb package now, and a brief dark flash for light-theme users on page load is accepted.",
+      "answered_at": "2026-12-24T17:49:44.321117+00:00",
+      "outcome": "answered"
+    },
+    {
+      "id": "q-4",
+      "question": "The brand colours and fonts will also restyle the placeholder home page, which the workbench replaces later. What else should change on it in this story?",
+      "topic": "impact_on_existing",
+      "topics": [
+        "impact_on_existing"
+      ],
+      "asked_at": "2026-12-24T17:49:44.329372+00:00",
+      "answer": "The home page lists the JSON formatter with a link, and shows the theme switch too.",
+      "answered_at": "2026-12-24T17:49:56.703179+00:00",
+      "outcome": "answered"
+    }
+  ],
+  "topic_coverage": {
+    "edge_case": 1,
+    "technical_constraint": 1,
+    "functional_constraint": 1,
+    "impact_on_existing": 1
+  },
+  "drafts": [],
+  "started_at": "2026-12-24T17:48:34.002848+00:00"
+}

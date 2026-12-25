@@ -10,18 +10,20 @@ The look of the workbench. "Clickable design" means https://claude.ai/artifact/9
 ## Colours
 - Dark is the default theme, and light is available (source: project owner, 2026-12-24)
 - Dark surfaces: background `#121319`, panel `#1b1d26`, highlight `#282b38`, line `#343848` (source: clickable design)
+- Dark control border: `#7a8099`, at least 3.6:1 on every dark surface (source: contrast calculation, 2026-12-24; chosen by the agent, for the owner to review)
 - Dark text: main `#eceef5`, muted `#a6abbd`, error `#ff9a94` (source: clickable design)
 - Dark accent: `#93abff`, with `#10131f` text on it (source: clickable design)
 - Dark orange: `#ff9e64` (source: clickable design)
 - Dark syntax: keys `#a9bbff`, strings `#7fd6c2`, numbers `#f0a6c8`, keywords `#d9a8f2` (source: clickable design)
 - Light surfaces: background `#e9ebf1`, panel `#ffffff`, highlight `#e4e8f8`, line `#cfd4e0` (source: clickable design)
+- Light control border: `#767d92`, at least 3.3:1 on every light surface (source: contrast calculation, 2026-12-24; chosen by the agent, for the owner to review)
 - Light text: main `#161924`, muted `#555c70`, error `#b3261e` (source: clickable design)
 - Light accent: `#2c48d8`, with `#ffffff` text on it (source: clickable design)
 - Light orange: `#b94a08` (source: clickable design)
 - Light syntax: keys `#2a43c9`, strings `#0a6657`, numbers `#a0226a`, keywords `#8428a5` (source: clickable design)
 - Orange is only for the logo, paste detection and, later, links between tools (source: PRD, Visual style)
 - Light orange text goes on panels only, because its contrast falls to 4.25:1 on the other light surfaces and 4.5:1 is needed (source: contrast check, 2026-12-24)
-- The line colour separates areas only. A control that is recognizable only by its border needs a stronger one, because the line's contrast is about 1.4:1 and 3:1 is needed (source: contrast check, 2026-12-24; WCAG 2.2 AA)
+- The line colour separates areas only. A control that is recognizable only by its border uses the control border colour, because the line's contrast is about 1.4:1 and 3:1 is needed (source: contrast check, 2026-12-24; WCAG 2.2 AA)
 
 ## Type scale
 - 12px: small labels (source: clickable design)

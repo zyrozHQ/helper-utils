@@ -1,0 +1,74 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { defaultOptions } from "@helperutils/core";
+import type { Tool, ToolManifest, ToolOptionValues, ToolResult } from "@helperutils/core";
+import { loadTool } from "@helperutils/tools";
+
+/** Above this many characters, the tool waits for a pause in typing before it runs. */
+const LARGE_INPUT = 100_000;
+const PAUSE_MS = 250;
+
+/**
+ * Holds a tool's input and options, and runs the tool whenever they change. The tool's plugin
+ * loads after the page appears; until then the page shows `initialResult`, made at build time.
+ */
+export function useToolRun(manifest: ToolManifest, initialResult: ToolResult<string>) {
+  const [input, setInput] = useState(manifest.sample ?? "");
+  const [options, setOptions] = useState<ToolOptionValues>(() => defaultOptions(manifest));
+  const [done, setDone] = useState({ input, options, result: initialResult });
+  const [tool, setTool] = useState<Tool>();
+  const [attempt, setAttempt] = useState(1);
+  const [failedAttempt, setFailedAttempt] = useState(0);
+
+  useEffect(() => {
+    let current = true;
+    loadTool(manifest.id).then(
+      (loaded) => current && setTool(loaded),
+      () => current && setFailedAttempt(attempt),
+    );
+    return () => {
+      current = false;
+    };
+  }, [manifest.id, attempt]);
+
+  const upToDate = done.input === input && done.options === options;
+
+  useEffect(() => {
+    if (!tool || upToDate) return;
+    let current = true;
+    const run = async () => {
+      let result: ToolResult<string>;
+      try {
+        result = await tool.run(input, options);
+      } catch {
+        result = {
+          ok: false,
+          error: "Something went wrong in this tool. Your input is unchanged.",
+        };
+      }
+      if (current) setDone({ input, options, result });
+    };
+    const timer = input.length > LARGE_INPUT ? setTimeout(run, PAUSE_MS) : undefined;
+    if (timer === undefined) void run();
+    return () => {
+      current = false; // A newer input or option has taken over.
+      clearTimeout(timer);
+    };
+  }, [tool, input, options, upToDate]);
+
+  const state: "ready" | "updating" | "load-failed" =
+    failedAttempt === attempt ? "load-failed" : upToDate ? "ready" : "updating";
+
+  return {
+    input,
+    setInput,
+    options,
+    setOption: (id: string, value: string) => setOptions((all) => ({ ...all, [id]: value })),
+    result: done.result,
+    state,
+    /** Loading has failed, and has not worked since. */
+    canRetry: failedAttempt > 0 && !tool,
+    retry: () => setAttempt((n) => n + 1),
+  };
+}

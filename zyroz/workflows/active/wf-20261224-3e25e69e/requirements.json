@@ -1,0 +1,2382 @@
+{
+  "approved": [
+    {
+      "id": "AC-1",
+      "text": "A tool's manifest can declare options (named choices with a default) and a sample input, and its result can carry a status note or a plain-word error.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690480+00:00"
+    },
+    {
+      "id": "AC-2",
+      "text": "/json-formatter is pre-rendered with its own title, description and content.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690487+00:00"
+    },
+    {
+      "id": "AC-3",
+      "text": "The page starts with a sample and its result, and updates the result as the input changes.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690492+00:00"
+    },
+    {
+      "id": "AC-4",
+      "text": "Invalid JSON shows an error in plain words with the line and column of the mistake.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690496+00:00"
+    },
+    {
+      "id": "AC-5",
+      "text": "The formatter has tests for typical and invalid input.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690500+00:00"
+    },
+    {
+      "id": "AC-6",
+      "text": "The engine and tool packages import no DOM, React or Node code.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690504+00:00"
+    },
+    {
+      "id": "AC-7",
+      "text": "The formatter offers Format (2-space indent), Minify and Sort keys, and a valid result carries the note \"Valid JSON, N bytes\", where N is the size of the result.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690509+00:00"
+    },
+    {
+      "id": "AC-8",
+      "text": "Sample restores the sample, Clear empties the input, and Copy copies the result with one click and confirms it.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690514+00:00"
+    },
+    {
+      "id": "AC-9",
+      "text": "The website uses the fonts and dark and light colours in brand.md, and loads nothing from another site at run time.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690518+00:00"
+    },
+    {
+      "id": "AC-10",
+      "text": "A switch changes between dark and light on every page, dark is the default, and the choice is remembered on the device.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690522+00:00"
+    },
+    {
+      "id": "AC-11",
+      "text": "The home page lists the JSON formatter with a link to its page.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690526+00:00"
+    },
+    {
+      "id": "AC-12",
+      "text": "Every control works from the keyboard and the pages have no WCAG 2.2 AA violations that axe can detect, in both themes and at phone width.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690531+00:00"
+    },
+    {
+      "id": "EC-1",
+      "text": "Numbers keep their exact text: 12345678901234567890, 1.0 and 1e400 come out unchanged.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690535+00:00"
+    },
+    {
+      "id": "EC-2",
+      "text": "Duplicate keys are all kept, in their order, also with Sort keys.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690538+00:00"
+    },
+    {
+      "id": "EC-3",
+      "text": "Empty or whitespace-only input shows neither a result nor an error.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690549+00:00"
+    },
+    {
+      "id": "EC-4",
+      "text": "JSON nested 100,000 levels deep gives a result or a plain-word error, never a crash.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690554+00:00"
+    },
+    {
+      "id": "EC-5",
+      "text": "Common mistakes (trailing comma, single quotes, missing quotes on a key, comments, unclosed brackets or strings, text after the end) each get a specific message.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690558+00:00"
+    },
+    {
+      "id": "EC-6",
+      "text": "If on-device storage is unavailable, the theme switch still works for the current visit.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690562+00:00"
+    },
+    {
+      "id": "EC-7",
+      "text": "If the browser refuses clipboard access, the page says so and keeps the result selectable.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690570+00:00"
+    },
+    {
+      "id": "EC-8",
+      "text": "An address that matches no tool returns the not-found page.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690574+00:00"
+    },
+    {
+      "id": "EC-9",
+      "text": "Input containing HTML is shown as text and never run.",
+      "source": "requirements-requirements_doc",
+      "at": "2026-12-24T17:50:12.690578+00:00"
+    }
+  ],
+  "findings": [
+    {
+      "step": "verification",
+      "criterion": "AC-1",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-84e42708",
+          "detail": "tool.test.ts: a tool with options and a sample"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:55:00.674904+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-2",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-6c20e483",
+          "detail": "json-formatter.spec.ts: the page holds its title, description, help and the formatted sample"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:55:00.687129+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-3",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-3"
+        },
+        {
+          "kind": "run",
+          "ref": "run-6c20e483",
+          "detail": "updates the result as the input and the mode change"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:55:00.700000+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-4",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-4"
+        },
+        {
+          "kind": "run",
+          "ref": "run-84e42708",
+          "detail": "run.test.ts: explains invalid JSON with its line and column"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:55:00.712366+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-5",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-84e42708",
+          "detail": "run.test.ts and parse.test.ts"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:55:00.723827+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-6",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-a5d0332e",
+          "detail": "no-restricted-imports in packages/config/eslint/base.js"
+        },
+        {
+          "kind": "run",
+          "ref": "run-2b756151",
+          "detail": "ES2023-only compile without DOM or Node types"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:55:00.735618+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-7",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-7"
+        },
+        {
+          "kind": "run",
+          "ref": "run-84e42708",
+          "detail": "run.test.ts: formats, minifies, sorts keys, counts the bytes"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:55:00.747298+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-8",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-8"
+        },
+        {
+          "kind": "run",
+          "ref": "run-6c20e483",
+          "detail": "Clear, Sample and Copy"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:55:00.758883+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-9",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-9"
+        },
+        {
+          "kind": "run",
+          "ref": "run-6c20e483",
+          "detail": "design.spec.ts"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:55:00.770392+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-10",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-10"
+        },
+        {
+          "kind": "run",
+          "ref": "run-6c20e483",
+          "detail": "theme.spec.ts: is dark at first, and remembers a switch"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:55:00.781943+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-11",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-11"
+        },
+        {
+          "kind": "run",
+          "ref": "run-6c20e483",
+          "detail": "home.spec.ts"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:55:00.793822+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-12",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-12"
+        },
+        {
+          "kind": "run",
+          "ref": "run-6c20e483",
+          "detail": "accessibility.spec.ts"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:55:00.805330+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-1",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "EC-1"
+        },
+        {
+          "kind": "run",
+          "ref": "run-84e42708",
+          "detail": "keeps %s as written"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:55:00.816914+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-2",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "EC-2"
+        },
+        {
+          "kind": "run",
+          "ref": "run-84e42708",
+          "detail": "keeps duplicate keys in order"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:55:00.828513+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-3",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "EC-3"
+        },
+        {
+          "kind": "run",
+          "ref": "run-84e42708",
+          "detail": "shows neither a result nor an error for empty input"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:55:00.841353+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-4",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-84e42708",
+          "detail": "explains nesting that is too deep"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:55:00.852914+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-5",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "EC-5"
+        },
+        {
+          "kind": "run",
+          "ref": "run-84e42708",
+          "detail": "parseJson: common mistakes"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:55:00.865131+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-6",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-6c20e483",
+          "detail": "still switches when the device refuses storage"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:55:00.876745+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-7",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-6c20e483",
+          "detail": "says so when the clipboard is refused, and missing"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:55:00.887899+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-8",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "EC-8"
+        },
+        {
+          "kind": "run",
+          "ref": "run-6c20e483",
+          "detail": "an address without a tool gives the not-found page"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:55:00.899636+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-9",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "EC-9"
+        },
+        {
+          "kind": "run",
+          "ref": "run-6c20e483",
+          "detail": "shows HTML in the input as text and never runs it"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:55:00.911775+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-1",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-708e87f4",
+          "detail": "tool.test.ts: a tool with options and a sample"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:59:19.252012+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-2",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-cb9e87c7",
+          "detail": "the page holds its title, description, help and the formatted sample"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:59:19.264973+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-3",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-3"
+        },
+        {
+          "kind": "run",
+          "ref": "run-cb9e87c7",
+          "detail": "updates the result as the input and the mode change"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:59:19.278105+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-4",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-4"
+        },
+        {
+          "kind": "run",
+          "ref": "run-708e87f4",
+          "detail": "explains invalid JSON with its line and column"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:59:19.290441+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-5",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-708e87f4",
+          "detail": "run.test.ts and parse.test.ts"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:59:19.302710+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-6",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-cb2a8cc8",
+          "detail": "no-restricted-imports in packages/config/eslint/base.js"
+        },
+        {
+          "kind": "run",
+          "ref": "run-1b0070f5",
+          "detail": "ES2023-only compile without DOM or Node types"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:59:19.314321+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-7",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-7"
+        },
+        {
+          "kind": "run",
+          "ref": "run-708e87f4",
+          "detail": "formats, minifies, sorts keys, counts the bytes"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:59:19.326841+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-8",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-8"
+        },
+        {
+          "kind": "run",
+          "ref": "run-cb9e87c7",
+          "detail": "Clear, Sample and Copy"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:59:19.338562+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-9",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-9"
+        },
+        {
+          "kind": "run",
+          "ref": "run-cb9e87c7",
+          "detail": "design.spec.ts"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:59:19.350817+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-10",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-10"
+        },
+        {
+          "kind": "run",
+          "ref": "run-cb9e87c7",
+          "detail": "theme.spec.ts"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:59:19.362900+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-11",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-11"
+        },
+        {
+          "kind": "run",
+          "ref": "run-cb9e87c7",
+          "detail": "home.spec.ts"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:59:19.375088+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-12",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-12"
+        },
+        {
+          "kind": "run",
+          "ref": "run-cb9e87c7",
+          "detail": "accessibility.spec.ts"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:59:19.387963+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-1",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "EC-1"
+        },
+        {
+          "kind": "run",
+          "ref": "run-708e87f4",
+          "detail": "keeps %s as written"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:59:19.400694+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-2",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "EC-2"
+        },
+        {
+          "kind": "run",
+          "ref": "run-708e87f4",
+          "detail": "keeps duplicate keys in order"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:59:19.413475+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-3",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "EC-3"
+        },
+        {
+          "kind": "run",
+          "ref": "run-708e87f4",
+          "detail": "shows neither a result nor an error for empty input"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:59:19.425921+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-4",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-708e87f4",
+          "detail": "explains nesting that is too deep"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:59:19.437346+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-5",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "EC-5"
+        },
+        {
+          "kind": "run",
+          "ref": "run-708e87f4",
+          "detail": "parseJson: common mistakes"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:59:19.448992+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-6",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-cb9e87c7",
+          "detail": "still switches when the device refuses storage"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:59:19.460610+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-7",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-cb9e87c7",
+          "detail": "says so when the clipboard is refused, and missing"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:59:19.471751+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-8",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "EC-8"
+        },
+        {
+          "kind": "run",
+          "ref": "run-cb9e87c7",
+          "detail": "an address without a tool gives the not-found page"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:59:19.482959+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-9",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "EC-9"
+        },
+        {
+          "kind": "run",
+          "ref": "run-cb9e87c7",
+          "detail": "shows HTML in the input as text and never runs it"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T04:59:19.494567+00:00",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-1",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-1cb49cc8",
+          "detail": "tool.test.ts: a tool with options and a sample"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:03:18.463661+00:00",
+      "review_id": "rv-98133380",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-2",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-e01bbe8d",
+          "detail": "without JavaScript: the page holds its title, description, help and the formatted sample"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:03:18.475091+00:00",
+      "review_id": "rv-98133380",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-3",
+      "finding": "incomplete",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-e01bbe8d",
+          "detail": "updates the result as the input and the mode change"
+        },
+        {
+          "kind": "tool_result",
+          "detail": "fast3g 1600kbps visible 196 ready 1837 typed: [1,2] after: {\"service\":\"billing\",\"retries\""
+        }
+      ],
+      "note": "Works once the page is ready, but text typed before the scripts start is replaced by the sample.",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:03:18.486610+00:00",
+      "review_id": "rv-98133380",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-4",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-1cb49cc8",
+          "detail": "run.test.ts: explains invalid JSON with its line and column"
+        },
+        {
+          "kind": "run",
+          "ref": "run-e01bbe8d",
+          "detail": "explains a mistake, removes the old result and announces it"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:03:18.497764+00:00",
+      "review_id": "rv-98133380",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-5",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-1cb49cc8",
+          "detail": "run.test.ts and parse.test.ts"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:03:18.509088+00:00",
+      "review_id": "rv-98133380",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-6",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-0796a57c",
+          "detail": "no-restricted-imports in packages/config/eslint/base.js"
+        },
+        {
+          "kind": "run",
+          "ref": "run-5e0a5951",
+          "detail": "ES2023-only compile"
+        },
+        {
+          "kind": "tool_result",
+          "detail": "In a copy, a core file importing react, node:fs, path, fs/promises and react-dom/client gave 5 no-restricted-imports errors"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:03:18.520981+00:00",
+      "review_id": "rv-98133380",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-7",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-1cb49cc8",
+          "detail": "run.test.ts: formats, minifies, sorts keys, counts the bytes"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:03:18.532203+00:00",
+      "review_id": "rv-98133380",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-8",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-e01bbe8d",
+          "detail": "Clear, Sample and Copy"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:03:18.543319+00:00",
+      "review_id": "rv-98133380",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-9",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-e01bbe8d",
+          "detail": "uses the brand's colours and fonts, and loads nothing from other sites"
+        }
+      ],
+      "note": "The fallback of the code font is Arial instead of monospace: recorded as a nit.",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:03:18.554494+00:00",
+      "review_id": "rv-98133380",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-10",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-e01bbe8d",
+          "detail": "is dark at first, and remembers a switch to light on every page"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:03:18.565652+00:00",
+      "review_id": "rv-98133380",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-11",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-e01bbe8d",
+          "detail": "home page lists the tools, each with a link to its page"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:03:18.576805+00:00",
+      "review_id": "rv-98133380",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-12",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-e01bbe8d",
+          "detail": "accessibility.spec.ts in four projects: pages have no accessibility violations; every control works from the keyboard"
+        }
+      ],
+      "note": "axe can't see the missing announcement recorded as a nit.",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:03:18.588059+00:00",
+      "review_id": "rv-98133380",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-1",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-1cb49cc8",
+          "detail": "keeps %s as written, in every mode"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:03:18.599368+00:00",
+      "review_id": "rv-98133380",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-2",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-1cb49cc8",
+          "detail": "keeps duplicate keys in order, and __proto__ as a key"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:03:18.610711+00:00",
+      "review_id": "rv-98133380",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-3",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-1cb49cc8",
+          "detail": "shows neither a result nor an error for empty input"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:03:18.621973+00:00",
+      "review_id": "rv-98133380",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-4",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-1cb49cc8",
+          "detail": "explains nesting that is too deep, without a position"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:03:18.632854+00:00",
+      "review_id": "rv-98133380",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-5",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-1cb49cc8",
+          "detail": "parseJson: common mistakes"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:03:18.644057+00:00",
+      "review_id": "rv-98133380",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-6",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-e01bbe8d",
+          "detail": "still switches when the device refuses storage"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:03:18.655382+00:00",
+      "review_id": "rv-98133380",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-7",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-e01bbe8d",
+          "detail": "says so when the clipboard is refused / missing; a refused copy of a long result shows all of it"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:03:18.666449+00:00",
+      "review_id": "rv-98133380",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-8",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-e01bbe8d",
+          "detail": "an address without a tool gives the not-found page"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:03:18.677727+00:00",
+      "review_id": "rv-98133380",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-9",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-e01bbe8d",
+          "detail": "shows HTML in the input as text and never runs it"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:03:18.689020+00:00",
+      "review_id": "rv-98133380",
+      "outdated_by": "ret-1"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-1",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "tool.test.ts: a tool with options and a sample"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:08:07.360919+00:00"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-2",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "the page holds its title, description, help and the formatted sample"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:08:07.373942+00:00"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-3",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-3"
+        },
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "updates the result as the input and the mode change; keeps what is typed before the page's scripts start"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:08:07.386729+00:00"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-4",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-4"
+        },
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "explains invalid JSON with its line and column"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:08:07.398999+00:00"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-5",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "run.test.ts and parse.test.ts"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:08:07.410861+00:00"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-6",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-7d304020",
+          "detail": "no-restricted-imports in packages/config/eslint/base.js"
+        },
+        {
+          "kind": "run",
+          "ref": "run-fe45ab0d",
+          "detail": "ES2023-only compile without DOM or Node types"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:08:07.422394+00:00"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-7",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-7"
+        },
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "formats, minifies, sorts keys, counts the bytes"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:08:07.434201+00:00"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-8",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-8"
+        },
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "Clear, Sample and Copy"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:08:07.445804+00:00"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-9",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-9"
+        },
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "design.spec.ts"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:08:07.457601+00:00"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-10",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-10"
+        },
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "theme.spec.ts"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:08:07.469491+00:00"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-11",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-11"
+        },
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "home.spec.ts"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:08:07.481370+00:00"
+    },
+    {
+      "step": "verification",
+      "criterion": "AC-12",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "AC-12"
+        },
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "accessibility.spec.ts"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:08:07.493237+00:00"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-1",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "EC-1"
+        },
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "keeps %s as written"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:08:07.504735+00:00"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-2",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "EC-2"
+        },
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "keeps duplicate keys in order"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:08:07.516228+00:00"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-3",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "EC-3"
+        },
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "shows neither a result nor an error for empty input"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:08:07.528181+00:00"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-4",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "explains nesting that is too deep"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:08:07.539436+00:00"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-5",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "EC-5"
+        },
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "parseJson: common mistakes"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:08:07.552721+00:00"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-6",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "still switches when the device refuses storage"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:08:07.565696+00:00"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-7",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "says so when the clipboard is refused, and missing"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:08:07.577800+00:00"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-8",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "EC-8"
+        },
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "an address without a tool gives the not-found page"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:08:07.590407+00:00"
+    },
+    {
+      "step": "verification",
+      "criterion": "EC-9",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "checklist",
+          "ref": "EC-9"
+        },
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "shows HTML in the input as text and never runs it"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:08:07.602837+00:00"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-1",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "tool.test.ts: a tool with options and a sample"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:10:34.832638+00:00",
+      "review_id": "rv-19b042d3"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-2",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "without JavaScript: the page holds its title, description, help and the formatted sample"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:10:34.843743+00:00",
+      "review_id": "rv-19b042d3"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-3",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "updates the result as the input and the mode change; keeps what is typed before the page's scripts start"
+        },
+        {
+          "kind": "tool_result",
+          "detail": "At 400 and 1600 kbit/s: typed early: true | value [1,2] | Valid JSON, 12 bytes"
+        }
+      ],
+      "note": "The cursor jump during start-up is recorded as a nit.",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:10:34.854935+00:00",
+      "review_id": "rv-19b042d3"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-4",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "run.test.ts: explains invalid JSON with its line and column"
+        },
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "explains a mistake, removes the old result and announces it"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:10:34.866417+00:00",
+      "review_id": "rv-19b042d3"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-5",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "run.test.ts and parse.test.ts"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:10:34.877662+00:00",
+      "review_id": "rv-19b042d3"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-6",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-7d304020",
+          "detail": "no-restricted-imports in packages/config/eslint/base.js"
+        },
+        {
+          "kind": "run",
+          "ref": "run-fe45ab0d",
+          "detail": "ES2023-only compile"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:10:34.889112+00:00",
+      "review_id": "rv-19b042d3"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-7",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "run.test.ts: formats, minifies, sorts keys, counts the bytes"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:10:34.900359+00:00",
+      "review_id": "rv-19b042d3"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-8",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "Clear, Sample and Copy"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:10:34.911528+00:00",
+      "review_id": "rv-19b042d3"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-9",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "uses the brand's colours and fonts, and loads nothing from other sites"
+        },
+        {
+          "kind": "tool_result",
+          "detail": "Fonts blocked: \"JetBrains Mono\", monospace, drawn in Courier"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:10:34.922551+00:00",
+      "review_id": "rv-19b042d3"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-10",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "is dark at first, and remembers a switch to light on every page"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:10:34.933690+00:00",
+      "review_id": "rv-19b042d3"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-11",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "home page lists the tools, each with a link to its page"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:10:34.944949+00:00",
+      "review_id": "rv-19b042d3"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-12",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "accessibility.spec.ts in four projects"
+        }
+      ],
+      "note": "axe can't see the repeated failure that is not announced: recorded as a nit.",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:10:34.956121+00:00",
+      "review_id": "rv-19b042d3"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-1",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "keeps %s as written, in every mode"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:10:34.967060+00:00",
+      "review_id": "rv-19b042d3"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-2",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "keeps duplicate keys in order, and __proto__ as a key"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:10:34.978231+00:00",
+      "review_id": "rv-19b042d3"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-3",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "shows neither a result nor an error for empty input"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:10:34.989635+00:00",
+      "review_id": "rv-19b042d3"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-4",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "explains nesting that is too deep, without a position"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:10:35.000598+00:00",
+      "review_id": "rv-19b042d3"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-5",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "parseJson: common mistakes"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:10:35.012007+00:00",
+      "review_id": "rv-19b042d3"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-6",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "still switches when the device refuses storage"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:10:35.023596+00:00",
+      "review_id": "rv-19b042d3"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-7",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "says so when the clipboard is refused / missing; a refused copy of a long result shows all of it"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:10:35.034958+00:00",
+      "review_id": "rv-19b042d3"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-8",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "an address without a tool gives the not-found page"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:10:35.046261+00:00",
+      "review_id": "rv-19b042d3"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-9",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "shows HTML in the input as text and never runs it"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:10:35.057716+00:00",
+      "review_id": "rv-19b042d3"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-1",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "tool.test.ts: a tool with options and a sample"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:15:49.867248+00:00",
+      "review_id": "rv-a55c3148"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-2",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "without JavaScript: the page holds its title, description, help and the formatted sample"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:15:49.879010+00:00",
+      "review_id": "rv-a55c3148"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-3",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "updates the result as the input and the mode change; keeps what is typed before the page's scripts start"
+        }
+      ],
+      "note": "The cursor jump during start-up is recorded as a nit.",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:15:49.890554+00:00",
+      "review_id": "rv-a55c3148"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-4",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "run.test.ts: explains invalid JSON with its line and column"
+        },
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "explains a mistake, removes the old result and announces it"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:15:49.902374+00:00",
+      "review_id": "rv-a55c3148"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-5",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "run.test.ts and parse.test.ts"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:15:49.913860+00:00",
+      "review_id": "rv-a55c3148"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-6",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-7d304020",
+          "detail": "no-restricted-imports in packages/config/eslint/base.js"
+        },
+        {
+          "kind": "run",
+          "ref": "run-fe45ab0d",
+          "detail": "ES2023-only compile"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:15:49.925464+00:00",
+      "review_id": "rv-a55c3148"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-7",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "run.test.ts: formats, minifies, sorts keys, counts the bytes"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:15:49.936853+00:00",
+      "review_id": "rv-a55c3148"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-8",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "Clear, Sample and Copy"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:15:49.948306+00:00",
+      "review_id": "rv-a55c3148"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-9",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "uses the brand's colours and fonts, and loads nothing from other sites"
+        },
+        {
+          "kind": "tool_result",
+          "detail": "All 22 colour tokens in globals.css (11 dark, 11 light) are in brand.md under the same theme"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:15:49.959760+00:00",
+      "review_id": "rv-a55c3148"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-10",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "is dark at first, and remembers a switch to light on every page"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:15:49.971221+00:00",
+      "review_id": "rv-a55c3148"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-11",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "home page lists the tools, each with a link to its page"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:15:49.982719+00:00",
+      "review_id": "rv-a55c3148"
+    },
+    {
+      "step": "code_review",
+      "criterion": "AC-12",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "accessibility.spec.ts in four projects"
+        }
+      ],
+      "note": "axe can't see the repeated failure that is not announced: recorded as a nit.",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:15:49.994084+00:00",
+      "review_id": "rv-a55c3148"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-1",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "keeps %s as written, in every mode"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:15:50.007254+00:00",
+      "review_id": "rv-a55c3148"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-2",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "keeps duplicate keys in order, and __proto__ as a key"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:15:50.021054+00:00",
+      "review_id": "rv-a55c3148"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-3",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "shows neither a result nor an error for empty input"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:15:50.034398+00:00",
+      "review_id": "rv-a55c3148"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-4",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "explains nesting that is too deep, without a position"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:15:50.047089+00:00",
+      "review_id": "rv-a55c3148"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-5",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-39a8419b",
+          "detail": "parseJson: common mistakes"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:15:50.060025+00:00",
+      "review_id": "rv-a55c3148"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-6",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "still switches when the device refuses storage"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:15:50.072611+00:00",
+      "review_id": "rv-a55c3148"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-7",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "says so when the clipboard is refused / missing; a refused copy of a long result shows all of it"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:15:50.084717+00:00",
+      "review_id": "rv-a55c3148"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-8",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "an address without a tool gives the not-found page"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:15:50.097697+00:00",
+      "review_id": "rv-a55c3148"
+    },
+    {
+      "step": "code_review",
+      "criterion": "EC-9",
+      "finding": "proved",
+      "evidence": [
+        {
+          "kind": "run",
+          "ref": "run-94ae2ae2",
+          "detail": "shows HTML in the input as text and never runs it"
+        }
+      ],
+      "note": "",
+      "by": "unknown@example.com",
+      "at": "2026-12-25T05:15:50.111001+00:00",
+      "review_id": "rv-a55c3148"
+    }
+  ],
+  "deferrals": []
+}

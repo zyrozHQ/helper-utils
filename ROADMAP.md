@@ -2,7 +2,7 @@
 
 What HelperUtils is building, in order. Plans can change, so this page gives an order and no dates.
 
-**Now:** the project base is ready, and the first tool is next. No tools are available yet.
+**Now:** the first tool, the JSON formatter, is built. The workbench is next.
 
 ## Version 1: the workbench and 25 tools
 
@@ -12,7 +12,7 @@ A free workbench that installs as an app and works offline. Nothing you type lea
 
 ### 1. First tool
 
-- [ ] **JSON formatter** on its own page. This proves the tool engine that everything else uses.
+- [x] **JSON formatter** on its own page. This proves the tool engine that everything else uses.
 
 ### 2. Workbench and the other 24 tools
 

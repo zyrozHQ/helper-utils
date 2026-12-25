@@ -1,3 +1,20 @@
+/** A setting the user picks from a fixed list, such as Format or Minify. */
+export interface ToolOption {
+  id: string;
+  label: string;
+  choices: readonly { value: string; label: string }[];
+  /** The `value` of the choice used until the user picks another. */
+  default: string;
+}
+
+/** The chosen value of every option, by option id. */
+export type ToolOptionValues = Readonly<Record<string, string>>;
+
+export interface ToolHelpSection {
+  heading: string;
+  text: string;
+}
+
 /**
  * A tool is a manifest (static, serializable metadata used for pages, search and detection)
  * plus a plugin (the pure function that does the work). Tools never touch the DOM or a
@@ -15,13 +32,22 @@ export interface ToolManifest {
   aliases?: readonly string[];
   /** Where the tool runs. v1 ships only local tools. */
   runtime: "local";
+  options?: readonly ToolOption[];
+  /** Input the tool starts with, so its page shows a result at once. */
+  sample?: string;
+  /** Text shown under the tool on its page. */
+  help?: readonly ToolHelpSection[];
 }
 
-export type ToolResult<Output> = { ok: true; output: Output } | { ok: false; error: string };
+export type ToolResult<Output> =
+  /** `note` is a short status line, e.g. "Valid JSON, 20 bytes". */
+  | { ok: true; output: Output; note?: string }
+  /** `error` is a plain sentence that says what is wrong and what to do. */
+  | { ok: false; error: string };
 
 export interface Tool<Input = string, Output = string> {
   manifest: ToolManifest;
-  run(input: Input): ToolResult<Output> | Promise<ToolResult<Output>>;
+  run(input: Input, options: ToolOptionValues): ToolResult<Output> | Promise<ToolResult<Output>>;
 }
 
 const TOOL_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -31,12 +57,27 @@ export function isValidToolId(id: string): boolean {
   return TOOL_ID.test(id);
 }
 
-/** Identity helper that type-checks a tool definition and validates its id. */
+/** The option values a tool starts with. */
+export function defaultOptions(manifest: ToolManifest): ToolOptionValues {
+  return Object.fromEntries((manifest.options ?? []).map((o) => [o.id, o.default]));
+}
+
+/** Identity helper that type-checks a tool definition and validates its id and options. */
 export function defineTool<Input = string, Output = string>(
   tool: Tool<Input, Output>,
 ): Tool<Input, Output> {
   if (!isValidToolId(tool.manifest.id)) {
     throw new Error(`Invalid tool id "${tool.manifest.id}": use kebab-case (e.g. json-formatter)`);
+  }
+  const seen = new Set<string>();
+  for (const option of tool.manifest.options ?? []) {
+    const where = `option "${option.id}" of tool "${tool.manifest.id}"`;
+    if (seen.has(option.id)) throw new Error(`Duplicate ${where}`);
+    seen.add(option.id);
+    if (option.choices.length === 0) throw new Error(`No choices for ${where}`);
+    if (!option.choices.some((choice) => choice.value === option.default)) {
+      throw new Error(`The default of ${where} is not one of its choices`);
+    }
   }
   return tool;
 }

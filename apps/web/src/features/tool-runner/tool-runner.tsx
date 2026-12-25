@@ -1,0 +1,183 @@
+"use client";
+
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import type { ToolManifest, ToolResult } from "@helperutils/core";
+import styles from "./tool-runner.module.css";
+import { useEarlyInput } from "./use-early-input";
+import { useToolRun } from "./use-tool-run";
+
+/** The most characters of a result to draw. Copy always takes all of it. */
+const DRAWN = 200_000;
+const ANNOUNCE_AFTER_MS = 500;
+const COPIED_FOR_MS = 2000;
+
+const noSubscription = () => () => {};
+
+/** The standard tool layout: the input above the result. */
+export function ToolRunner({
+  manifest,
+  initialResult,
+}: {
+  manifest: ToolManifest;
+  initialResult: ToolResult<string>;
+}) {
+  const { input, setInput, options, setOption, result, state, canRetry, retry } = useToolRun(
+    manifest,
+    initialResult,
+  );
+  /** What the last Copy did, and for which result. */
+  const [copy, setCopy] = useState<{ result: ToolResult<string>; ok: boolean }>();
+  const [announcement, setAnnouncement] = useState("");
+  const changed = useRef(false);
+  const retried = useRef(false);
+  const root = useRef<HTMLDivElement>(null);
+  const resultBox = useRef<HTMLPreElement>(null);
+  // False in the server's HTML, true once the page's scripts run.
+  const ready = useSyncExternalStore(
+    noSubscription,
+    () => true,
+    () => false,
+  );
+  useEarlyInput(root, ready);
+
+  const output = state !== "load-failed" && result.ok ? result.output : "";
+  const canCopy = state === "ready" && output !== "";
+  const copied = copy?.result === result ? copy : undefined;
+  const isCut = output.length > DRAWN && copied?.ok !== false;
+
+  let message: string;
+  let isError = false;
+  if (state === "load-failed") {
+    message = "The tool could not load. Check your connection and try again.";
+    isError = true;
+  } else if (state === "updating") {
+    message = "Updating";
+  } else if (!result.ok) {
+    message = result.error;
+    isError = true;
+  } else if (copied) {
+    message = copied.ok ? "Copied" : "Copying was blocked. Select the result and copy it yourself.";
+    isError = !copied.ok;
+  } else if (output === "") {
+    message = "Paste or type above to see the result.";
+  } else {
+    message = result.note ?? "";
+  }
+
+  // Screen readers hear the message once typing pauses, not on every key.
+  useEffect(() => {
+    // A page that has just opened stays silent, unless its tool can't load.
+    if (state === "updating" || (!changed.current && state !== "load-failed")) return;
+    const timer = setTimeout(() => setAnnouncement(message), ANNOUNCE_AFTER_MS);
+    return () => clearTimeout(timer);
+  }, [message, state, input]);
+
+  useEffect(() => {
+    if (!copy?.ok) return;
+    const timer = setTimeout(() => setCopy(undefined), COPIED_FOR_MS);
+    return () => clearTimeout(timer);
+  }, [copy]);
+
+  // Try again goes away once the tool has loaded, so the keyboard's place moves to the result.
+  useEffect(() => {
+    if (canRetry || !retried.current) return;
+    retried.current = false;
+    if (document.activeElement === document.body) resultBox.current?.focus();
+  }, [canRetry]);
+
+  function change(text: string) {
+    changed.current = true;
+    setInput(text);
+  }
+
+  async function copyResult() {
+    changed.current = true;
+    let ok = true;
+    try {
+      await navigator.clipboard.writeText(output); // Throws too when there is no clipboard.
+    } catch {
+      ok = false;
+    }
+    setCopy({ result, ok });
+  }
+
+  return (
+    <div ref={root} className={styles.runner} data-ready={ready}>
+      {manifest.options?.map((option) => (
+        <div key={option.id} role="group" aria-label={option.label} className={styles.options}>
+          {option.choices.map((choice) => (
+            <button
+              key={choice.value}
+              type="button"
+              className={styles.choice}
+              aria-pressed={options[option.id] === choice.value}
+              onClick={() => {
+                changed.current = true;
+                setOption(option.id, choice.value);
+              }}
+            >
+              {choice.label}
+            </button>
+          ))}
+        </div>
+      ))}
+
+      <div className={styles.bar}>
+        <label htmlFor="tool-input" className={styles.label}>
+          Input
+        </label>
+        {manifest.sample !== undefined && (
+          <button type="button" onClick={() => change(manifest.sample ?? "")}>
+            Sample
+          </button>
+        )}
+        <button type="button" onClick={() => change("")}>
+          Clear
+        </button>
+      </div>
+      <textarea
+        id="tool-input"
+        className={styles.input}
+        value={input}
+        onChange={(event) => change(event.target.value)}
+        placeholder="Paste or type here"
+        spellCheck={false}
+        autoCapitalize="off"
+        autoComplete="off"
+      />
+
+      <div className={styles.bar}>
+        <p data-testid="status" className={isError ? styles.error : styles.label}>
+          {message}
+        </p>
+        {canRetry && (
+          <button
+            type="button"
+            className={styles.retry}
+            onClick={() => {
+              retried.current = true;
+              changed.current = true;
+              retry();
+            }}
+          >
+            Try again
+          </button>
+        )}
+        <button type="button" className={styles.primary} disabled={!canCopy} onClick={copyResult}>
+          Copy
+        </button>
+      </div>
+      {isCut && (
+        <p className={styles.cut}>
+          Showing the first {DRAWN.toLocaleString("en-US")} characters. Copy includes everything.
+        </p>
+      )}
+      <pre ref={resultBox} className={styles.result} role="region" aria-label="Result" tabIndex={0}>
+        {isCut ? output.slice(0, DRAWN) : output}
+      </pre>
+      <p role="status" className="visually-hidden">
+        {announcement}
+      </p>
+    </div>
+  );
+}
