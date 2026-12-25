@@ -1,0 +1,16 @@
+{
+  "apps/web/package.json|idb": {
+    "version": "8.0.4",
+    "verdict": "approved",
+    "reason": "Small wrapper around IndexedDB for the theme, named in techstack.md. ISC licence, latest version, released in 2026, no install script; the scan is clean.",
+    "by": "unknown@example.com",
+    "at": "2026-12-25T05:15:47.546070+00:00"
+  },
+  "apps/web/package.json|@axe-core/playwright": {
+    "version": "4.14.1",
+    "verdict": "approved",
+    "reason": "Accessibility checks in the browser tests only; never shipped to users. MPL-2.0 is fine for an unmodified development tool. Latest version from Deque, no install script; the scan is clean.",
+    "by": "unknown@example.com",
+    "at": "2026-12-25T05:15:47.546070+00:00"
+  }
+}

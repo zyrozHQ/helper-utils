@@ -60,6 +60,10 @@
   overflow-wrap: anywhere;
 }
 
+label.label {
+  flex-basis: auto; /* Keeps Sample and Clear beside it on the narrowest phones. */
+}
+
 .error {
   color: var(--error);
 }
@@ -83,6 +87,11 @@
   font-family: var(--font-code);
   font-size: 13px;
   line-height: 1.6;
+}
+
+.retry {
+  border: 1px solid var(--control);
+  color: var(--text);
 }
 
 .primary {
