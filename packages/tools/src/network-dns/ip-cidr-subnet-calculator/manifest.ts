@@ -7,7 +7,7 @@ export const manifest: ToolManifest = {
   category: "network-dns",
   aliases: ["subnet mask", "netmask", "cidr", "ip range", "network calculator"],
   runtime: "local",
-  field: { label: "IPv4 address or network", kind: "line" },
+  fields: [{ label: "IPv4 address or network", kind: "line" }],
   sample: "10.0.4.17/22",
   help: [
     {

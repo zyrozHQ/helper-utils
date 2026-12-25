@@ -4,6 +4,7 @@ import { manifest as passwordGenerator } from "./auth-tokens/password-generator/
 import { manifest as sqlFormatter } from "./code-formatters/sql-formatter/manifest.js";
 import { manifest as curlToFetch } from "./code-generation/curl-to-fetch/manifest.js";
 import { manifest as jsonToTypescript } from "./code-generation/json-to-typescript/manifest.js";
+import { manifest as colorConverter } from "./color-design/color-converter/manifest.js";
 import { manifest as cronExpressionBuilder } from "./date-time/cron-expression-builder/manifest.js";
 import { manifest as unixTimestampConverter } from "./date-time/unix-timestamp-converter/manifest.js";
 import { manifest as base64EncodeDecode } from "./encoding-decoding/base64-encode-decode/manifest.js";
@@ -15,6 +16,8 @@ import { manifest as uuidV4Generator } from "./generators/uuid-v4-generator/mani
 import { manifest as shaHashGenerator } from "./hashing-checksums/sha-hash-generator/manifest.js";
 import { manifest as jsonFormatter } from "./json/json-formatter/manifest.js";
 import { manifest as ipCidrSubnetCalculator } from "./network-dns/ip-cidr-subnet-calculator/manifest.js";
+import { manifest as regexTester } from "./regex-diff-search/regex-tester/manifest.js";
+import { manifest as textDiffChecker } from "./regex-diff-search/text-diff-checker/manifest.js";
 import { manifest as caseConverter } from "./text-strings/case-converter/manifest.js";
 import { manifest as loremIpsumGenerator } from "./text-strings/lorem-ipsum-generator/manifest.js";
 import { manifest as wordCharacterCounter } from "./text-strings/word-character-counter/manifest.js";
@@ -44,10 +47,13 @@ export const manifests: readonly ToolManifest[] = [
   caseConverter,
   wordCharacterCounter,
   loremIpsumGenerator,
+  regexTester,
+  textDiffChecker,
   uuidV4Generator,
   unixTimestampConverter,
   cronExpressionBuilder,
   httpStatusCodeReference,
+  colorConverter,
   ipCidrSubnetCalculator,
 ];
 
@@ -71,10 +77,13 @@ const plugins = new Map<string, () => Promise<{ default: Tool }>>([
   ["case-converter", () => import("./text-strings/case-converter/run.js")],
   ["word-character-counter", () => import("./text-strings/word-character-counter/run.js")],
   ["lorem-ipsum-generator", () => import("./text-strings/lorem-ipsum-generator/run.js")],
+  ["regex-tester", () => import("./regex-diff-search/regex-tester/run.js")],
+  ["text-diff-checker", () => import("./regex-diff-search/text-diff-checker/run.js")],
   ["uuid-v4-generator", () => import("./generators/uuid-v4-generator/run.js")],
   ["unix-timestamp-converter", () => import("./date-time/unix-timestamp-converter/run.js")],
   ["cron-expression-builder", () => import("./date-time/cron-expression-builder/run.js")],
   ["http-status-code-reference", () => import("./web-http/http-status-code-reference/run.js")],
+  ["color-converter", () => import("./color-design/color-converter/run.js")],
   ["ip-cidr-subnet-calculator", () => import("./network-dns/ip-cidr-subnet-calculator/run.js")],
 ]);
 

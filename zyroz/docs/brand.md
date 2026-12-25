@@ -22,6 +22,7 @@ The look of the workbench. "Clickable design" means https://claude.ai/artifact/9
 - Light accent: `#2c48d8`, with `#ffffff` text on it (source: clickable design)
 - Light orange: `#b94a08` (source: clickable design)
 - Light syntax: keys `#2a43c9`, strings `#0a6657`, numbers `#a0226a`, keywords `#8428a5` (source: clickable design)
+- Added lines in a diff use the syntax colour for strings, and removed lines the error colour, always with + or − in front (source: chosen by the agent, 2026-12-24, for the owner to review)
 - Orange is only for the logo, paste detection and, later, links between tools (source: PRD, Visual style)
 - Light orange text goes on panels only, because its contrast falls to 4.25:1 on the other light surfaces and 4.5:1 is needed (source: contrast check, 2026-12-24)
 - The line colour separates areas only. A control that is recognizable only by its border uses the control border colour, because the line's contrast is about 1.4:1 and 3:1 is needed (source: contrast check, 2026-12-24; WCAG 2.2 AA)

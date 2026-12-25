@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import type { ToolManifest, ToolResult } from "@helperutils/core";
-import { InputBox } from "./input-box";
+import { InputBox, InputBoxes } from "./input-box";
 import { OptionControl } from "./option-control";
 import styles from "./tool-runner.module.css";
 import { useEarlyInput } from "./use-early-input";
@@ -35,6 +35,8 @@ export function ToolRunner({
     useToolRun(manifest, initialResult);
   const InputView = inputViews[manifest.id];
   const ResultView = resultViews[manifest.id];
+  const fields = manifest.fields ?? [{ label: "Input", kind: "text" }];
+  const single = fields.length === 1 ? fields[0] : undefined;
   const isGenerator = manifest.layout === "generator";
   /** What the last Copy did, and for which result. */
   const [copy, setCopy] = useState<{ result: ToolResult<string>; ok: boolean }>();
@@ -139,9 +141,13 @@ export function ToolRunner({
       {!isGenerator && (
         <>
           <div className={styles.bar}>
-            <label htmlFor={inputId} className={styles.label}>
-              {manifest.field?.label ?? "Input"}
-            </label>
+            {single ? (
+              <label htmlFor={inputId} className={styles.label}>
+                {single.label}
+              </label>
+            ) : (
+              <span className={styles.label}>Input</span>
+            )}
             {manifest.sample !== undefined && (
               <button type="button" onClick={() => change(manifest.sample ?? "")}>
                 Sample
@@ -153,13 +159,10 @@ export function ToolRunner({
           </div>
           {InputView ? (
             <InputView id={inputId} value={input} onChange={change} />
+          ) : single ? (
+            <InputBox id={inputId} kind={single.kind} value={input} onChange={change} />
           ) : (
-            <InputBox
-              id={inputId}
-              kind={manifest.field?.kind ?? "text"}
-              value={input}
-              onChange={change}
-            />
+            <InputBoxes id={inputId} fields={fields} value={input} onChange={change} />
           )}
         </>
       )}

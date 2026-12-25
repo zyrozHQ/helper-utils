@@ -1,0 +1,15 @@
+.added,
+.removed {
+  margin: 0 -16px;
+  padding: 0 14px;
+  border-left: 2px solid;
+  background: var(--bg);
+}
+
+.added {
+  color: var(--added);
+}
+
+.removed {
+  color: var(--error);
+}

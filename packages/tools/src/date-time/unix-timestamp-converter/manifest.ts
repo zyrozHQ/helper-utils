@@ -8,7 +8,7 @@ export const manifest: ToolManifest = {
   aliases: ["epoch converter", "timestamp to date", "date to timestamp", "unix time"],
   runtime: "local",
   varies: true,
-  field: { label: "Timestamp or date", kind: "line" },
+  fields: [{ label: "Timestamp or date", kind: "line" }],
   options: [
     {
       id: "unit",

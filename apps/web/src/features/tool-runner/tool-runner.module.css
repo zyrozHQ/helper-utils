@@ -107,6 +107,30 @@ label.label {
   word-break: break-all;
 }
 
+.boxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+.boxes > * {
+  display: flex;
+  flex-direction: column;
+}
+
+.boxes > [data-kind="line"] {
+  grid-column: 1 / -1;
+}
+
+.boxes label {
+  padding: 0 16px 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.fill .boxes {
+  flex: 2 1 0;
+}
+
 .line {
   height: 36px;
   min-height: 0;

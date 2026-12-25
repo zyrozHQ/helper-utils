@@ -8,7 +8,7 @@ export const manifest: ToolManifest = {
   aliases: ["crontab", "cron schedule", "cron job", "cron parser"],
   runtime: "local",
   varies: true,
-  field: { label: "Cron expression", kind: "line" },
+  fields: [{ label: "Cron expression", kind: "line" }],
   options: [
     {
       id: "zone",

@@ -1,5 +1,7 @@
 import type { ComponentType } from "react";
 import { CronFields } from "../tool-views/cron-fields";
+import { ColorSwatch } from "../tool-views/color-swatch";
+import { DiffLines } from "../tool-views/diff-lines";
 import { StatusList } from "../tool-views/status-list";
 import type { InputProps } from "./input-box";
 
@@ -10,4 +12,6 @@ export const inputViews: Record<string, ComponentType<InputProps> | undefined> =
 
 export const resultViews: Record<string, ComponentType<{ output: string }> | undefined> = {
   "http-status-code-reference": StatusList,
+  "text-diff-checker": DiffLines,
+  "color-converter": ColorSwatch,
 };
