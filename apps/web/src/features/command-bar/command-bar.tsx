@@ -39,6 +39,15 @@ function entriesFor(text: string): { kind?: string; entries: Entry[] } {
   };
 }
 
+/** True if a paste on `target` goes into something the user types in. */
+function isTyping(target: EventTarget | null): boolean {
+  return (
+    target instanceof Element &&
+    target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])') !==
+      null
+  );
+}
+
 const noSubscription = () => () => {};
 const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform);
 
@@ -72,6 +81,21 @@ export function CommandBar() {
     if (flags[OPEN_BAR]) answer();
     addEventListener(OPEN_BAR, answer);
     return () => removeEventListener(OPEN_BAR, answer);
+  }, []);
+
+  // A paste that no box takes opens the bar with the pasted text, which finds the right tool.
+  const answerPaste = useEffectEvent((event: ClipboardEvent) => {
+    if (dialog.current?.open || isTyping(event.target)) return;
+    const pasted = event.clipboardData?.getData("text/plain") ?? "";
+    if (pasted.trim() === "") return;
+    event.preventDefault();
+    change(pasted);
+    show();
+  });
+  useEffect(() => {
+    const answer = (event: ClipboardEvent) => answerPaste(event);
+    addEventListener("paste", answer);
+    return () => removeEventListener("paste", answer);
   }, []);
 
   function choose(entry: Entry | undefined) {

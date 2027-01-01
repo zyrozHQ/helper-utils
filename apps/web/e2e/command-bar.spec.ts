@@ -129,3 +129,45 @@ for (const theme of ["dark", "light"]) {
     }
   });
 }
+
+/** Pastes `text` where the keyboard is, as Ctrl+V or Cmd+V would. */
+async function pasteOnPage(page: Page, text: string) {
+  await page.evaluate((data) => {
+    const clipboardData = new DataTransfer();
+    clipboardData.setData("text/plain", data);
+    (document.activeElement ?? document.body).dispatchEvent(
+      new ClipboardEvent("paste", { clipboardData, bubbles: true, cancelable: true }),
+    );
+  }, text);
+}
+
+test("a paste outside any box opens the bar with the pasted text", async ({ page }) => {
+  for (const address of ["/", "/json-formatter"]) {
+    await page.goto(address);
+    await expect(page.locator("[data-ready=true]").first()).toBeVisible();
+    await page.locator("body").click({ position: { x: 1, y: 1 } });
+    await pasteOnPage(page, JWT);
+    await expect(bar(page)).toBeVisible();
+    await expect(bar(page)).toContainText("This looks like");
+    await expect(bar(page).getByRole("option").first()).toContainText("JWT decoder");
+    await page.keyboard.press("Enter");
+    const result = page.getByRole("region", { name: "Result" }).filter({ visible: true });
+    await expect(result.first()).toContainText("secret-user");
+  }
+});
+
+test("a paste into a tool's input stays there, and an empty paste does nothing", async ({
+  page,
+}) => {
+  await page.goto("/json-formatter");
+  await expect(page.locator("[data-ready=true]")).toBeVisible();
+  const input = page.getByLabel("Input", { exact: true });
+  await input.fill("");
+  await input.focus();
+  await pasteOnPage(page, "[1]");
+  await expect(bar(page)).toBeHidden();
+
+  await page.locator("body").click({ position: { x: 1, y: 1 } });
+  await pasteOnPage(page, "   ");
+  await expect(bar(page)).toBeHidden();
+});
