@@ -22,7 +22,9 @@ decision changes.
 - `zyroz/docs/architecture.md` — HelperUtils — Architecture (How the pieces fit: system context, components, deployment and data flow with trust boundaries, as Mermaid diagrams)
 - `zyroz/docs/brand.md` — HelperUtils — Brand (The visual rules UI work follows: fonts, colours, type scale, spacing and components, each with its source)
 - `zyroz/docs/decisions/2026-12-24-no-search-logging-and-no-backend.md` — Rejected: No search logging and no backend
+- `zyroz/docs/decisions/2026-12-24-release-branches.md` — Decision: Release branches
 - `zyroz/docs/decisions/2026-12-24-workbench-choices-for-v1.md` — Decision: Workbench choices for v1
+- `zyroz/docs/releasing.md` — HelperUtils — Releasing
 - `zyroz/docs/tools.md` — HelperUtils — Tool Catalog
 
 @docs/idea.md
@@ -30,7 +32,9 @@ decision changes.
 @docs/architecture.md
 @docs/brand.md
 @docs/decisions/2026-12-24-no-search-logging-and-no-backend.md
+@docs/decisions/2026-12-24-release-branches.md
 @docs/decisions/2026-12-24-workbench-choices-for-v1.md
+@docs/releasing.md
 @docs/tools.md
 
 ## Development workflow

@@ -1,0 +1,20 @@
+{
+  "docs": {
+    "status": "done",
+    "note": "README, ROADMAP, techstack, architecture and brand updated with the story",
+    "by": "unknown@example.com",
+    "at": "2026-12-25T05:14:33.209922+00:00"
+  },
+  "observability": {
+    "status": "not_needed",
+    "note": "An offline app with no backend; it collects nothing by design",
+    "by": "unknown@example.com",
+    "at": "2026-12-25T05:14:33.223238+00:00"
+  },
+  "rollback": {
+    "status": "done",
+    "note": "Revert the pull request's squash commit on v0.0.1; nothing is released and no stored data format changes",
+    "by": "unknown@example.com",
+    "at": "2026-12-25T05:14:33.235954+00:00"
+  }
+}

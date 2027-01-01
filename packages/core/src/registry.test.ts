@@ -30,7 +30,7 @@ describe("defineTool", () => {
       manifest: manifest("echo"),
       run: (input) => ({ ok: true, output: input }),
     });
-    expect(await echo.run("hello")).toEqual({ ok: true, output: "hello" });
+    expect(await echo.run("hello", {})).toEqual({ ok: true, output: "hello" });
   });
 
   it("throws on an invalid id", () => {

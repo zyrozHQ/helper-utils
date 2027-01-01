@@ -1,0 +1,12 @@
+/* The squares show through a color that is partly transparent. */
+.back {
+  margin-bottom: 12px;
+  border: 1px solid var(--control);
+  border-radius: 6px;
+  overflow: hidden;
+  background: repeating-conic-gradient(#bbb 0 25%, #fff 0 50%) 0 0 / 16px 16px;
+}
+
+.color {
+  height: 96px;
+}

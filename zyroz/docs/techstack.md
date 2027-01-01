@@ -14,12 +14,13 @@ HelperUtils is a static website that installs as an app and works fully offline.
 | Monorepo | Turborepo | 2.11.13 | Simple task runner and cache over pnpm workspaces; each package keeps a normal config |
 | Core engine | Framework-free TS package `@helperutils/core`: tool = manifest + plugin, pure functions, no DOM or framework imports | — | Every later entry point (extension, desktop, editor, CLI) reuses it as-is |
 | Website | Next.js (App Router, Turbopack, Cache Components) + React | 16.5.0 / 19.3.1 | Biggest ecosystem; React UI reusable in the extension and VS Code webviews; tool pages pre-rendered for SEO |
-| PWA / offline | Serwist (`@serwist/next`) | 9.6 (added with the PWA feature) | Standard service-worker library for Next.js; all tools work offline |
-| On-device storage | IndexedDB via `idb` | 8.0 (added with the history/pins feature) | History, pins and session stay on the device; async; handles large inputs |
+| Tool libraries | `markdown-it`, `qrcode-generator`, `jsqr`; `yaml`, `sql-formatter`; `entities` (HTML entity names) | exact versions in `packages/tools/package.json` | Only where writing it ourselves would be large or risky. Each must be plain JavaScript, with a permissive licence, and is loaded only by the tool that needs it |
+| PWA / offline | Serwist (`serwist`, `@serwist/next`, `@serwist/cli`) | 9.6.0 | Standard service-worker library for Next.js. After `next build`, `serwist build` makes `public/sw.js` from `src/features/offline/sw.ts`, with a list of every page, script and font (about 2.5 MB), so all tools work offline. A new version waits until the user agrees or closes every window |
+| On-device storage | IndexedDB via `idb` | 8.0.4 | The theme, pins, open tabs and history. Everything stays on the device; async; handles large inputs |
 | Backend, database, auth | None | — | An offline app for individual users needs none |
 | Hosting | Vercel, Hobby (free) | — | Native Next.js hosting on a CDN |
 | Unit tests | Vitest + `@vitest/coverage-v8` | 5.1.2 | Fast, TS-native, used in `core` and `tools` |
-| E2E / offline tests | Playwright (Chromium) | 1.65.2 | Real-browser tests, including offline and PWA install |
+| E2E / offline tests | Playwright (Chromium) | 1.65.2 | Real-browser tests, including offline and PWA install. `@axe-core/playwright` 4.14.1 (MPL-2.0, tests only) finds accessibility violations |
 | Lint / format | ESLint (flat config) + `typescript-eslint` / `eslint-config-next` + Prettier | 10.16.0 / 8.74.0 / 16.5.0 / 3.10.2 | Standard tooling. `eslint-config-next`'s plugins (import, react, jsx-a11y) declare ESLint ≤ 9 as a peer; it works with 10 (pnpm prints a peer warning). |
 | Git hooks | Lefthook | 2.2.4 | Prettier + ESLint on staged files before each commit |
 | CI / repo | GitHub + GitHub Actions | — | Free for public repos |
@@ -35,7 +36,7 @@ HelperUtils is a static website that installs as an app and works fully offline.
 - $0 budget on free plans.
 - Vercel Hobby is for non-commercial use only. Adding sponsorship later would need the Pro plan.
 - No backend: the website is static and works offline. Nothing about searches, tool input or use is sent anywhere.
-- Library packages (`core`, `tools`) compile against plain ES2023 with no DOM or Node types, which keeps the engine portable. If a tool needs Web APIs such as `TextEncoder` or `crypto.subtle`, add the narrowest lib/types needed to `packages/tools` rather than to `core`.
+- Library packages (`core`, `tools`) compile against plain ES2023 with no DOM or Node types, which keeps the engine portable. The few Web APIs the tools use, such as `TextEncoder`, are declared by hand in `packages/tools/src/platform.d.ts`. Add only what a tool needs, and never to `core`.
 
 ## Codebase Layout
 
@@ -43,22 +44,25 @@ HelperUtils is a static website that installs as an app and works fully offline.
 helper-utils/
 ├── apps/
 │   └── web/                      @helperutils/web: Next.js site + PWA (Vercel)
-│       ├── app/                  routes only: / (placeholder now, later the workbench); later /[tool-id] (flat tool URLs), manifest, sw
-│       ├── src/features/         one folder per feature: palette, detect, history, pins, tool-runner
+│       ├── app/                  routes only: / (the workbench), /[toolId] (one page per tool); manifest.ts (installing as an app)
+│       ├── src/features/         one folder per feature: workbench, tool-runner, tool-views, command-bar, history, offline, theme
 │       ├── src/components/ui/    shared UI primitives
-│       ├── e2e/                  Playwright tests (home.spec.ts)
+│       ├── src/lib/device-db.ts      the only place that opens the on-device database
+│       ├── e2e/                  Playwright tests: workbench, json-formatter, theme, design, accessibility
 │       └── playwright.config.ts  runs against `next start` on port 3100
 ├── packages/
-│   ├── core/                     @helperutils/core: Tool + manifest types, defineTool, ToolRegistry (later: search, paste detection, runner)
-│   ├── tools/                    @helperutils/tools: manifests list + src/<category>/<tool-id>/{manifest.ts, run.ts, run.test.ts}
+│   ├── core/                     @helperutils/core: Tool + manifest types (options, sample, help, notes), defineTool, ToolRegistry, searchTools
+│   ├── tools/                    @helperutils/tools: manifests list, loadTool, catalog.ts (names of all 1,000 tools, from tools.md) detect.ts (paste detection) + src/<category>/<tool-id>/{manifest.ts, run.ts, run.test.ts}
 │   └── config/                   @helperutils/config: tsconfig bases (base, library), ESLint flat config (base, node), Prettier config
 ├── zyroz/                        Zyroz workflows and docs (idea.md, techstack.md, tools.md = full tool catalog, decisions/)
 ├── idea.md                       product plan summary
 ├── package.json, pnpm-workspace.yaml, turbo.json, .npmrc, .nvmrc (24), lefthook.yml,
 │   prettier.config.mjs, .prettierignore, .gitignore, LICENSE (MIT), README.md
-└── .github/workflows/ci.yml      format check, lint, typecheck, test, build, e2e on every PR and push to main
+└── .github/workflows/ci.yml      format check, lint, typecheck, test, build, e2e on every PR and every push to main or a release branch
 ```
 Later entry points are added as thin layers under `apps/`: `extension`, `desktop`, `vscode`, `cli`.
+
+ESLint refuses imports of React, Next.js and Node built-ins in `core` and `tools`, except in tests.
 
 Library packages build to `dist/` with `tsc` (`tsconfig.build.json`) and export `./dist/index.js`; Turborepo builds dependencies first (`dependsOn: ["^build"]`), and `pnpm dev` runs `tsc --watch` for them.
 
@@ -71,22 +75,24 @@ Library packages build to `dist/` with `tsc` (`tsconfig.build.json`) and export 
 - Turborepo runs in strict env mode: environment variables reach tasks only if `turbo.json` declares them. `NEXT_PUBLIC_*` is declared for `build` and `dev`, although nothing uses it yet. Add new variables there.
 
 ### Testing
-- **Unit tests (Vitest):** next to the code as `*.test.ts`. Every tool has at least one typical-input and one invalid-input test. At least 80% of new code is covered; the root `vitest.config.mts` sets up the coverage report.
-- **End-to-end tests (Playwright):** in `apps/web/e2e`, against a production build on port 3100, covering the palette, a tool page, and offline use after install (only the home page smoke test exists so far).
+- **Unit tests (Vitest):** next to the code as `*.test.ts`. Every tool has at least one typical-input and one invalid-input test. In the browser, `every-tool.spec.ts` opens each built tool's page, tries its options and checks accessibility, so a new tool gets that without a new test. At least 80% of new code is covered; the root `vitest.config.mts` sets up the coverage report.
+- **End-to-end tests (Playwright):** in `apps/web/e2e`, against a production build on port 3100, covering the workbench, tool pages, the theme, brand colours and fonts, and accessibility. The accessibility tests run on desktop (1440 px) and phone (390 px) in both themes; the rest run once, on a dark desktop. The offline tests go through a small server that they turn off, or that serves a changed version; all other tests block the service worker. The runs write `zyroz/.cache/ui/playwright.json` and `zyroz/.cache/design/design.json`, which Zyroz reads.
 
 ### Environments
 - Local development and production (Vercel) only. No environment variables or secrets are needed.
 
 ### Conventions
 - Files and folders: kebab-case. Tool ids: kebab-case, equal to the URL slug (`json-formatter` → `/json-formatter`); `defineTool` and the manifests test enforce it. React components: PascalCase; hooks `useXxx`. Packages: `@helperutils/<name>`.
-- Git: default branch `main`; short-lived `feat/<topic>` / `fix/<topic>` branches; pull requests squash-merged after CI passes.
+- Git: each release is built on a branch named after its version (`v0.0.1`) and merged into `main` once, then tagged. Short-lived `feat/<topic>` / `fix/<topic>` branches are cut from the release branch and squash-merged into it after CI passes. Steps: [`releasing.md`](releasing.md).
 - Commits: Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`).
 - `.gitignore`: `node_modules`, `.next`, `.turbo`, `dist`, `coverage`, `playwright-report`, `test-results`, `*.tsbuildinfo`, `next-env.d.ts`, `.env*` (except `.env.example`), `.vercel`, and Zyroz's `zyroz/worklogs/`, `zyroz/logs/`, `zyroz/.cache/`.
 
 ## Design system
-- Tokens: CSS variables in `apps/web/app/globals.css` (values in `brand.md`; the workbench story adds them)
-- Components: hand-written, plain CSS; shared ones in `apps/web/src/components/ui/`
+- Tokens: `apps/web/app/globals.css`
+- Components: `apps/web/src/components/ui`
 - Storybook: none
+
+The tokens are CSS variables, with their values in `brand.md`. Components are written by hand with plain CSS. Spacing has no tokens: use the values in `brand.md`.
 
 ## Local Services
 

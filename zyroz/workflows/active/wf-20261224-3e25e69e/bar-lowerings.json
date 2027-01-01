@@ -1,0 +1,9 @@
+{
+  "apps/web/e2e/accessibility.spec.ts:92": {
+    "kind": "test skipped",
+    "text": "test.skip(!isMobile, \"only phones need 44px\");",
+    "reason": "The test measures the 44 px touch size that brand.md sets for touch only; desktop controls are 30 px by design. It runs in both phone projects (dark and light) and is skipped only in the two desktop projects.",
+    "by": "unknown@example.com",
+    "at": "2026-12-25T05:14:44.963809+00:00"
+  }
+}

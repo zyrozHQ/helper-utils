@@ -1,16 +1,18 @@
-import { ToolRegistry } from "@helperutils/core";
-import { manifests } from "@helperutils/tools";
+import { defaultOptions } from "@helperutils/core";
+import { loadTool } from "@helperutils/tools";
+import { SiteFooter } from "../src/components/ui/site-footer";
+import { Workbench } from "../src/features/workbench/workbench";
 
-const registry = new ToolRegistry(manifests);
+const FIRST_TOOL = "json-formatter";
 
-export default function Home() {
+export default async function Home() {
+  // Run on the sample while building, so the page arrives with a result in it.
+  const tool = await loadTool(FIRST_TOOL);
+  const result = await tool.run(tool.manifest.sample ?? "", defaultOptions(tool.manifest));
   return (
-    <main className="home">
-      <h1>HelperUtils</h1>
-      <p>Every developer tool you need, in under 3 seconds. Free, fast, and private.</p>
-      <p data-testid="tool-count">
-        {registry.size === 0 ? "Tools are on the way." : `${registry.size} tools available.`}
-      </p>
-    </main>
+    <>
+      <Workbench firstTool={FIRST_TOOL} firstResult={result} />
+      <SiteFooter />
+    </>
   );
 }

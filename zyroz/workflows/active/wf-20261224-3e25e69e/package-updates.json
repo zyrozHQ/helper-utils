@@ -1,0 +1,7 @@
+{
+  "choice": "skip",
+  "packages": [],
+  "reason": "The developer chose LATER on 2026-12-25: release v0.0.1 with the tested versions, then update. Recorded as skip only because Zyroz reads pnpm's list as empty and refuses 'later'. pnpm lists newer versions of next, eslint-config-next, @playwright/test, eslint, typescript-eslint, turbo, prettier, lefthook, globals, eslint-config-prettier and @types/react; they go in a backlog item.",
+  "by": "unknown@example.com",
+  "at": "2026-12-25T04:49:48.242754+00:00"
+}
