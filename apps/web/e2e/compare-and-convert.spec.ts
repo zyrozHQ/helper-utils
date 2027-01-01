@@ -38,3 +38,36 @@ test("the color converter shows the color", async ({ page }) => {
   await page.getByLabel("Show").selectOption("hsl");
   await expect(page.getByTestId("swatch")).toHaveCSS("background-color", "rgb(255, 0, 0)");
 });
+
+test("switching direction swaps the sample, but keeps what the user typed", async ({ page }) => {
+  await page.goto("/json-yaml");
+  await expect(page.locator("[data-ready=true]")).toBeVisible();
+  const input = page.getByLabel("Input", { exact: true });
+  const result = page.getByRole("region", { name: "Result" });
+  await expect(input).toHaveValue(/^\{"service":"billing"/);
+  await expect(result).toContainText("service: billing");
+
+  // The JSON sample gives way to a YAML one, so the example still matches.
+  await page.getByRole("button", { name: "YAML to JSON" }).click();
+  await expect(input).toHaveValue(/^service: billing\n/);
+  await expect(result).toContainText('"service": "billing"');
+  await page.getByRole("button", { name: "Sample" }).click();
+  await expect(input).toHaveValue(/^service: billing\n/);
+
+  // Text the user gave stays when the direction changes.
+  await input.fill("name: mine\n");
+  await page.getByRole("button", { name: "JSON to YAML" }).click();
+  await expect(input).toHaveValue("name: mine\n");
+});
+
+test("Decode starts from an encoded sample", async ({ page }) => {
+  await page.goto("/base64-encode-decode");
+  await expect(page.locator("[data-ready=true]")).toBeVisible();
+  await page.getByRole("button", { name: "Decode", exact: true }).click();
+  await expect(page.getByLabel("Input", { exact: true })).toHaveValue(
+    "SGVsbG8gZnJvbSBIZWxwZXJVdGlscw==",
+  );
+  await expect(page.getByRole("region", { name: "Result" })).toContainText(
+    "Hello from HelperUtils",
+  );
+});

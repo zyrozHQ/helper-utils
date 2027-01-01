@@ -14,7 +14,12 @@ export const manifest: ToolManifest = {
       choices: [
         { value: "encode", label: "Encode" },
         { value: "encode-all", label: "Encode all symbols" },
-        { value: "decode", label: "Decode" },
+        {
+          value: "decode",
+          label: "Decode",
+          sample:
+            "&lt;a href=&quot;/caf&eacute;?x=1&amp;y=2&quot;&gt;Tom &amp; Zo&euml;&#39;s caf&eacute; &copy; 2026&lt;/a&gt;",
+        },
       ],
       default: "encode",
     },

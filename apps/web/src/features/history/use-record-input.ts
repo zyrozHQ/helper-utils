@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { isSample } from "@helperutils/core";
 import type { ToolManifest, ToolOptionValues } from "@helperutils/core";
 import { canKeep, keepsSecrets, saveToHistory } from "./history-store";
 import { isSecret } from "./secret";
@@ -18,7 +19,7 @@ export function useRecordInput(
 
   useEffect(() => {
     if (input === undefined) return;
-    if (input === manifest.sample || !canKeep(input)) {
+    if (isSample(manifest, input) || !canKeep(input)) {
       last.current = undefined; // What comes next is a new text.
       return;
     }

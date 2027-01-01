@@ -14,7 +14,7 @@ export const manifest: ToolManifest = {
       choices: [
         { value: "encode", label: "Encode" },
         { value: "encode-url", label: "Encode for URLs" },
-        { value: "decode", label: "Decode" },
+        { value: "decode", label: "Decode", sample: "SGVsbG8gZnJvbSBIZWxwZXJVdGlscw==" },
       ],
       default: "encode",
     },

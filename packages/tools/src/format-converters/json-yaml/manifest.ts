@@ -13,7 +13,12 @@ export const manifest: ToolManifest = {
       label: "Direction",
       choices: [
         { value: "json-to-yaml", label: "JSON to YAML" },
-        { value: "yaml-to-json", label: "YAML to JSON" },
+        {
+          value: "yaml-to-json",
+          label: "YAML to JSON",
+          sample:
+            'service: billing\nreplicas: 3\nregions:\n  - ap-south-1\n  - eu-west-1\nenv:\n  DEBUG: "no"\n  RATE: 0.5\nnotes: null\n',
+        },
       ],
       default: "json-to-yaml",
     },

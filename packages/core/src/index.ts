@@ -1,6 +1,15 @@
-export { defaultOptions, defineTool, isValidToolId, joinInputs, splitInputs } from "./tool.js";
+export {
+  defaultOptions,
+  defineTool,
+  isSample,
+  isValidToolId,
+  joinInputs,
+  sampleFor,
+  splitInputs,
+} from "./tool.js";
 export type {
   Tool,
+  ToolChoice,
   ToolField,
   ToolHelpSection,
   ToolManifest,

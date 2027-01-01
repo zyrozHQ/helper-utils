@@ -2,6 +2,7 @@
 
 import { useEffect, useEffectEvent, useId, useRef, useState, useSyncExternalStore } from "react";
 import type { ReactNode } from "react";
+import { isSample, sampleFor } from "@helperutils/core";
 import type { ToolManifest, ToolResult } from "@helperutils/core";
 import { onToolRequest } from "../command-bar/open-tool";
 import type { OpenRequest } from "../command-bar/open-tool";
@@ -56,6 +57,8 @@ export function ToolRunner({
   const fields = manifest.fields ?? [{ label: "Input", kind: "text" }];
   const single = fields.length === 1 ? fields[0] : undefined;
   const isGenerator = manifest.layout === "generator";
+  /** The sample that suits the chosen options. */
+  const sample = sampleFor(manifest, options);
   /** What the last Copy did, and for which result. */
   const [copy, setCopy] = useState<{ result: ToolResult<string>; ok: boolean }>();
   const [announcement, setAnnouncement] = useState("");
@@ -172,6 +175,12 @@ export function ToolRunner({
             }
             onChange={(value) => {
               changed.current = true;
+              // An untouched sample gives way to the one that suits the new choice, so the
+              // input and the result stay a matching example. Text the user gave is kept.
+              if (isSample(manifest, input)) {
+                const next = sampleFor(manifest, { ...options, [option.id]: value });
+                if (next !== undefined) setInput(next);
+              }
               setOption(option.id, value);
             }}
           />
@@ -188,8 +197,8 @@ export function ToolRunner({
             ) : (
               <span className={styles.label}>Input</span>
             )}
-            {manifest.sample !== undefined && (
-              <button type="button" onClick={() => change(manifest.sample ?? "")}>
+            {sample !== undefined && (
+              <button type="button" onClick={() => change(sample)}>
                 Sample
               </button>
             )}

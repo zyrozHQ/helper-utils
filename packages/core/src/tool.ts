@@ -1,8 +1,19 @@
+/** One entry of an option's list. */
+export interface ToolChoice {
+  value: string;
+  label: string;
+  /**
+   * Input that suits this choice better than the tool's `sample`, such as YAML for "YAML to
+   * JSON" or Base64 for Decode. See `sampleFor`.
+   */
+  sample?: string;
+}
+
 /** A setting the user picks from a fixed list, such as Format or Minify. */
 export interface ToolOption {
   id: string;
   label: string;
-  choices: readonly { value: string; label: string }[];
+  choices: readonly ToolChoice[];
   /** The `value` of the choice used until the user picks another. */
   default: string;
 }
@@ -58,7 +69,10 @@ export interface ToolManifest {
   varies?: boolean;
   /** True if what goes in or comes out is often a secret. Its input is not remembered by default. */
   secret?: boolean;
-  /** Input the tool starts with, so its page shows a result at once. */
+  /**
+   * Input the tool starts with, so its page shows a result at once. A choice can have its own
+   * sample, for input of another kind; see `sampleFor`.
+   */
   sample?: string;
   /** Text shown under the tool on its page. */
   help?: readonly ToolHelpSection[];
@@ -105,6 +119,27 @@ export function isValidToolId(id: string): boolean {
 /** The option values a tool starts with. */
 export function defaultOptions(manifest: ToolManifest): ToolOptionValues {
   return Object.fromEntries((manifest.options ?? []).map((o) => [o.id, o.default]));
+}
+
+/**
+ * The sample that suits the chosen options: the sample of the first chosen choice that has one,
+ * or else the tool's own `sample`.
+ */
+export function sampleFor(manifest: ToolManifest, options: ToolOptionValues): string | undefined {
+  for (const option of manifest.options ?? []) {
+    const value = options[option.id] ?? option.default;
+    const sample = option.choices.find((choice) => choice.value === value)?.sample;
+    if (sample !== undefined) return sample;
+  }
+  return manifest.sample;
+}
+
+/** True if `text` is one of the tool's samples, so the user has not typed it. */
+export function isSample(manifest: ToolManifest, text: string): boolean {
+  if (text === manifest.sample) return true;
+  return (manifest.options ?? []).some((option) =>
+    option.choices.some((choice) => choice.sample === text),
+  );
 }
 
 /** Identity helper that type-checks a tool definition and validates its id and options. */

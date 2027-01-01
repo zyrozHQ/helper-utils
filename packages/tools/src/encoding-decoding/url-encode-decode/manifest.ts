@@ -14,7 +14,12 @@ export const manifest: ToolManifest = {
       choices: [
         { value: "encode", label: "Encode" },
         { value: "encode-address", label: "Encode whole address" },
-        { value: "decode", label: "Decode" },
+        {
+          value: "decode",
+          label: "Decode",
+          sample:
+            "https%3A%2F%2Fexample.com%2Fsearch%3Fq%3Djson%20tools%26lang%3D%E0%AE%A4%E0%AE%AE%E0%AE%BF%E0%AE%B4%E0%AF%8D",
+        },
       ],
       default: "encode",
     },
