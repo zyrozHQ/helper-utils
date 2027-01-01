@@ -130,6 +130,33 @@ button:hover {
   font-size: 17px;
 }
 
+.tool-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.open-in-workbench {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.open-in-workbench svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+
 .lead {
   margin: 4px 0 16px;
   color: var(--muted);
@@ -160,6 +187,10 @@ button:hover {
 }
 
 @media (max-width: 820px), (pointer: coarse) {
+  .open-in-workbench {
+    min-height: 44px;
+  }
+
   .page > a {
     display: inline-flex;
     align-items: center;

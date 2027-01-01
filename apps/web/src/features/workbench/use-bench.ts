@@ -3,18 +3,30 @@
 import { useEffect, useRef, useState } from "react";
 import { ToolRegistry } from "@helperutils/core";
 import { manifests } from "@helperutils/tools";
-import { firstBench, restore } from "./bench";
+import { clearWorkbenchRequest, workbenchRequest } from "../command-bar/open-tool";
+import { firstBench, restore, show } from "./bench";
 import type { Bench } from "./bench";
 import { readPins, readSession, savePin, saveSession } from "./bench-store";
 
 export const registry = new ToolRegistry(manifests);
 const exists = (id: string) => registry.get(id) !== undefined;
 
-/** The open tools, which are remembered between visits if the device allows it. */
+/**
+ * The open tools, which are remembered between visits if the device allows it. A tool sent from
+ * its own page with "Open in workbench" is open and in front from the start.
+ */
 export function useBench(firstTool: string) {
-  const [bench, setBench] = useState(() => firstBench(firstTool));
+  const [requested] = useState(() => {
+    const id = workbenchRequest();
+    return id !== undefined && exists(id) ? id : undefined;
+  });
+  const [bench, setBench] = useState(() =>
+    requested ? show(firstBench(firstTool), requested) : firstBench(firstTool),
+  );
   const [isRestored, setRestored] = useState(false);
-  const touched = useRef(false);
+  // A requested tool counts as the user's choice, so the remembered tabs join it.
+  const touched = useRef(requested !== undefined);
+  useEffect(() => clearWorkbenchRequest(), []);
 
   useEffect(() => {
     let current = true;
