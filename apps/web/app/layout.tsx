@@ -3,6 +3,7 @@ import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import { SiteHeader } from "../src/components/ui/site-header";
 import { shortcutScript } from "../src/features/command-bar/shortcut";
 import { AppUpdate } from "../src/features/offline/app-update";
+import { SITE_URL } from "../src/lib/site";
 import "./globals.css";
 
 // Downloaded when the site is built and served by the site itself.
@@ -20,6 +21,9 @@ const code = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: SITE_URL,
+  openGraph: { type: "website", siteName: "HelperUtils" },
+  twitter: { card: "summary" },
   title: {
     default: "HelperUtils: developer tools in under 3 seconds",
     template: "%s | HelperUtils",

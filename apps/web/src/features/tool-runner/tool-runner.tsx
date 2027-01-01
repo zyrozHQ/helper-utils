@@ -4,7 +4,7 @@ import { useEffect, useEffectEvent, useId, useRef, useState, useSyncExternalStor
 import type { ReactNode } from "react";
 import { isSample, sampleFor } from "@helperutils/core";
 import type { ToolManifest, ToolResult } from "@helperutils/core";
-import { onToolRequest } from "../command-bar/open-tool";
+import { onToolRequest, shareToolState } from "../command-bar/open-tool";
 import type { OpenRequest } from "../command-bar/open-tool";
 import { useRecordInput } from "../history/use-record-input";
 import { InputBox, InputBoxes } from "./input-box";
@@ -132,6 +132,21 @@ export function ToolRunner({
     }
   });
   useEffect(() => onToolRequest(manifest.id, takeRequest), [manifest.id]);
+
+  // What is in the tool now goes with it when it moves between its page and the workbench.
+  const now = useRef({ input, options });
+  useEffect(() => {
+    now.current = { input, options };
+  });
+  useEffect(
+    () =>
+      shareToolState(manifest.id, () => ({
+        id: manifest.id,
+        ...(isGenerator ? {} : { input: now.current.input }),
+        options: now.current.options,
+      })),
+    [manifest.id, isGenerator],
+  );
 
   // Try again goes away once the tool has loaded, so the keyboard's place moves to the result.
   useEffect(() => {

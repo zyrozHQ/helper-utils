@@ -79,7 +79,8 @@ Library packages build to `dist/` with `tsc` (`tsconfig.build.json`) and export 
 - **End-to-end tests (Playwright):** in `apps/web/e2e`, against a production build on port 3100, covering the workbench, tool pages, the theme, brand colours and fonts, and accessibility. The accessibility tests run on desktop (1440 px) and phone (390 px) in both themes; the rest run once, on a dark desktop. The offline tests go through a small server that they turn off, or that serves a changed version; all other tests block the service worker. The runs write `zyroz/.cache/ui/playwright.json` and `zyroz/.cache/design/design.json`, which Zyroz reads.
 
 ### Environments
-- Local development and production (Vercel) only. No environment variables or secrets are needed.
+- Local development and production (Vercel) only. No secrets are needed.
+- `NEXT_PUBLIC_SITE_URL`: the address the site is served from, used for canonical URLs, the sitemap and link previews. Set it for production builds; local builds use `http://localhost:3000`. See `apps/web/.env.example`.
 
 ### Conventions
 - Files and folders: kebab-case. Tool ids: kebab-case, equal to the URL slug (`json-formatter` → `/json-formatter`); `defineTool` and the manifests test enforce it. React components: PascalCase; hooks `useXxx`. Packages: `@helperutils/<name>`.
