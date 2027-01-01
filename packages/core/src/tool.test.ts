@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { defaultOptions, defineTool, joinInputs, splitInputs } from "./tool.js";
+import {
+  defaultOptions,
+  defineTool,
+  isSample,
+  joinInputs,
+  sampleFor,
+  splitInputs,
+} from "./tool.js";
 import type { ToolManifest, ToolOption } from "./tool.js";
 
 const size: ToolOption = {
@@ -85,5 +92,47 @@ describe("several input boxes", () => {
     for (const text of ["plain", "[1,2]", '["one"]', "{}"]) {
       expect(splitInputs(text, 2)).toEqual([text, ""]);
     }
+  });
+});
+
+describe("sampleFor and isSample", () => {
+  const direction: ToolOption = {
+    id: "mode",
+    label: "Direction",
+    choices: [
+      { value: "to-yaml", label: "JSON to YAML" },
+      { value: "to-json", label: "YAML to JSON", sample: "a: 1\n" },
+    ],
+    default: "to-yaml",
+  };
+  const converter: ToolManifest = {
+    id: "converter",
+    name: "Converter",
+    description: "Converts",
+    category: "format-converters",
+    runtime: "local",
+    options: [size, direction],
+    sample: '{"a":1}',
+  };
+
+  it("gives the tool's sample when the chosen choices have none", () => {
+    expect(sampleFor(converter, defaultOptions(converter))).toBe('{"a":1}');
+    expect(sampleFor(converter, {})).toBe('{"a":1}');
+  });
+
+  it("gives the sample of the chosen choice", () => {
+    expect(sampleFor(converter, { size: "small", mode: "to-json" })).toBe("a: 1\n");
+  });
+
+  it("gives nothing for a tool without samples", () => {
+    const bare: ToolManifest = { ...converter, sample: undefined, options: [size] };
+    expect(sampleFor(bare, defaultOptions(bare))).toBeUndefined();
+  });
+
+  it("knows every sample of the tool, and nothing else", () => {
+    expect(isSample(converter, '{"a":1}')).toBe(true);
+    expect(isSample(converter, "a: 1\n")).toBe(true);
+    expect(isSample(converter, "a: 2\n")).toBe(false);
+    expect(isSample(converter, "")).toBe(false);
   });
 });

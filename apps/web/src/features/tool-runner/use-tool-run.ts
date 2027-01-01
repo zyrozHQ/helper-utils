@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { defaultOptions } from "@helperutils/core";
+import { defaultOptions, sampleFor } from "@helperutils/core";
 import type { Tool, ToolManifest, ToolOptionValues, ToolResult } from "@helperutils/core";
 import { loadTool } from "@helperutils/tools";
 import { runInWorker } from "./run-in-worker";
@@ -25,7 +25,7 @@ interface Run {
  * loads after the page appears; until then a tool page shows `initialResult`, made at build time.
  */
 export function useToolRun(manifest: ToolManifest, initialResult?: ToolResult<string>) {
-  const [input, setInput] = useState(manifest.sample ?? "");
+  const [input, setInput] = useState(() => sampleFor(manifest, defaultOptions(manifest)) ?? "");
   const [options, setOptions] = useState<ToolOptionValues>(() => defaultOptions(manifest));
   const [round, setRound] = useState(0);
   const [done, setDone] = useState<Run | undefined>(

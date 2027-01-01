@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ToolRegistry, defaultOptions } from "@helperutils/core";
+import { ToolRegistry, defaultOptions, sampleFor } from "@helperutils/core";
 import { loadTool, manifests } from "@helperutils/tools";
 import { ToolRunner } from "../../src/features/tool-runner/tool-runner";
 
@@ -19,7 +19,8 @@ export async function generateMetadata({ params }: PageProps<"/[toolId]">): Prom
 async function runOnSample(id: string) {
   "use cache";
   const { manifest, run } = await loadTool(id);
-  return run(manifest.sample ?? "", defaultOptions(manifest));
+  const options = defaultOptions(manifest);
+  return run(sampleFor(manifest, options) ?? "", options);
 }
 
 export default async function ToolPage({ params }: PageProps<"/[toolId]">) {
