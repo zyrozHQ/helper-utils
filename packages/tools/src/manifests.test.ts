@@ -35,7 +35,7 @@ describe("tool manifests", () => {
     expect(where.sort()).toEqual([
       "base64-encode-decode:decode",
       "html-entity-encode-decode:decode",
-      "json-yaml:yaml-to-json",
+      "json-to-yaml:yaml-to-json",
       "url-encode-decode:decode",
     ]);
   });

@@ -34,11 +34,11 @@ async function expectNoViolations(page: Page) {
 // AC-12
 test("pages have no accessibility violations", async ({ page, colorScheme }) => {
   const theme = colorScheme ?? "dark";
-  await open(page, "/", theme);
+  await open(page, "/workbench", theme);
   await expectNoViolations(page);
-  await open(page, "/no-such-tool", theme);
+  await open(page, "/tools/no-such-tool", theme);
   await expectNoViolations(page);
-  await open(page, "/json-formatter", theme);
+  await open(page, "/tools/json-formatter", theme);
   await expect(page.locator("[data-ready=true]")).toBeVisible();
   await expectNoViolations(page);
   const input = page.getByLabel("Input", { exact: true });
@@ -54,11 +54,11 @@ test("pages have no accessibility violations", async ({ page, colorScheme }) => 
 
 // AC-12
 test("every control works from the keyboard, in reading order", async ({ page, colorScheme }) => {
-  await open(page, "/json-formatter", colorScheme ?? "dark");
+  await open(page, "/tools/json-formatter", colorScheme ?? "dark");
   await expect(page.locator("[data-ready=true]")).toBeVisible();
   await page.locator("body").press("Tab");
   const names: string[] = [];
-  for (let i = 0; i < 11; i++) {
+  for (let i = 0; i < 12; i++) {
     const focused = page.locator(":focus");
     names.push(
       await focused.evaluate(
@@ -76,6 +76,7 @@ test("every control works from the keyboard, in reading order", async ({ page, c
     "HelperUtils home",
     expect.stringMatching(/^Find a tool, or paste anything/),
     expect.stringMatching(/^Switch to (light|dark) theme$/),
+    "Open in workbench",
     "Format",
     "Minify",
     "Sort keys",
@@ -94,7 +95,7 @@ test("every control works from the keyboard, in reading order", async ({ page, c
 
 test("controls are big enough to touch", async ({ page, isMobile, colorScheme }) => {
   test.skip(!isMobile, "only phones need 44px");
-  await open(page, "/json-formatter", colorScheme ?? "dark");
+  await open(page, "/tools/json-formatter", colorScheme ?? "dark");
   for (const button of await page.getByRole("button").all()) {
     const box = await button.boundingBox();
     expect(box?.height, (await button.textContent()) ?? "").toBeGreaterThanOrEqual(44);
@@ -104,7 +105,7 @@ test("controls are big enough to touch", async ({ page, isMobile, colorScheme })
   const clear = await page.getByRole("button", { name: "Clear" }).boundingBox();
   expect(clear?.y, "Clear stays beside Sample").toBe(sample?.y);
 
-  await page.goto("/no-such-tool");
+  await page.goto("/tools/no-such-tool");
   const link = await page.getByRole("link", { name: "See all tools" }).boundingBox();
   expect(link?.height).toBeGreaterThanOrEqual(44);
 });

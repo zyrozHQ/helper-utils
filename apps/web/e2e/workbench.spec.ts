@@ -7,7 +7,7 @@ const panel = (page: Page, name = "JSON formatter") =>
   page.getByRole("region", { name, exact: true });
 
 async function open(page: Page) {
-  await page.goto("/");
+  await page.goto("/workbench");
   await expect(page.locator("[data-ready=true]").first()).toBeVisible();
 }
 
@@ -64,7 +64,7 @@ test("copies with one click, and gives the same result as the tool's page", asyn
   await context.grantPermissions(["clipboard-read", "clipboard-write"]);
   const text = '{"b":[1.0,{"x":"é"}],"a":12345678901234567890}';
   const results: string[] = [];
-  for (const address of ["/", "/json-formatter"]) {
+  for (const address of ["/workbench", "/tools/json-formatter"]) {
     await page.goto(address);
     await expect(page.locator("[data-ready=true]")).toBeVisible();
     await page.getByLabel("Input", { exact: true }).fill(text);
@@ -78,9 +78,9 @@ test("copies with one click, and gives the same result as the tool's page", asyn
 });
 
 test("a tool in the list links to its own page", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/workbench");
   await expect(tools(page).getByRole("link", { name: "JSON formatter" })).toHaveAttribute(
     "href",
-    "/json-formatter",
+    "/tools/json-formatter",
   );
 });

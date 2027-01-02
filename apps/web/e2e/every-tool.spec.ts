@@ -16,7 +16,7 @@ for (const { id, name, description } of manifests) {
   test(`${name}: its page works and is accessible`, async ({ page }) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    await page.goto(`/${id}`);
+    await page.goto(`/tools/${id}`);
     await expect(page).toHaveTitle(`${name} | HelperUtils`);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", description);
     await expect(page.locator("[data-ready=true]")).toBeVisible();
@@ -43,7 +43,7 @@ for (const { id, name, description } of manifests) {
 }
 
 test("every built tool opens in the workbench", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/workbench");
   await expect(page.locator("[data-ready=true]").first()).toBeVisible();
   for (const { name } of manifests) {
     await page

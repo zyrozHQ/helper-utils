@@ -1,7 +1,7 @@
 import type { ToolManifest } from "@helperutils/core";
 
 export const manifest: ToolManifest = {
-  id: "json-yaml",
+  id: "json-to-yaml",
   name: "JSON ↔ YAML",
   description: "Convert JSON to YAML and YAML to JSON.",
   category: "format-converters",

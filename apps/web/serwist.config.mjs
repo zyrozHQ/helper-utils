@@ -11,11 +11,11 @@ export default serwist.withNextConfig(() => ({
   globPatterns: [
     ".next/static/**/*.{js,css,woff2,ico,svg,png}",
     "public/*.png",
-    `${APP}*.rsc`,
+    `${APP}**/*.rsc`,
     `${APP}manifest.webmanifest.body`,
   ],
   // Not pages of their own: one missing file would stop the whole installation.
-  globIgnores: [`${APP}_*`, `${APP}\\[*`],
+  globIgnores: [`${APP}**/_*`, `${APP}**/\\[*`],
   manifestTransforms: [
     (entries) => ({
       manifest: entries.map((entry) =>

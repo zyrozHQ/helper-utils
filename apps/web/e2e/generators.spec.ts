@@ -4,10 +4,10 @@ import { manifests } from "@helperutils/tools";
 for (const { id, name } of manifests.filter(({ layout }) => layout === "generator")) {
   test(`${name}: has no input, and gives a new result each time`, async ({ page, request }) => {
     // A result made at build time would be the same for every visitor.
-    expect(await (await request.get(`/${id}`)).text()).toMatch(
+    expect(await (await request.get(`/tools/${id}`)).text()).toMatch(
       /<div[^>]*aria-label="Result"[^>]*><\/div>/,
     );
-    await page.goto(`/${id}`);
+    await page.goto(`/tools/${id}`);
     const result = page.getByRole("region", { name: "Result" });
     await expect(result).not.toBeEmpty();
     await expect(page.getByRole("textbox")).toHaveCount(0);

@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "HelperUtils",
     short_name: "HelperUtils",
     description: "Developer tools that run on your device, with or without a network.",
-    start_url: "/",
+    start_url: "/workbench",
     display: "standalone",
     background_color: "#121319",
     theme_color: "#121319",

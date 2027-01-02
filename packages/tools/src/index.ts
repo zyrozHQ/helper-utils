@@ -11,7 +11,7 @@ import { manifest as markdownEditorLivePreview } from "./docs-diagrams-math/mark
 import { manifest as base64EncodeDecode } from "./encoding-decoding/base64-encode-decode/manifest.js";
 import { manifest as htmlEntityEncodeDecode } from "./encoding-decoding/html-entity-encode-decode/manifest.js";
 import { manifest as urlEncodeDecode } from "./encoding-decoding/url-encode-decode/manifest.js";
-import { manifest as jsonYaml } from "./format-converters/json-yaml/manifest.js";
+import { manifest as jsonYaml } from "./format-converters/json-to-yaml/manifest.js";
 import { manifest as numberBaseConverter } from "./format-converters/number-base-converter/manifest.js";
 import { manifest as qrCodeGeneratorReader } from "./generators/qr-code-generator-reader/manifest.js";
 import { manifest as uuidV4Generator } from "./generators/uuid-v4-generator/manifest.js";
@@ -67,7 +67,7 @@ export const manifests: readonly ToolManifest[] = [
 /** Written out one by one, so a bundler gives each tool its own file. */
 const plugins = new Map<string, () => Promise<{ default: Tool }>>([
   ["json-formatter", () => import("./json/json-formatter/run.js")],
-  ["json-yaml", () => import("./format-converters/json-yaml/run.js")],
+  ["json-to-yaml", () => import("./format-converters/json-to-yaml/run.js")],
   ["number-base-converter", () => import("./format-converters/number-base-converter/run.js")],
   ["json-to-typescript", () => import("./code-generation/json-to-typescript/run.js")],
   ["curl-to-fetch", () => import("./code-generation/curl-to-fetch/run.js")],

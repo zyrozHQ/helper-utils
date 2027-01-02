@@ -1,19 +1,14 @@
-import { defaultOptions, sampleFor } from "@helperutils/core";
-import { loadTool } from "@helperutils/tools";
-import { SiteFooter } from "../src/components/ui/site-footer";
-import { Workbench } from "../src/features/workbench/workbench";
+import type { Metadata } from "next";
+import { LandingPage } from "../src/features/landing/landing-page";
 
-const FIRST_TOOL = "json-formatter";
+export const metadata: Metadata = {
+  title: { absolute: "HelperUtils: copy, press, see the answer" },
+  description:
+    "A tiny Mac app with 250 developer tools: copy a JWT, some JSON or a timestamp, press one shortcut, see the answer. Free, open source, offline. Try the tools in your browser today.",
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", siteName: "HelperUtils", url: "/" },
+};
 
-export default async function Home() {
-  // Run on the sample while building, so the page arrives with a result in it.
-  const tool = await loadTool(FIRST_TOOL);
-  const options = defaultOptions(tool.manifest);
-  const result = await tool.run(sampleFor(tool.manifest, options) ?? "", options);
-  return (
-    <>
-      <Workbench firstTool={FIRST_TOOL} firstResult={result} />
-      <SiteFooter />
-    </>
-  );
+export default function Home() {
+  return <LandingPage />;
 }

@@ -26,7 +26,7 @@ const EXAMPLES: [text: string, id: string][] = [
   ["select a from b", "sql-formatter"],
   ["Tom &amp; Zo&#235;", "html-entity-encode-decode"],
   ["# Title\n\ntext", "markdown-editor-live-preview"],
-  ["name: x\nitems:\n  - a", "json-yaml"],
+  ["name: x\nitems:\n  - a", "json-to-yaml"],
 ];
 
 describe("paste detection", () => {

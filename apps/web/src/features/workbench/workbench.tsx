@@ -1,8 +1,11 @@
 "use client";
 
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import type { ToolResult } from "@helperutils/core";
-import { onOpenTool, openTool } from "../command-bar/open-tool";
+import { toolPath } from "../../lib/site";
+import { onOpenTool, openOnPage, openTool } from "../command-bar/open-tool";
 import { HistoryList } from "../history/history-list";
 import { ToolRunner } from "../tool-runner/tool-runner";
 import { close, show, toggleSplit } from "./bench";
@@ -48,6 +51,7 @@ export function Workbench({
 
   const openFromBar = useEffectEvent(open);
   useEffect(() => onOpenTool((id) => openFromBar(id)), []);
+  const router = useRouter();
 
   function closeTab(id: string) {
     // Keep the keyboard user's place: the close button they pressed is about to go.
@@ -144,18 +148,35 @@ export function Workbench({
                   manifest={manifest}
                   title={manifest.name}
                   titleAction={
-                    <button
-                      type="button"
-                      className={styles.pin}
-                      aria-label={`Pin ${manifest.name}`}
-                      title={isPinned ? "Unpin" : "Pin to the top of the list"}
-                      aria-pressed={isPinned}
-                      onClick={() => setPinned(id, !isPinned)}
-                    >
-                      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-                        <path d="M5.5 2h5l-.7 4.6 2.2 2.4H4l2.2-2.4zM8 9v5" />
-                      </svg>
-                    </button>
+                    <>
+                      <Link
+                        href={toolPath(id)}
+                        className={styles.pin}
+                        aria-label={`Open ${manifest.name} on its own page`}
+                        title="Open on its own page"
+                        onClick={(event) => {
+                          if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+                          event.preventDefault();
+                          openOnPage(id, (address) => router.push(address));
+                        }}
+                      >
+                        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                          <path d="M9.5 2.5h4v4M13.5 2.5 8 8M11.5 9.5v3a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3" />
+                        </svg>
+                      </Link>
+                      <button
+                        type="button"
+                        className={styles.pin}
+                        aria-label={`Pin ${manifest.name}`}
+                        title={isPinned ? "Unpin" : "Pin to the top of the list"}
+                        aria-pressed={isPinned}
+                        onClick={() => setPinned(id, !isPinned)}
+                      >
+                        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                          <path d="M5.5 2h5l-.7 4.6 2.2 2.4H4l2.2-2.4zM8 9v5" />
+                        </svg>
+                      </button>
+                    </>
                   }
                   initialResult={id === firstTool ? firstResult : undefined}
                 />

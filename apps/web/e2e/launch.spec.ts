@@ -25,7 +25,7 @@ async function missedByTab(page: Page): Promise<string[]> {
 
 test("Tab reaches every control of every tool", async ({ page }) => {
   for (const { id } of manifests) {
-    await page.goto(`/${id}`);
+    await page.goto(`/tools/${id}`);
     await expect(page.locator("[data-ready=true]")).toBeVisible();
     await expect(page.getByRole("button", { name: "Copy", exact: true })).toBeEnabled();
     expect(await missedByTab(page), id).toEqual([]);
@@ -33,7 +33,7 @@ test("Tab reaches every control of every tool", async ({ page }) => {
 });
 
 test("Tab reaches every control of the workbench", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/workbench");
   await expect(page.locator("[data-ready=true]")).toBeVisible();
   expect(await missedByTab(page)).toEqual([]);
   await page.getByRole("button", { name: "History" }).press("Enter");
@@ -42,7 +42,7 @@ test("Tab reaches every control of the workbench", async ({ page }) => {
 });
 
 test("the workbench can be used with the keyboard alone", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/workbench");
   await expect(page.locator("[data-ready=true]")).toBeVisible();
   const press = (name: string, key = "Enter") =>
     page.getByRole("button", { name, exact: true }).press(key);
@@ -81,7 +81,7 @@ test("no request carries what is typed, searched for or used", async ({ page, ba
       wrong.push(`${request.method()} ${url}`);
     }
   });
-  await page.goto("/");
+  await page.goto("/workbench");
   await expect(page.locator("[data-ready=true]")).toBeVisible();
   for (const { name } of manifests) {
     await page.keyboard.press("Control+k");
@@ -101,7 +101,7 @@ test("no request carries what is typed, searched for or used", async ({ page, ba
   await page.keyboard.press("Control+k");
   await page.keyboard.type(MARK);
   await expect(page.getByRole("dialog")).toContainText("No tool matches that yet.");
-  await page.goto("/json-formatter");
+  await page.goto("/tools/json-formatter");
   await expect(page.locator("[data-ready=true]")).toBeVisible();
   expect(wrong).toEqual([]);
 });

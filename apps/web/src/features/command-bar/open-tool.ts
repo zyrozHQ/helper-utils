@@ -1,4 +1,5 @@
 import type { ToolOptionValues } from "@helperutils/core";
+import { WORKBENCH_PATH, toolPath } from "../../lib/site";
 
 export interface OpenRequest {
   id: string;
@@ -15,7 +16,7 @@ const tools = new Map<string, (request: OpenRequest) => void>();
 export function openTool(request: OpenRequest, goTo: (address: string) => void): void {
   waiting = request;
   if (workbench) workbench(request.id);
-  else goTo(`/${request.id}`);
+  else goTo(toolPath(request.id));
   tools.get(request.id)?.(request);
 }
 
@@ -38,4 +39,40 @@ export function onToolRequest(id: string, take: (request: OpenRequest) => void):
   return () => {
     if (tools.get(id) === receive) tools.delete(id);
   };
+}
+
+/** What each tool on screen holds now, so it can go with the tool to another page. */
+const states = new Map<string, () => OpenRequest>();
+/** A tool the workbench should open once it is on screen. */
+let forWorkbench: string | undefined;
+
+/** A tool on screen calls this to let its input go with it. Returns the function that ends it. */
+export function shareToolState(id: string, read: () => OpenRequest): () => void {
+  states.set(id, read);
+  return () => {
+    if (states.get(id) === read) states.delete(id);
+  };
+}
+
+/** Moves a tool, with its input and options, from its own page into the workbench. */
+export function openInWorkbench(id: string, goTo: (address: string) => void): void {
+  waiting = states.get(id)?.() ?? { id };
+  forWorkbench = id;
+  goTo(WORKBENCH_PATH);
+}
+
+/** Moves a tool, with its input and options, from the workbench to its own page. */
+export function openOnPage(id: string, goTo: (address: string) => void): void {
+  waiting = states.get(id)?.() ?? { id };
+  goTo(toolPath(id));
+}
+
+/** The tool the workbench was asked to open, if any. Reading it changes nothing. */
+export function workbenchRequest(): string | undefined {
+  return forWorkbench;
+}
+
+/** The workbench calls this once it has opened the tool it was asked for. */
+export function clearWorkbenchRequest(): void {
+  forWorkbench = undefined;
 }
