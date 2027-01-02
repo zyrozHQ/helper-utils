@@ -11,7 +11,7 @@ const report: ReporterDescription = [
 
 const desktop = { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } };
 const phone = { ...devices["Pixel 7"], viewport: { width: 390, height: 844 } };
-const everyScreen = /accessibility\.spec\.ts/;
+const everyScreen = /(accessibility|landing)\.spec\.ts/;
 
 /** Every test runs on a dark desktop. The accessibility tests also run in the other three. */
 const projects: PlaywrightTestConfig["projects"] = [

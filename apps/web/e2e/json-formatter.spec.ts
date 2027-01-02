@@ -9,7 +9,7 @@ const BLOCKED = "Copying was blocked. Select the result and copy it yourself.";
 
 /** The page's scripts have started, so typing and clicking work. */
 async function open(page: Page) {
-  await page.goto("/json-formatter");
+  await page.goto("/tools/json-formatter");
   await expect(page.locator("[data-ready=true]")).toBeVisible();
 }
 
@@ -18,7 +18,7 @@ test.describe("without JavaScript", () => {
 
   // AC-2
   test("the page holds its title, description, help and the formatted sample", async ({ page }) => {
-    await page.goto("/json-formatter");
+    await page.goto("/tools/json-formatter");
     await expect(page).toHaveTitle("JSON formatter | HelperUtils");
     await expect(page.locator('meta[name="description"]')).toHaveAttribute(
       "content",
@@ -106,12 +106,12 @@ test("shows HTML in the input as text and never runs it", async ({ page }) => {
 
 // EC-8
 test("an address without a tool gives the not-found page", async ({ page }) => {
-  const response = await page.goto("/no-such-tool");
+  const response = await page.goto("/tools/no-such-tool");
   expect(response?.status()).toBe(404);
   await expect(page.getByRole("heading", { name: "This page doesn't exist" })).toBeVisible();
   await expect(page.getByText("no-such-tool")).toHaveCount(0);
   await page.getByRole("link", { name: "See all tools" }).click();
-  await expect(page).toHaveURL("/");
+  await expect(page).toHaveURL("/workbench");
 });
 
 /** Finds the script file that holds the formatter, by a sentence only it contains. */
@@ -131,7 +131,7 @@ test("offers Try again when the tool can't load", async ({ page, context }) => {
   const file = await formatterFile(page);
   const blocked = await context.newPage();
   await blocked.route(file, (route) => route.abort());
-  await blocked.goto("/json-formatter");
+  await blocked.goto("/tools/json-formatter");
   const failed = "The tool could not load. Check your connection and try again.";
   await expect(status(blocked)).toHaveText(failed);
   await expect(blocked.getByRole("status")).toHaveText(failed);
@@ -160,7 +160,7 @@ test("runs the latest text when typing starts before the tool has loaded", async
     await released;
     await route.continue();
   });
-  await slow.goto("/json-formatter");
+  await slow.goto("/tools/json-formatter");
   await expect(async () => {
     await input(slow).fill("[1]");
     await input(slow).fill("[12]");
@@ -179,7 +179,7 @@ test("keeps what is typed before the page's scripts start", async ({ page }) => 
     await released;
     await route.continue();
   });
-  await page.goto("/json-formatter", { waitUntil: "commit" });
+  await page.goto("/tools/json-formatter", { waitUntil: "commit" });
   await input(page).fill("[1,2]");
   await expect(page.locator("[data-ready=false]")).toBeVisible();
   release();

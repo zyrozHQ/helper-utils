@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("the cron builder keeps its boxes and the expression in step", async ({ page }) => {
-  await page.goto("/cron-expression-builder");
+  await page.goto("/tools/cron-expression-builder");
   await expect(page.locator("[data-ready=true]")).toBeVisible();
   const expression = page.getByLabel("Cron expression");
   const result = page.getByRole("region", { name: "Result" });
@@ -24,7 +24,7 @@ test("the cron builder keeps its boxes and the expression in step", async ({ pag
 });
 
 test("the status reference lists every code, and filters as you type", async ({ page }) => {
-  await page.goto("/http-status-code-reference");
+  await page.goto("/tools/http-status-code-reference");
   await expect(page.locator("[data-ready=true]")).toBeVisible();
   await expect(page.getByTestId("status")).toHaveText(/^6\d status codes$/);
   await page.getByLabel("Search").fill("too many");

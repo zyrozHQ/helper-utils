@@ -24,7 +24,7 @@ test("the shortcut works before the page's scripts have loaded", async ({ page }
     await held;
     await route.continue();
   });
-  await page.goto("/", { waitUntil: "commit" });
+  await page.goto("/workbench", { waitUntil: "commit" });
   await expect(page.getByRole("button", { name: /Find a tool/ })).toBeVisible();
   await page.keyboard.press("Control+k");
   await expect(bar(page)).toBeHidden();
@@ -34,7 +34,7 @@ test("the shortcut works before the page's scripts have loaded", async ({ page }
 });
 
 test("finds a tool by name or alias and opens it with Enter", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/workbench");
   await expect(page.locator("[data-ready=true]")).toBeVisible();
   await page.getByLabel("Input", { exact: true }).focus(); // Works while typing in a tool, too.
   await page.keyboard.press("Control+k");
@@ -79,7 +79,7 @@ test("recognizes pasted data, opens the right tool with it, and sends nothing", 
 }) => {
   const sent: string[] = [];
   page.on("request", (request) => sent.push(`${request.url()} ${request.postData() ?? ""}`));
-  await page.goto("/");
+  await page.goto("/workbench");
   await expect(page.locator("[data-ready=true]")).toBeVisible();
   for (const [kind, text, tool, result] of PASTES) {
     await page.keyboard.press("Control+k");
@@ -100,7 +100,7 @@ test("recognizes pasted data, opens the right tool with it, and sends nothing", 
 });
 
 test("works from a tool's page, for another tool and for the same one", async ({ page }) => {
-  await page.goto("/json-formatter");
+  await page.goto("/tools/json-formatter");
   await expect(page.locator("[data-ready=true]")).toBeVisible();
   await page.keyboard.press("Control+k");
   await paste(page, "[7]");
@@ -110,7 +110,7 @@ test("works from a tool's page, for another tool and for the same one", async ({
   await page.keyboard.press("Control+k");
   await paste(page, JWT);
   await page.keyboard.press("Enter");
-  await expect(page).toHaveURL("/jwt-decoder");
+  await expect(page).toHaveURL("/tools/jwt-decoder");
   await expect(page.getByRole("region", { name: "Result" })).toContainText('"sub": "secret-user"');
   // The page that was left is still there, hidden, so look for the visible box.
   await expect(page.getByRole("textbox", { name: "Input" })).toBeFocused();
@@ -118,7 +118,7 @@ test("works from a tool's page, for another tool and for the same one", async ({
 
 for (const theme of ["dark", "light"]) {
   test(`has no accessibility violations in the ${theme} theme`, async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/workbench");
     if (theme === "light")
       await page.getByRole("button", { name: "Switch to light theme" }).click();
     await page.getByRole("button", { name: /Find a tool/ }).click();

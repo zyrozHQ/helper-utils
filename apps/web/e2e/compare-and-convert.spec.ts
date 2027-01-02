@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 test("a slow regex is stopped, and the page stays alive meanwhile", async ({ page }) => {
-  await page.goto("/regex-tester");
+  await page.goto("/tools/regex-tester");
   const result = page.getByRole("region", { name: "Result" });
   await expect(result).toContainText('Group 1 (user): "asha"');
 
@@ -19,7 +19,7 @@ test("a slow regex is stopped, and the page stays alive meanwhile", async ({ pag
 });
 
 test("the text diff takes two inputs and marks the changes", async ({ page }) => {
-  await page.goto("/text-diff-checker");
+  await page.goto("/tools/text-diff-checker");
   await expect(page.locator("[data-ready=true]")).toBeVisible();
   await page.getByLabel("Original").fill("one\ntwo");
   await page.getByLabel("Changed").fill("one\n2");
@@ -31,7 +31,7 @@ test("the text diff takes two inputs and marks the changes", async ({ page }) =>
 });
 
 test("the color converter shows the color", async ({ page }) => {
-  await page.goto("/color-converter");
+  await page.goto("/tools/color-converter");
   await expect(page.locator("[data-ready=true]")).toBeVisible();
   await page.getByLabel("Color", { exact: true }).fill("oklch(0.628 0.2577 29.23)");
   await expect(page.getByTestId("swatch")).toHaveCSS("background-color", "rgb(255, 0, 0)");
@@ -40,7 +40,7 @@ test("the color converter shows the color", async ({ page }) => {
 });
 
 test("switching direction swaps the sample, but keeps what the user typed", async ({ page }) => {
-  await page.goto("/json-yaml");
+  await page.goto("/tools/json-to-yaml");
   await expect(page.locator("[data-ready=true]")).toBeVisible();
   const input = page.getByLabel("Input", { exact: true });
   const result = page.getByRole("region", { name: "Result" });
@@ -61,7 +61,7 @@ test("switching direction swaps the sample, but keeps what the user typed", asyn
 });
 
 test("Decode starts from an encoded sample", async ({ page }) => {
-  await page.goto("/base64-encode-decode");
+  await page.goto("/tools/base64-encode-decode");
   await expect(page.locator("[data-ready=true]")).toBeVisible();
   await page.getByRole("button", { name: "Decode", exact: true }).click();
   await expect(page.getByLabel("Input", { exact: true })).toHaveValue(

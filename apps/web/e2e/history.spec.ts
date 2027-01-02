@@ -11,7 +11,7 @@ const side = (page: Page, name: "Tools" | "History") =>
 const entries = (page: Page) => page.getByRole("listitem").filter({ has: page.locator("time") });
 
 async function start(page: Page) {
-  await page.goto("/");
+  await page.goto("/workbench");
   await expect(page.locator("[data-ready=true]").first()).toBeVisible();
 }
 
@@ -36,7 +36,7 @@ test("recent inputs survive closing the page and reopen with one click", async (
   page,
   context,
 }) => {
-  await page.goto("/json-formatter"); // A tool's own page adds to the same history.
+  await page.goto("/tools/json-formatter"); // A tool's own page adds to the same history.
   await expect(page.locator("[data-ready=true]")).toBeVisible();
   await page.getByRole("button", { name: "Minify" }).click();
   await page.getByLabel("Input", { exact: true }).fill('{"order": 7}');

@@ -83,7 +83,7 @@ Library packages build to `dist/` with `tsc` (`tsconfig.build.json`) and export 
 - `NEXT_PUBLIC_SITE_URL`: the address the site is served from, used for canonical URLs, the sitemap and link previews. Set it for production builds; local builds use `http://localhost:3000`. See `apps/web/.env.example`.
 
 ### Conventions
-- Files and folders: kebab-case. Tool ids: kebab-case, equal to the URL slug (`json-formatter` → `/json-formatter`); `defineTool` and the manifests test enforce it. React components: PascalCase; hooks `useXxx`. Packages: `@helperutils/<name>`.
+- Files and folders: kebab-case. Tool ids: kebab-case, equal to the URL slug (`json-formatter` → `/tools/json-formatter`); `defineTool` and the manifests test enforce it. React components: PascalCase; hooks `useXxx`. Packages: `@helperutils/<name>`.
 - Git: each release is built on a branch named after its version (`v0.0.1`) and merged into `main` once, then tagged. Short-lived `feat/<topic>` / `fix/<topic>` branches are cut from the release branch and squash-merged into it after CI passes. Steps: [`releasing.md`](releasing.md).
 - Commits: Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `test:`, `refactor:`).
 - `.gitignore`: `node_modules`, `.next`, `.turbo`, `dist`, `coverage`, `playwright-report`, `test-results`, `*.tsbuildinfo`, `next-env.d.ts`, `.env*` (except `.env.example`), `.vercel`, and Zyroz's `zyroz/worklogs/`, `zyroz/logs/`, `zyroz/.cache/`.

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { WORKBENCH_PATH } from "../../lib/site";
 import { openInWorkbench } from "../command-bar/open-tool";
 
 /** On a tool's own page: moves the tool, with what is in it, into the workbench. */
@@ -9,7 +10,7 @@ export function OpenInWorkbench({ id }: { id: string }) {
   const router = useRouter();
   return (
     <Link
-      href="/"
+      href={WORKBENCH_PATH}
       className="open-in-workbench"
       onClick={(event) => {
         // A click that asks for a new browser tab just opens the workbench there.

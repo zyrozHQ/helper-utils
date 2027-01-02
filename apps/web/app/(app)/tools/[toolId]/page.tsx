@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ToolRegistry, defaultOptions, sampleFor } from "@helperutils/core";
 import { loadTool, manifests } from "@helperutils/tools";
-import { OpenInWorkbench } from "../../src/features/tool-runner/open-in-workbench";
-import { ToolRunner } from "../../src/features/tool-runner/tool-runner";
-import { siteAddress } from "../../src/lib/site";
+import { OpenInWorkbench } from "../../../../src/features/tool-runner/open-in-workbench";
+import { ToolRunner } from "../../../../src/features/tool-runner/tool-runner";
+import { siteAddress, toolPath } from "../../../../src/lib/site";
 
 const registry = new ToolRegistry(manifests);
 
@@ -12,15 +12,17 @@ export function generateStaticParams() {
   return manifests.map(({ id }) => ({ toolId: id }));
 }
 
-export async function generateMetadata({ params }: PageProps<"/[toolId]">): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: PageProps<"/tools/[toolId]">): Promise<Metadata> {
   const manifest = registry.get((await params).toolId);
   if (!manifest) return {};
   const { id, name: title, description } = manifest;
   return {
     title,
     description,
-    alternates: { canonical: `/${id}` },
-    openGraph: { type: "website", siteName: "HelperUtils", title, description, url: `/${id}` },
+    alternates: { canonical: toolPath(id) },
+    openGraph: { type: "website", siteName: "HelperUtils", title, description, url: toolPath(id) },
   };
 }
 
@@ -32,7 +34,7 @@ async function runOnSample(id: string) {
   return run(sampleFor(manifest, options) ?? "", options);
 }
 
-export default async function ToolPage({ params }: PageProps<"/[toolId]">) {
+export default async function ToolPage({ params }: PageProps<"/tools/[toolId]">) {
   const manifest = registry.get((await params).toolId);
   if (!manifest) notFound();
 
@@ -49,7 +51,7 @@ export default async function ToolPage({ params }: PageProps<"/[toolId]">) {
             "@type": "WebApplication",
             name: manifest.name,
             description: manifest.description,
-            url: siteAddress(`/${manifest.id}`),
+            url: siteAddress(toolPath(manifest.id)),
             applicationCategory: "DeveloperApplication",
             operatingSystem: "Any",
             isAccessibleForFree: true,

@@ -5,6 +5,7 @@ import { useDeferredValue, useState } from "react";
 import { matchesSearch } from "@helperutils/core";
 import type { ToolManifest } from "@helperutils/core";
 import { catalog, manifests } from "@helperutils/tools";
+import { toolPath } from "../../lib/site";
 import styles from "./workbench.module.css";
 
 const TOTAL = catalog.reduce((sum, category) => sum + category.tools.length, 0);
@@ -29,7 +30,7 @@ function ToolLink({
   return (
     <li>
       <Link
-        href={`/${manifest.id}`}
+        href={toolPath(manifest.id)}
         prefetch={false}
         aria-current={manifest.id === activeId || undefined}
         onClick={(event) => {

@@ -48,7 +48,7 @@ test("uses the brand's colours and fonts, and loads nothing from other sites", a
   });
   const measured: object[] = [];
 
-  await page.goto("/json-formatter");
+  await page.goto("/tools/json-formatter");
   await expect(page.locator("[data-ready=true]")).toBeVisible();
   const input = page.getByLabel("Input", { exact: true });
   const copy = page.getByRole("button", { name: "Copy", exact: true });

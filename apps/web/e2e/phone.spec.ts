@@ -10,7 +10,7 @@ const bar = (page: Page, name: "Tools" | "History") =>
 const list = (page: Page) => page.getByRole("navigation", { name: "Tools" });
 
 async function start(page: Page) {
-  await page.goto("/");
+  await page.goto("/workbench");
   await expect(page.locator("[data-ready=true]").first()).toBeVisible();
 }
 

@@ -25,11 +25,11 @@ IDs in brackets are the PRD's requirement numbers.
 |---|---|---|
 | 1 | Core tool engine [T6] | Each tool is one manifest + one plugin, runs locally in the browser, and has no dependency on any screen. |
 | 2 | The 25 M1 tools [T1–T4] | All 25 M1 tools (listed below) work and have tests for typical input and invalid input. Each one offers a sample input, updates its result as the input changes, explains errors in plain words, and runs on the device. |
-| 3 | Workbench [W1, W3, W6] | The workbench lives at `/` and opens on one screen with one tool. Several tools can be open in tabs, and two can be placed side by side when the user asks. A result is copied with one click. |
+| 3 | Workbench [W1, W3, W6] | The workbench lives at `/workbench` and opens on one screen with one tool. Several tools can be open in tabs, and two can be placed side by side when the user asks. A result is copied with one click. |
 | 4 | Tool list [W2] | The sidebar lists the full catalog by category, with a filter and pinned tools at the top. Tools that aren't built yet are marked "Planned". |
 | 5 | Command bar [W4] | Ctrl/⌘+K works from anywhere in the app, including straight after the page loads. It finds a tool by name or alias and opens it with Enter. |
 | 6 | Paste auto-detect [W5] | Pasting a JWT, JSON, Base64, a timestamp, URL-encoded text, a UUID, etc. into the command bar offers the matching tool first. |
-| 7 | Tool pages [T5] | Every tool has its own pre-rendered page at `/<tool-id>` with title, description and content, and works there without the workbench. |
+| 7 | Tool pages [T5] | Every tool has its own pre-rendered page at `/tools/<tool-id>` with title, description and content, and works there without the workbench. |
 | 8 | Installable offline PWA [W11] | The site can be installed as an app, and the workbench and every tool work with the network turned off. |
 | 9 | On-device history, pins and session [W7, W8] | Recent inputs are stored only on the device, survive closing the page, reopen with one click, can be searched, and can be cleared. Tools that handle secrets (JWT decoder, password generator) are left out of history by default. Pins, theme and open tabs are remembered between visits. |
 | 10 | Themes and phone layout [W9, W10] | Users can switch between dark and light; dark is the default. On a phone, one tool fills the screen and the tool list opens from the bottom bar. |

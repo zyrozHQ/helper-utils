@@ -9,7 +9,7 @@ const toDark = (page: Page) => page.getByRole("button", { name: "Switch to dark 
 
 // AC-10
 test("is dark at first, and remembers a switch to light on every page", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/workbench");
   await expect(page.locator("body")).toHaveCSS("background-color", DARK);
   await toLight(page).click();
   await expect(page.locator("body")).toHaveCSS("background-color", LIGHT);
@@ -17,7 +17,7 @@ test("is dark at first, and remembers a switch to light on every page", async ({
 
   await page.reload();
   await expect(page.locator("body")).toHaveCSS("background-color", LIGHT);
-  await page.goto("/json-formatter");
+  await page.goto("/tools/json-formatter");
   await expect(page.locator("body")).toHaveCSS("background-color", LIGHT);
   await toDark(page).click();
   await expect(page.locator("body")).toHaveCSS("background-color", DARK);
@@ -30,13 +30,13 @@ test("still switches when the device refuses storage", async ({ page }) => {
       throw new DOMException("refused", "SecurityError");
     };
   });
-  await page.goto("/");
+  await page.goto("/workbench");
   await toLight(page).click();
   await expect(page.locator("body")).toHaveCSS("background-color", LIGHT);
 });
 
 test("a click wins over a stored theme that arrives later", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/workbench");
   await toLight(page).click();
   await expectStoredTheme(page, "light");
   await page.addInitScript(() => {

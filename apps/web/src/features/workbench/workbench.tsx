@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import type { ToolResult } from "@helperutils/core";
+import { toolPath } from "../../lib/site";
 import { onOpenTool, openOnPage, openTool } from "../command-bar/open-tool";
 import { HistoryList } from "../history/history-list";
 import { ToolRunner } from "../tool-runner/tool-runner";
@@ -149,7 +150,7 @@ export function Workbench({
                   titleAction={
                     <>
                       <Link
-                        href={`/${id}`}
+                        href={toolPath(id)}
                         className={styles.pin}
                         aria-label={`Open ${manifest.name} on its own page`}
                         title="Open on its own page"

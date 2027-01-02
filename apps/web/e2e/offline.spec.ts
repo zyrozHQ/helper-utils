@@ -28,7 +28,7 @@ class Site {
         const parts: Buffer[] = [];
         answer.on("data", (part: Buffer) => parts.push(part));
         answer.on("end", () => {
-          const change = this.isNew && /^\/(?:$|\?|sw\.js)/.test(request.url ?? "");
+          const change = this.isNew && /^\/(?:workbench(?:$|\?)|sw\.js)/.test(request.url ?? "");
           let body = Buffer.concat(parts);
           if (change) body = Buffer.from(this.#change(body.toString()));
           const given = { ...answer.headers };
@@ -44,11 +44,11 @@ class Site {
     this.#port = (this.#server.address() as AddressInfo).port;
   }
 
-  /** A new version: another title for the first page, and another revision of it in sw.js. */
+  /** A new version: another title for the workbench, and another revision of it in sw.js. */
   #change(text: string) {
     return text
-      .replaceAll("HelperUtils: developer tools", "Version 2: developer tools")
-      .replace(/revision:"[^"]+",url:"\/"/, 'revision:"version-2",url:"/"');
+      .replaceAll("Workbench | HelperUtils", "Version 2 | HelperUtils")
+      .replace(/revision:"[^"]+",url:"\/workbench"/, 'revision:"version-2",url:"/workbench"');
   }
 
   async stop() {
@@ -71,7 +71,7 @@ test.use({ serviceWorkers: "allow" });
 
 /** Waits until every file is stored and the service worker answers for this page. */
 async function install(page: Page, site: Site) {
-  await page.goto(site.url);
+  await page.goto(`${site.url}/workbench`);
   await page.waitForFunction(() => navigator.serviceWorker.controller?.state === "activated");
 }
 
@@ -117,7 +117,7 @@ test("the workbench and every tool open and work with the network off", async ({
   await expect(fetch(site.url)).rejects.toThrow(); // The network really is off.
 
   const bench = await context.newPage();
-  await bench.goto(site.url);
+  await bench.goto(`${site.url}/workbench`);
   await expect(bench).toHaveTitle(/HelperUtils/);
   const list = bench.getByRole("navigation", { name: "Tools" });
   // Each tool has to load, and give a result for an input that is new to it.
@@ -134,7 +134,7 @@ test("the workbench and every tool open and work with the network off", async ({
 
   const onItsPage = async ({ id, name }: { id: string; name: string }) => {
     const page = await context.newPage();
-    await page.goto(`${site.url}/${id}`);
+    await page.goto(`${site.url}/tools/${id}`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(name);
     await expect(page.locator("[data-ready=true]")).toBeVisible();
     await expect(page.getByRole("button", { name: "Copy", exact: true })).toBeEnabled();
@@ -155,7 +155,7 @@ test("a paste on a tool's page reaches another tool's page with the network off"
   site,
 }) => {
   await install(page, site);
-  await page.goto(`${site.url}/json-formatter`);
+  await page.goto(`${site.url}/tools/json-formatter`);
   await expect(page.locator("[data-ready=true]")).toBeVisible();
   await site.stop();
   await page.keyboard.press("Control+k");
@@ -165,7 +165,7 @@ test("a paste on a tool's page reaches another tool's page with the network off"
   await expect(page.getByRole("textbox", { name: "Input" })).toHaveValue("SGVsbG8gd29ybGQ=");
   await expect(page.getByRole("region", { name: "Result" })).toHaveText("Hello world");
   await page.getByRole("link", { name: "HelperUtils home" }).click();
-  await expect(page.getByRole("navigation", { name: "Tools" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Copy. Press. See the answer.");
 });
 
 test("a new version takes over after one click, and keeps what is stored", async ({
@@ -179,16 +179,16 @@ test("a new version takes over after one click, and keeps what is stored", async
 
   site.isNew = true;
   await page.reload();
-  await expect(page).toHaveTitle(/^HelperUtils:/); // Still the stored version.
+  await expect(page).toHaveTitle(/^Workbench/); // Still the stored version.
   await page.getByRole("button", { name: "Update" }).click();
-  await expect(page).toHaveTitle(/^Version 2:/);
+  await expect(page).toHaveTitle(/^Version 2/);
   await expect(page.getByText("A new version is ready.")).toHaveCount(0);
   await expect(page.getByRole("region", { name: "Pinned" })).toBeVisible();
 
   // The new version is the one that works offline now, and the old files are gone.
   await site.stop();
   await page.reload();
-  await expect(page).toHaveTitle(/^Version 2:/);
+  await expect(page).toHaveTitle(/^Version 2/);
 });
 
 test("a new version also takes over when every window was closed", async ({
@@ -204,7 +204,7 @@ test("a new version also takes over when every window was closed", async ({
   const again = await context.newPage();
   await expect(async () => {
     await again.goto("about:blank");
-    await again.goto(site.url);
-    await expect(again).toHaveTitle(/^Version 2:/, { timeout: 300 });
+    await again.goto(`${site.url}/workbench`);
+    await expect(again).toHaveTitle(/^Version 2/, { timeout: 300 });
   }).toPass({ timeout: 10_000 });
 });

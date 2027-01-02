@@ -1,4 +1,5 @@
 import type { ToolOptionValues } from "@helperutils/core";
+import { WORKBENCH_PATH, toolPath } from "../../lib/site";
 
 export interface OpenRequest {
   id: string;
@@ -15,7 +16,7 @@ const tools = new Map<string, (request: OpenRequest) => void>();
 export function openTool(request: OpenRequest, goTo: (address: string) => void): void {
   waiting = request;
   if (workbench) workbench(request.id);
-  else goTo(`/${request.id}`);
+  else goTo(toolPath(request.id));
   tools.get(request.id)?.(request);
 }
 
@@ -57,13 +58,13 @@ export function shareToolState(id: string, read: () => OpenRequest): () => void 
 export function openInWorkbench(id: string, goTo: (address: string) => void): void {
   waiting = states.get(id)?.() ?? { id };
   forWorkbench = id;
-  goTo("/");
+  goTo(WORKBENCH_PATH);
 }
 
 /** Moves a tool, with its input and options, from the workbench to its own page. */
 export function openOnPage(id: string, goTo: (address: string) => void): void {
   waiting = states.get(id)?.() ?? { id };
-  goTo(`/${id}`);
+  goTo(toolPath(id));
 }
 
 /** The tool the workbench was asked to open, if any. Reading it changes nothing. */

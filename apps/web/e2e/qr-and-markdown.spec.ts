@@ -4,7 +4,7 @@ import type { AddressInfo } from "node:net";
 import { expect, test } from "@playwright/test";
 
 test("a QR code that was made and saved can be read back", async ({ page }) => {
-  await page.goto("/qr-code-generator-reader");
+  await page.goto("/tools/qr-code-generator-reader");
   await expect(page.locator("[data-ready=true]")).toBeVisible();
   const text = "https://example.com/?q=தமிழ் 😀";
   await page.getByLabel("Text or link").fill(text);
@@ -30,7 +30,7 @@ test("a QR code that was made and saved can be read back", async ({ page }) => {
 test("the Markdown preview updates as you type, runs no script and loads nothing", async ({
   page,
 }) => {
-  await page.goto("/markdown-editor-live-preview");
+  await page.goto("/tools/markdown-editor-live-preview");
   const preview = page.frameLocator('iframe[title="Preview"]');
   await expect(preview.getByRole("heading", { name: "Release notes" })).toBeVisible();
 
@@ -74,7 +74,7 @@ test("the Markdown preview updates as you type, runs no script and loads nothing
 });
 
 test("the Markdown preview follows the theme", async ({ page }) => {
-  await page.goto("/markdown-editor-live-preview");
+  await page.goto("/tools/markdown-editor-live-preview");
   const preview = page.frameLocator('iframe[title="Preview"]');
   await expect(preview.getByRole("heading", { name: "Release notes" })).toBeVisible();
   const text = preview.locator("body");

@@ -17,7 +17,7 @@ const BASE64 = "Base64 encode / decode";
 const JWT = "JWT decoder";
 
 async function start(page: Page) {
-  await page.goto("/");
+  await page.goto("/workbench");
   await expect(page.locator("[data-ready=true]").first()).toBeVisible();
 }
 

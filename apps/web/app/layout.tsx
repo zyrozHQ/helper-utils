@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
-import { SiteHeader } from "../src/components/ui/site-header";
 import { shortcutScript } from "../src/features/command-bar/shortcut";
 import { AppUpdate } from "../src/features/offline/app-update";
 import { SITE_URL } from "../src/lib/site";
@@ -42,7 +41,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${ui.variable} ${code.variable}`}>
       <body>
         <script dangerouslySetInnerHTML={{ __html: shortcutScript }} />
-        <SiteHeader />
         {children}
         <AppUpdate />
       </body>

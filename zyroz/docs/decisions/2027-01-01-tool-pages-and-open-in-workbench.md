@@ -1,6 +1,6 @@
 # Decision: Every tool has its own page, and can move into the workbench
 
-- **Status:** accepted
+- **Status:** accepted; addresses changed by the 2027-01-02 site layout decision (`/tools/<tool-id>`, workbench at `/workbench`)
 - **Date:** 2027-01-01
 - **Decided by:** The project owner, on 2027-01-01, after trying a clickable prototype of two options
 

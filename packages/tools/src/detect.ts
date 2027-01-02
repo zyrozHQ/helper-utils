@@ -30,7 +30,7 @@ function isBase64Text(text: string): boolean {
 const json: Detection["tools"] = [
   { id: "json-formatter" },
   { id: "json-to-typescript" },
-  { id: "json-yaml", options: { mode: "json-to-yaml" } },
+  { id: "json-to-yaml", options: { mode: "json-to-yaml" } },
 ];
 
 /** The first rule that fits wins, so exact forms come before loose ones. */
@@ -118,7 +118,7 @@ const RULES: readonly [test: (text: string, isCut: boolean) => boolean, Detectio
   ],
   [
     (text) => /^(?:---\n)?[\w-]+:(?: \S.*)?\n(?:\s*(?:- )?[\w-]+:|\s*- )/.test(text),
-    { kind: "YAML", tools: [{ id: "json-yaml", options: { mode: "yaml-to-json" } }] },
+    { kind: "YAML", tools: [{ id: "json-to-yaml", options: { mode: "yaml-to-json" } }] },
   ],
 ];
 
